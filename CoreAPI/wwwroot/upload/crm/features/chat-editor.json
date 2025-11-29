@@ -1,0 +1,214 @@
+{
+    "Id": "chat_editor",
+    "Name": "chat-editor",
+    "Label": "Chat Editor",
+    "Script": "return {\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"feature-editor\", entity);\r\n    },\r\n    EditComponent: function (btn, entity) {\r\n        this.OpenPopup(\"component-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-envelope",
+    "IsPublic": true,
+    "EntityId": "Conversation",
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "chat_editor.ReceiverIds.15",
+            "FieldName": "ReceiverIds",
+            "Order": 15,
+            "ComponentType": "Dropdown",
+            "FormatData": "{FullName}",
+            "Column": 12,
+            "Row": 100,
+            "Label": "Users",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [User] as ds where (ds.TypeId = 1 and ds.Id != '{TokenUserId}')\",\r\n    \"total\": \"select count(ds.Id) as total from [User] as ds where (ds.TypeId = 1 and ds.Id != '{TokenUserId}')\"\r\n}",
+            "RefName": "User",
+            "Template": "[\r\n    {\r\n        \"FieldName\": \"FullName\",\r\n        \"Label\": \"Full Name\",\r\n        \"ComponentType\": \"FullName\"\r\n    },\r\n    {\r\n        \"FieldName\": \"NickName\",\r\n        \"Label\": \"NickName\",\r\n        \"ComponentType\": \"Input\"\r\n    },\r\n    {\r\n        \"FieldName\": \"DepartmentId\",\r\n        \"Label\": \"Department\",\r\n        \"ComponentType\": \"Dropdown\",\r\n        \"RefName\": \"MasterData\",\r\n        \"FormatData\": \"{Name}\"\r\n    }\r\n]",
+            "Editable": true,
+            "EntityId": "Feature",
+            "IsMultiple": true
+        },
+        {
+            "Id": "chat_editor.Name.4",
+            "FieldName": "Name",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "290px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "290px",
+            "MaxWidth": "290px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "chat_editor.IsMenu.1",
+            "FieldName": "IsMenu",
+            "Order": 1,
+            "ComponentType": "Checkbox",
+            "Label": "Menu",
+            "Width": "88px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "88px",
+            "MaxWidth": "88px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "chat_editor.Icon.5",
+            "FieldName": "Icon",
+            "Order": 5,
+            "ComponentType": "Input",
+            "Label": "Icon",
+            "Width": "168px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "168px",
+            "MaxWidth": "168px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "chat_editor.Label.3",
+            "FieldName": "Label",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Label",
+            "Width": "290px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "290px",
+            "MaxWidth": "290px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "chat_editor.ParentId.6",
+            "FieldName": "ParentId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Parent",
+            "Width": "306px",
+            "Query": "{\r\n    \"sql\": \"select * from Feature as ds\",\r\n    \"total\": \"select count(ds.Id) as total from Feature as ds\"\r\n}",
+            "RefName": "Feature",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "306px",
+            "MaxWidth": "306px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "chat_editor.Order.2",
+            "FieldName": "Order",
+            "Order": 2,
+            "ComponentType": "Number",
+            "Precision": 2,
+            "Label": "Order",
+            "Width": "96px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "96px",
+            "MaxWidth": "96px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "chat_editor.Active.7",
+            "FieldName": "Active",
+            "Order": 7,
+            "ComponentType": "Checkbox",
+            "Label": "Active",
+            "Width": "95px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "95px",
+            "MaxWidth": "95px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "chat_editor.Id.0",
+            "FieldName": "Id",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Id",
+            "Width": "266px",
+            "FocusSearch": true,
+            "MinWidth": "266px",
+            "MaxWidth": "266px",
+            "EntityId": "Feature"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "chat_editor.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 1,
+            "Components": [
+                {
+                    "Id": "Container.ChatEntity.1",
+                    "FieldName": "ChatEntity",
+                    "Order": 1,
+                    "ComponentType": "Chat",
+                    "FormatData": "{FormatChat}",
+                    "Column": 2,
+                    "Row": 200,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "CanAdd": true,
+                    "Query": "select ds.* ,FORMAT(ds.InsertedDate,'dd/MM HH:mm') as Time\r\nfrom  ConversationDetail as ds\r\nwhere ds.ConversationId = '{RecordId}' and '{TokenRoleNames}' != 'CUSTOMER'\r\norder by ds.InsertedDate asc\r\n\r\nselect ds.*,FORMAT(ds1.UpdatedDate,'dd/MM HH:mm') as Time,ds1.[Read] as [Read],ds1.Id as ConversationReadId\r\nfrom ConversationRead as ds1\r\njoin [Conversation] ds on ds1.ConversationId = ds.Id and ds1.UserId = '{TokenUserId}'\r\nwhere ds1.UserId = '{TokenUserId}'\r\norder by ds.UpdatedDate desc\r\n\r\nselect [User].Id as UserId,[User].Avatar as Avatar\r\nfrom ConversationRead\r\njoin [User] on [User].Id = ConversationRead.UserId\r\nwhere ConversationRead.ConversationId = '{RecordId}'\r\norder by ConversationRead.InsertedDate asc",
+                    "IsRealtime": true,
+                    "RefName": "ChatEntity",
+                    "TopEmpty": true,
+                    "PreQuery": "{\r\n    \"RecordId\" : this.Entity.Id\r\n}"
+                }
+            ]
+        }
+    ]
+}

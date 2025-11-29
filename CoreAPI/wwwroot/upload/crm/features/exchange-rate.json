@@ -1,0 +1,347 @@
+{
+    "Id": "exchange_rate",
+    "Name": "exchange-rate",
+    "Label": "Exchange Rate",
+    "Order": 10,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {\r\n            PostDate: this.dayjs(),\r\n            RateVND: this.Decimal(JSON.parse(localStorage.getItem(\"ExchangeRateVND\")).USD),\r\n            RateUSD: this.Decimal(JSON.parse(localStorage.getItem(\"ExchangeRateUSD\")).VND)\r\n        }\r\n        this.OpenPopup(\"update-exchangerate-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"update-exchangerate-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-exchange-alt",
+    "IsMenu": true,
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "exchange_rate.ToDate.1",
+            "FieldName": "ToDate",
+            "Order": 1,
+            "ComponentType": "Datepicker",
+            "Label": "To Date",
+            "Width": "166px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "166px",
+            "MaxWidth": "166px",
+            "EntityId": "ExchangeRate"
+        },
+        {
+            "Id": "exchange_rate.FromDate.0",
+            "FieldName": "FromDate",
+            "Order": 0,
+            "ComponentType": "Datepicker",
+            "Label": "From Date",
+            "Width": "186px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "186px",
+            "MaxWidth": "186px",
+            "EntityId": "ExchangeRate"
+        },
+        {
+            "Id": "exchange_rate.CurrencyId.2",
+            "FieldName": "CurrencyId",
+            "Order": 2,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Currency",
+            "Width": "119px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Currency\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "119px",
+            "MaxWidth": "119px",
+            "OrderBy": "ds.Enum asc",
+            "EntityId": "ExchangeRate"
+        },
+        {
+            "Id": "exchange_rate.RateSaleUSD.4",
+            "FieldName": "RateSaleUSD",
+            "Order": 4,
+            "ComponentType": "Number",
+            "Precision": 24,
+            "Label": "Rate Sale USD",
+            "Width": "201px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "201px",
+            "MaxWidth": "201px",
+            "EntityId": "ExchangeRate"
+        },
+        {
+            "Id": "exchange_rate.RateSaleVND.3",
+            "FieldName": "RateSaleVND",
+            "Order": 3,
+            "ComponentType": "Number",
+            "Precision": 24,
+            "Label": "Rate Sale VND",
+            "Width": "155px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "155px",
+            "MaxWidth": "155px",
+            "EntityId": "ExchangeRate"
+        },
+        {
+            "Id": "exchange_rate.FromDate.2",
+            "FieldName": "FromDate",
+            "Order": 2,
+            "ComponentType": "Datepicker",
+            "Label": "From Date",
+            "Width": "186px",
+            "FocusSearch": true,
+            "MinWidth": "186px",
+            "MaxWidth": "186px",
+            "EntityId": "ExchangeRateHistory"
+        },
+        {
+            "Id": "exchange_rate.ToDate.3",
+            "FieldName": "ToDate",
+            "Order": 3,
+            "ComponentType": "Datepicker",
+            "Label": "To Date",
+            "Width": "166px",
+            "FocusSearch": true,
+            "MinWidth": "166px",
+            "MaxWidth": "166px",
+            "EntityId": "ExchangeRateHistory"
+        },
+        {
+            "Id": "exchange_rate.Id.1",
+            "FieldName": "Id",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "259px",
+            "FocusSearch": true,
+            "MinWidth": "259px",
+            "MaxWidth": "259px",
+            "EntityId": "ExchangeRateHistory"
+        },
+        {
+            "Id": "exchange_rate.CompanyId.5",
+            "FieldName": "CompanyId",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Branch",
+            "Width": "211px",
+            "RefName": "Partner",
+            "ShowHotKey": true,
+            "MinWidth": "211px",
+            "MaxWidth": "211px",
+            "EntityId": "ExchangeRateHistory"
+        },
+        {
+            "Id": "exchange_rate.InsertedDate.4",
+            "FieldName": "InsertedDate",
+            "Order": 4,
+            "ComponentType": "Datepicker",
+            "Label": "Post Date",
+            "Width": "166px",
+            "FocusSearch": true,
+            "MinWidth": "166px",
+            "MaxWidth": "166px",
+            "EntityId": "ExchangeRateHistory"
+        },
+        {
+            "Id": "exchange_rate.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"Edit\"}",
+            "Width": "59px",
+            "FocusSearch": true,
+            "MinWidth": "59px",
+            "MaxWidth": "59px",
+            "EntityId": "ExchangeRateHistory"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "exchange_rate.Container.2",
+            "FieldName": "Container",
+            "Order": 2,
+            "ComponentType": "Section",
+            "Label": "Exchange Rate",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Container.ExchangeRate.1",
+                    "FieldName": "ExchangeRate",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{\r\n    \"ParentId\":\"00ff0174-0000-0000-8000-117c2b1fb653\"\r\n}",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from ExchangeRate as ds\",\r\n    \"total\": \"select count(ds.Id) as total from ExchangeRate as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "ExchangeRate",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "exchange_rate.SearchForm.1",
+            "FieldName": "SearchForm",
+            "Order": 1,
+            "ComponentType": "Section",
+            "Label": "SearchForm",
+            "ClassName": "card-body",
+            "XxlCol": 12,
+            "TabGroup": "SearchForm",
+            "Components": [
+                {
+                    "Id": "SearchForm.FromDate.1",
+                    "FieldName": "FromDate",
+                    "Order": 1,
+                    "ComponentType": "Datepicker",
+                    "Column": 3,
+                    "Row": 50,
+                    "Label": "From Date",
+                    "ShowLabel": true,
+                    "Events": "{    \"change\": \"ChangeDataFee\"}",
+                    "SmCol": 5
+                },
+                {
+                    "Id": "SearchForm.ToDate.2",
+                    "FieldName": "ToDate",
+                    "Order": 2,
+                    "ComponentType": "Datepicker",
+                    "Column": 3,
+                    "Row": 50,
+                    "Label": "To Date",
+                    "ShowLabel": true,
+                    "Events": "{    \"change\": \"ChangeDataFee\"}",
+                    "SmCol": 5
+                },
+                {
+                    "Id": "SearchForm.DateFieldId.3",
+                    "FieldName": "DateFieldId",
+                    "Order": 3,
+                    "ComponentType": "Select",
+                    "FormatData": "{Name}",
+                    "PlainText": "Select data",
+                    "Column": 12,
+                    "Row": 50,
+                    "Label": "Date mode",
+                    "ShowLabel": true,
+                    "Events": "{\r\n    \"change\": \"ChangeDataFee\"\r\n}",
+                    "SmCol": 5,
+                    "DefaultVal": "ShipmentDate",
+                    "Query": "[\r\n    {\r\n        \"Id\": \"ShipmentDate\",\r\n        \"Name\": \"Shipment\"\r\n    },\r\n    {\r\n        \"Id\": \"EtdDate\",\r\n        \"Name\": \"ETD\"\r\n    },\r\n    {\r\n        \"Id\": \"EtaDate\",\r\n        \"Name\": \"ETA\"\r\n    }\r\n]",
+                    "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                },
+                {
+                    "Id": "SearchForm.ExchangeRateVND.4",
+                    "FieldName": "ExchangeRateVND",
+                    "Order": 4,
+                    "ComponentType": "Number",
+                    "Column": 3,
+                    "Row": 50,
+                    "Label": "Exchange Rate",
+                    "ShowLabel": true,
+                    "Events": "{    \"change\": \"ChangeDataFee\"}",
+                    "SmCol": 5
+                }
+            ]
+        },
+        {
+            "Id": "exchange_rate.Section.3",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "Update Profit Ext",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.ExchangeRateHistory.1",
+                    "FieldName": "ExchangeRateHistory",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{\r\n    \"ParentId\":\"00ff0174-0000-0000-8000-117c2b1fb653\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from ExchangeRateHistory as ds\",\r\n    \"total\": \"select count(ds.Id) as total from ExchangeRateHistory as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "ExchangeRateHistory",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        }
+    ],
+    "UserSettings": [
+        {
+            "Id": "06777dc6-f176-7ba7-8000-c2c4039713c0",
+            "ComponentId": "00fe0f70-0000-0000-8000-3dea7c925e0d",
+            "UserId": "00781eb8-0000-0000-8000-52bf71dcaef7",
+            "Value": "[{\"Id\":\"00fe0f28-0000-0000-8000-f5487f07a3e9\",\"FieldName\":\"FromDate\",\"Order\":0,\"Width\":\"186px\"},{\"Id\":\"00b90f90-0000-0000-8000-fcd9d7534b72\",\"FieldName\":\"ToDate\",\"Order\":1,\"Width\":\"166px\"},{\"Id\":\"00fe0f30-0000-0000-8000-c80a42c96007\",\"FieldName\":\"CurrencyId\",\"Order\":2,\"Width\":\"119px\"},{\"Id\":\"01942c1d-98ec-7275-a39c-75bd6f695259\",\"FieldName\":\"RateVND\",\"Order\":3,\"Width\":\"183px\"},{\"Id\":\"01942c1d-98ed-7438-adfa-7a06920c86e3\",\"FieldName\":\"RateSaleVND\",\"Order\":4,\"Width\":\"132px\"},{\"Id\":\"00fe0f5c-0000-0000-8000-994396fdcd3a\",\"FieldName\":\"RateUSD\",\"Order\":5,\"Width\":\"129px\"},{\"Id\":\"01942b84-6e82-707c-8c2e-0a46d1fd4f48\",\"FieldName\":\"RateSaleUSD\",\"Order\":6,\"Width\":\"109px\"}]"
+        }
+    ]
+}

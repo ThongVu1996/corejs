@@ -1,0 +1,172 @@
+{
+    "Id": "service",
+    "Name": "service",
+    "Label": "Service",
+    "Order": 9,
+    "Icon": "fal fa-server",
+    "IsMenu": true,
+    "EntityId": "Config",
+    "GridPolicies": [
+        {
+            "Id": "service.Style.3",
+            "FieldName": "Style",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Style",
+            "Width": "94px",
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "Service"
+        },
+        {
+            "Id": "service.RefName.1",
+            "FieldName": "RefName",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Table Name",
+            "Width": "76px",
+            "Editable": true,
+            "MinWidth": "76px",
+            "MaxWidth": "76px",
+            "EntityId": "Service"
+        },
+        {
+            "Id": "service.Query.2",
+            "FieldName": "Query",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Query",
+            "Width": "615px",
+            "Editable": true,
+            "MinWidth": "615px",
+            "MaxWidth": "615px",
+            "EntityId": "Service"
+        },
+        {
+            "Id": "service.FieldName.0",
+            "FieldName": "FieldName",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "119px",
+            "Editable": true,
+            "MinWidth": "119px",
+            "MaxWidth": "119px",
+            "EntityId": "Service"
+        },
+        {
+            "Id": "service.PreQuery.4",
+            "FieldName": "PreQuery",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Params",
+            "Width": "155px",
+            "Editable": true,
+            "MinWidth": "155px",
+            "MaxWidth": "155px",
+            "EntityId": "Service"
+        },
+        {
+            "Id": "service.Template.5",
+            "FieldName": "Template",
+            "Order": 5,
+            "ComponentType": "Input",
+            "Label": "Template",
+            "Width": "399px",
+            "Editable": true,
+            "MinWidth": "399px",
+            "MaxWidth": "399px",
+            "EntityId": "Service"
+        },
+        {
+            "Id": "service.FormatData.6",
+            "FieldName": "FormatData",
+            "Order": 6,
+            "ComponentType": "Input",
+            "Label": "FormatData",
+            "Width": "110px",
+            "Editable": true,
+            "MinWidth": "110px",
+            "MaxWidth": "110px",
+            "EntityId": "Service"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "service.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Service.1",
+                    "FieldName": "Service",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{ \"ComponentType\": \"Service\" }",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from Component as ds where ds.ComponentType = 'Service'\",\r\n    \"total\": \"select count(ds.Id) as total from Component as ds where ds.ComponentType = 'Service'\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Component",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

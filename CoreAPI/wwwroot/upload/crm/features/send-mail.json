@@ -1,0 +1,126 @@
+{
+    "Id": "send_mail",
+    "Name": "send-mail",
+    "Label": "Send Mail",
+    "Order": 0,
+    "Script": "return {\r\n    SendMail: async () => {\r\n        var rs = await this.Client.PostAsync(this.Entity, \"/api/sendEmail\");\r\n        this.Toast.Success(\"Send mail success\");\r\n    }\r\n}",
+    "Components": [
+        {
+            "Id": "send_mail.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "card-body",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.To.1",
+                    "FieldName": "To",
+                    "Order": 1,
+                    "ComponentType": "Input",
+                    "Column": 12,
+                    "Label": "To",
+                    "ShowLabel": true
+                },
+                {
+                    "Id": "Container.Subject.2",
+                    "FieldName": "Subject",
+                    "Order": 2,
+                    "ComponentType": "Input",
+                    "Column": 12,
+                    "Label": "Subject",
+                    "ShowLabel": true
+                },
+                {
+                    "Id": "Container.Text.3",
+                    "FieldName": "Text",
+                    "Order": 3,
+                    "ComponentType": "Word",
+                    "Column": 12,
+                    "Label": "Text",
+                    "ShowLabel": true
+                },
+                {
+                    "Id": "Container.btnSend.1",
+                    "FieldName": "btnSend",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Send",
+                    "Icon": "fal fa-envelope",
+                    "ClassName": "btn detail-button primary",
+                    "Events": "{\"click\":\"SendMail\"}"
+                }
+            ]
+        },
+        {
+            "Id": "send_mail.Button.2",
+            "FieldName": "Button",
+            "Order": 2,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSend.1",
+                    "FieldName": "btnSend",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Send",
+                    "Icon": "fal fa-envelope",
+                    "ClassName": "btn detail-button primary",
+                    "Events": "{\"click\":\"SendMail\"}"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        }
+    ]
+}

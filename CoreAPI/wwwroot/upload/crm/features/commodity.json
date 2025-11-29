@@ -1,0 +1,125 @@
+{
+    "Id": "commodity",
+    "Name": "commodity",
+    "Label": "Commodity",
+    "Order": 8,
+    "Icon": "fal fa-box-open",
+    "IsMenu": true,
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "commodity.Code.0",
+            "FieldName": "Code",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "238px",
+            "Editable": true,
+            "MinWidth": "238px",
+            "MaxWidth": "238px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "commodity.Name.1",
+            "FieldName": "Name",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "227px",
+            "Editable": true,
+            "MinWidth": "227px",
+            "MaxWidth": "227px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "commodity.Description.2",
+            "FieldName": "Description",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "229px",
+            "Editable": true,
+            "MinWidth": "229px",
+            "MaxWidth": "229px",
+            "EntityId": "MasterData"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "commodity.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.MasterData.1_1",
+                    "FieldName": "MasterData",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{\r\n    \"ParentId\":\"003301c4-0000-0000-8000-a437e2be564e\"\r\n}",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from MasterData as ds where ds.ParentId = '003301c4-0000-0000-8000-a437e2be564e'\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds where ds.ParentId = '003301c4-0000-0000-8000-a437e2be564e'\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "MasterData",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

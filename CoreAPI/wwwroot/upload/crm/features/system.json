@@ -1,0 +1,79 @@
+{
+    "Id": "system",
+    "Name": "system",
+    "Label": "System",
+    "Order": 3,
+    "Icon": "fal fa-cogs",
+    "IsMenu": true,
+    "IsPublic": true,
+    "IgnoreEncode": true,
+    "FeaturePolicies": [
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "system.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Report1.1_2",
+                    "FieldName": "Report1",
+                    "Order": 1,
+                    "ComponentType": "HtmlCode",
+                    "Column": 12,
+                    "Query": "select * from Partner as ds where (ds.SaleId = '{TokenUserId}' or ds.InsertedBy = '{TokenUserId}' or ds.PicId = '{TokenUserId}')",
+                    "RefName": "Partner",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }"
+                }
+            ]
+        }
+    ]
+}

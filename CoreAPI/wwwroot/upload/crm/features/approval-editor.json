@@ -1,0 +1,258 @@
+{
+    "Id": "approval_editor",
+    "Name": "approval-editor",
+    "Label": "Approval Editor",
+    "Order": 0,
+    "Style": "width:900px;",
+    "EntityId": "ApprovalConfig",
+    "GridPolicies": [
+        {
+            "Id": "approval_editor.IsTeam.3",
+            "FieldName": "IsTeam",
+            "Order": 3,
+            "ComponentType": "Checkbox",
+            "Row": 50,
+            "Label": "Team Lead",
+            "Width": "97px",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "97px",
+            "MaxWidth": "97px",
+            "EntityId": "ApprovalConfig",
+            "IsMultiple": true
+        },
+        {
+            "Id": "approval_editor.IsDepartment.4",
+            "FieldName": "IsDepartment",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Row": 50,
+            "Label": "Head of Department",
+            "Width": "136px",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "136px",
+            "MaxWidth": "136px",
+            "EntityId": "ApprovalConfig",
+            "IsMultiple": true
+        },
+        {
+            "Id": "approval_editor.Level.0",
+            "FieldName": "Level",
+            "Order": 0,
+            "ComponentType": "Number",
+            "Label": "Level",
+            "Width": "63px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "63px",
+            "MaxWidth": "63px",
+            "EntityId": "ApprovalConfig"
+        },
+        {
+            "Id": "approval_editor.UserIds.1",
+            "FieldName": "UserIds",
+            "Order": 1,
+            "ComponentType": "Dropdown",
+            "FormatData": "{FullName}",
+            "PlainText": "Select datas",
+            "Row": 100,
+            "Label": "User",
+            "Width": "222px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [User] as ds where (TypeId = 1)\",\r\n    \"total\": \"select count(ds.Id) as total from [User] as ds where (TypeId = 1)\"\r\n}",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "222px",
+            "MaxWidth": "222px",
+            "EntityId": "ApprovalConfig",
+            "IsMultiple": true
+        },
+        {
+            "Id": "approval_editor.RoleIds.2",
+            "FieldName": "RoleIds",
+            "Order": 2,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select datas",
+            "Row": 100,
+            "Label": "Role",
+            "Width": "245px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [Role] as ds\",\r\n    \"total\": \"select count(ds.Id) as total from [Role] as ds\"\r\n}",
+            "RefName": "Role",
+            "Template": "[\r\n    {\r\n        \"FieldName\": \"Name\",\r\n        \"Label\": \"Name\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "245px",
+            "MaxWidth": "245px",
+            "EntityId": "ApprovalConfig",
+            "IsMultiple": true
+        }
+    ],
+    "Components": [
+        {
+            "Id": "approval_editor.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "XxlOuterColumn": 0,
+            "Components": [
+                {
+                    "Id": "Container.Left.1_6",
+                    "FieldName": "Left",
+                    "Order": 1,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Left.VoucherTypeId.2",
+                            "FieldName": "VoucherTypeId",
+                            "Order": 2,
+                            "ComponentType": "Number",
+                            "Column": 6,
+                            "Precision": 0,
+                            "Label": "Type",
+                            "ShowLabel": true,
+                            "Disabled": true
+                        },
+                        {
+                            "Id": "Left.NameId.1",
+                            "FieldName": "NameId",
+                            "Order": 1,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 6,
+                            "Row": 100,
+                            "Label": "Name",
+                            "ShowLabel": true,
+                            "PopulateField": "this.EditForm.Entity.VoucherTypeId = this.Matched.Enum;\r\nthis.EditForm.UpdateView(false, false, \"VoucherTypeId\");\r\nreturn null;",
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Voucher Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Voucher Type'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Right.2",
+                    "FieldName": "Right",
+                    "Order": 2,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Right.ApprovalConfig.1",
+                            "FieldName": "ApprovalConfig",
+                            "Order": 1,
+                            "ComponentType": "GridView",
+                            "Column": 12,
+                            "Row": 200,
+                            "DefaultVal": "{\r\n    \"ParentId\": this.EditForm.Entity.Id,\r\n    \"VoucherTypeId\": this.EditForm.Entity.VoucherTypeId\r\n}",
+                            "CanAdd": true,
+                            "Query": "{\r\n    \"sql\": \"select * from ApprovalConfig as ds where ParentId = '{ParentId}' and ParentId is not null\",\r\n    \"total\": \"select count(ds.Id) as total from ApprovalConfig as ds where ParentId = '{ParentId}' and ParentId is not null\"\r\n}",
+                            "RefName": "ApprovalConfig",
+                            "PreQuery": "{\r\n    \"ParentId\": this.EditForm.Entity.Id\r\n}",
+                            "Editable": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.btnSave.1",
+                    "FieldName": "btnSave",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        },
+        {
+            "Id": "approval_editor.Button.3",
+            "FieldName": "Button",
+            "Order": 3,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSave.1_2",
+                    "FieldName": "btnSave",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        }
+    ]
+}

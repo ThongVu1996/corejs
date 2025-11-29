@@ -1,0 +1,558 @@
+{
+    "Id": "email_template_editor",
+    "Name": "email-template-editor",
+    "Label": "Email Template Editor",
+    "Order": 0,
+    "Style": "width:99%;",
+    "Script": "return {\r\n    StartSchedule: async () => {\r\n        var rs = await this.Client.PostAsync(this.Entity, \"/api/StartSchedule\");\r\n        this.Toast.Success(\"Start schedule mail success\");\r\n        this.EditForm.Entity = rs;\r\n        this.EditForm.UpdateView(false, false);\r\n        var gridDetail = this.EditForm.OpenFrom.ChildCom.find(x => x.IsListView);\r\n        if (gridDetail) {\r\n            gridDetail.ReloadData();\r\n        }\r\n    },\r\n    PauseSchedule: async () => {\r\n        var rs = await this.Client.PostAsync(this.Entity, \"/api/PauseSchedule\");\r\n        this.Toast.Success(\"Pause schedule mail success\");\r\n        this.EditForm.Entity = rs;\r\n        this.EditForm.UpdateView(false, false);\r\n        var gridDetail = this.EditForm.OpenFrom.ChildCom.find(x => x.IsListView);\r\n        if (gridDetail) {\r\n            gridDetail.ReloadData();\r\n        }\r\n    }\r\n}",
+    "EntityId": "PlanEmail",
+    "ComponentGroup": [
+        {
+            "Id": "email_template_editor.Center.4",
+            "FieldName": "Center",
+            "Order": 4,
+            "ComponentType": "Section",
+            "ClassName": "title-option",
+            "Style": "margin-bottom: 0px;padding: 0;",
+            "XxlCol": 12
+        },
+        {
+            "Id": "email_template_editor.Main.1",
+            "FieldName": "Main",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Children": [
+                {
+                    "Id": "Main.Container.1",
+                    "FieldName": "Container",
+                    "Order": 1,
+                    "ComponentType": "Section",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 8,
+                    "Children": [
+                        {
+                            "Id": "Container.Bottom.1",
+                            "FieldName": "Bottom",
+                            "Order": 1,
+                            "ComponentType": "Section",
+                            "Label": "From Infomation",
+                            "ClassName": "card-body",
+                            "XxlCol": 6,
+                            "XxlOuterColumn": 6,
+                            "Components": [
+                                {
+                                    "Id": "Bottom.PassEmail.4",
+                                    "FieldName": "PassEmail",
+                                    "Order": 4,
+                                    "ComponentType": "Input",
+                                    "Column": 3,
+                                    "Label": "Pass Email",
+                                    "ShowLabel": true
+                                },
+                                {
+                                    "Id": "Bottom.Name.1",
+                                    "FieldName": "Name",
+                                    "Order": 1,
+                                    "ComponentType": "Input",
+                                    "Column": 3,
+                                    "Label": "Name",
+                                    "ShowLabel": true,
+                                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]"
+                                },
+                                {
+                                    "Id": "Bottom.DailyDate.6",
+                                    "FieldName": "DailyDate",
+                                    "Order": 6,
+                                    "ComponentType": "Datepicker",
+                                    "Column": 3,
+                                    "Precision": 7,
+                                    "Label": "Action Date",
+                                    "ShowLabel": true,
+                                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]"
+                                },
+                                {
+                                    "Id": "Bottom.ReminderSettingId.7",
+                                    "FieldName": "ReminderSettingId",
+                                    "Order": 7,
+                                    "ComponentType": "Dropdown",
+                                    "FormatData": "{Name}",
+                                    "Column": 3,
+                                    "Row": 100,
+                                    "Label": "Reminder",
+                                    "ShowLabel": true,
+                                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                                    "Query": "[\r\n    {\r\n        \"Id\": 4,\r\n        \"Name\": \"Yearly\"\r\n    }\r\n]",
+                                    "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                                },
+                                {
+                                    "Id": "Bottom.SubjectMail.5",
+                                    "FieldName": "SubjectMail",
+                                    "Order": 5,
+                                    "ComponentType": "Input",
+                                    "Column": 6,
+                                    "Label": "Subject Mail",
+                                    "ShowLabel": true,
+                                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]"
+                                },
+                                {
+                                    "Id": "Bottom.FromName.2",
+                                    "FieldName": "FromName",
+                                    "Order": 2,
+                                    "ComponentType": "Input",
+                                    "Column": 3,
+                                    "Label": "From Name",
+                                    "ShowLabel": true,
+                                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]"
+                                },
+                                {
+                                    "Id": "Bottom.FromEmail.3",
+                                    "FieldName": "FromEmail",
+                                    "Order": 3,
+                                    "ComponentType": "Input",
+                                    "Column": 3,
+                                    "Label": "From Email",
+                                    "ShowLabel": true
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "Container.Bottom.3",
+                            "FieldName": "Bottom",
+                            "Order": 3,
+                            "ComponentType": "Section",
+                            "Label": "Options Infomation",
+                            "ClassName": "card-body",
+                            "XxlCol": 6,
+                            "XxlOuterColumn": 6,
+                            "Components": [
+                                {
+                                    "Id": "Bottom.ComponentId.5",
+                                    "FieldName": "ComponentId",
+                                    "Order": 5,
+                                    "ComponentType": "Dropdown",
+                                    "FormatData": "{Label}",
+                                    "Column": 3,
+                                    "Row": 100,
+                                    "Label": "Component Date",
+                                    "ShowLabel": true,
+                                    "Query": "{\r\n    \"sql\": \"select * from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentType = 'Datepicker' and ComponentGroupId is not null\",\r\n    \"total\": \"select count(ds.Id) as total from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentType = 'Datepicker' and ComponentGroupId is not null\"\r\n}",
+                                    "RefName": "Component",
+                                    "Template": "[\r\n    {\r\n        \"FieldName\": \"Label\",\r\n        \"Label\": \"Label\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+                                    "PreQuery": "{\r\n    \"FeatureId\": this.Entity.FeatureId\r\n}",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.EmailFieldId.4",
+                                    "FieldName": "EmailFieldId",
+                                    "Order": 4,
+                                    "ComponentType": "Dropdown",
+                                    "FormatData": "{Label}",
+                                    "Column": 3,
+                                    "Row": 100,
+                                    "Label": "Email Field",
+                                    "ShowLabel": true,
+                                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                                    "Query": "{\r\n    \"sql\": \"select * from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentType = 'Input' and ComponentGroupId is not null and FieldName like '%Email%'\",\r\n    \"total\": \"select count(ds.Id) as total from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentType = 'Datepicker' and ComponentGroupId is not null and FieldName like '%Email%'\"\r\n}",
+                                    "RefName": "Component",
+                                    "Template": "[\r\n    {\r\n        \"FieldName\": \"Label\",\r\n        \"Label\": \"Label\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+                                    "PreQuery": "{\r\n    \"FeatureId\": this.Entity.FeatureId\r\n}",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.FeatureId.3",
+                                    "FieldName": "FeatureId",
+                                    "Order": 3,
+                                    "ComponentType": "Dropdown",
+                                    "FormatData": "{Label}",
+                                    "Column": 6,
+                                    "Row": 100,
+                                    "Label": "Feature",
+                                    "ShowLabel": true,
+                                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                                    "Query": "{\r\n    \"sql\": \"select * from Feature as ds where ds.Name like N'%editor%' and exists (select Id from Component where FieldName like N'%Email%' and FeatureId = ds.Id)\",\r\n    \"total\": \"select count(ds.Id) as total from Feature as ds where ds.Name like N'%editor%' and exists (select Id from Component where FieldName like N'%Email%' and FeatureId = ds.Id)\"\r\n}",
+                                    "RefName": "Feature",
+                                    "Template": "[{ \"FieldName\" : \"Label\", \"Label\" : \"Label\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"EntityId\", \"Label\" : \"Table\", \"ComponentType\" : \"Input\" }]",
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.Field1Id.6",
+                                    "FieldName": "Field1Id",
+                                    "Order": 6,
+                                    "ComponentType": "Dropdown",
+                                    "FormatData": "{Label}",
+                                    "Column": 3,
+                                    "Row": 100,
+                                    "Label": "Case1",
+                                    "ShowLabel": true,
+                                    "Query": "{\r\n    \"sql\": \"select * from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentGroupId is not null and ComponentType in ('Input','Dropdown')\",\r\n    \"total\": \"select count(ds.Id) as total from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentGroupId is not null and ComponentType in ('Input','Dropdown')\"\r\n}",
+                                    "RefName": "Component",
+                                    "Template": "[\r\n    {\r\n        \"FieldName\": \"Label\",\r\n        \"Label\": \"Label\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+                                    "PreQuery": "{\r\n    \"FeatureId\": this.Entity.FeatureId\r\n}",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.Value1.7",
+                                    "FieldName": "Value1",
+                                    "Order": 7,
+                                    "ComponentType": "Input",
+                                    "Column": 3,
+                                    "Row": 50,
+                                    "Label": "Value1",
+                                    "ShowLabel": true,
+                                    "RefName": "Component",
+                                    "Template": "[\r\n    {\r\n        \"FieldName\": \"Label\",\r\n        \"Label\": \"Label\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.Field2Id.8",
+                                    "FieldName": "Field2Id",
+                                    "Order": 8,
+                                    "ComponentType": "Dropdown",
+                                    "FormatData": "{Label}",
+                                    "Column": 3,
+                                    "Row": 100,
+                                    "Label": "Case2",
+                                    "ShowLabel": true,
+                                    "Query": "{\r\n    \"sql\": \"select * from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentGroupId is not null and ComponentType in ('Input','Dropdown')\",\r\n    \"total\": \"select count(ds.Id) as total from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentGroupId is not null and ComponentType in ('Input','Dropdown')\"\r\n}",
+                                    "RefName": "Component",
+                                    "Template": "[\r\n    {\r\n        \"FieldName\": \"Label\",\r\n        \"Label\": \"Label\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+                                    "PreQuery": "{\r\n    \"FeatureId\": this.Entity.FeatureId\r\n}",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.Value2.9",
+                                    "FieldName": "Value2",
+                                    "Order": 9,
+                                    "ComponentType": "Input",
+                                    "Column": 3,
+                                    "Row": 50,
+                                    "Label": "Value2",
+                                    "ShowLabel": true,
+                                    "RefName": "Component",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.Field3Id.10",
+                                    "FieldName": "Field3Id",
+                                    "Order": 10,
+                                    "ComponentType": "Dropdown",
+                                    "FormatData": "{Label}",
+                                    "Column": 3,
+                                    "Row": 100,
+                                    "Label": "Case3",
+                                    "ShowLabel": true,
+                                    "Query": "{\r\n    \"sql\": \"select * from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentGroupId is not null and ComponentType in ('Input','Dropdown')\",\r\n    \"total\": \"select count(ds.Id) as total from Component as ds where ds.FeatureId = '{FeatureId}' and ComponentGroupId is not null and ComponentType in ('Input','Dropdown')\"\r\n}",
+                                    "RefName": "Component",
+                                    "Template": "[\r\n    {\r\n        \"FieldName\": \"Label\",\r\n        \"Label\": \"Label\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+                                    "PreQuery": "{\r\n    \"FeatureId\": this.Entity.FeatureId\r\n}",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                },
+                                {
+                                    "Id": "Bottom.Value3.11",
+                                    "FieldName": "Value3",
+                                    "Order": 11,
+                                    "ComponentType": "Input",
+                                    "Column": 3,
+                                    "Row": 50,
+                                    "Label": "Value3",
+                                    "ShowLabel": true,
+                                    "RefName": "Component",
+                                    "IsSumary": true,
+                                    "OrderBy": "ds.EntityId desc"
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "Container.Bottom.4",
+                            "FieldName": "Bottom",
+                            "Order": 4,
+                            "ComponentType": "Section",
+                            "Label": "Transaction",
+                            "ClassName": "card-body",
+                            "XxlCol": 12,
+                            "XxlOuterColumn": 12,
+                            "Components": [
+                                {
+                                    "Id": "Bottom.PlanEmailDetail.6",
+                                    "FieldName": "PlanEmailDetail",
+                                    "Order": 6,
+                                    "ComponentType": "GridView",
+                                    "Column": 12,
+                                    "Row": 50,
+                                    "Precision": 7,
+                                    "ClassName": "sticky",
+                                    "ChildStyle": "height:400px",
+                                    "DefaultVal": "{ PlanEmailId: this.EditForm.Entity.Id }",
+                                    "Query": "{\r\n    \"sql\": \"select * from PlanEmailDetail as ds where PlanEmailId = '{PlanEmailId}'\",\r\n    \"total\": \"select count(ds.Id) as total from PlanEmailDetail as ds where PlanEmailId = '{PlanEmailId}'\"\r\n}",
+                                    "RefName": "PlanEmailDetail",
+                                    "PreQuery": "{ PlanEmailId: this.EditForm.Entity.Id }",
+                                    "OrderBy": "ds.InsertedDate desc"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Id": "Main.Container.2",
+                    "FieldName": "Container",
+                    "Order": 2,
+                    "ComponentType": "Section",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 4,
+                    "Children": [
+                        {
+                            "Id": "Container.Bottom.3_1",
+                            "FieldName": "Bottom",
+                            "Order": 3,
+                            "ComponentType": "Section",
+                            "XxlCol": 6,
+                            "DisabledExp": "this.Entity.IsStart",
+                            "Components": [
+                                {
+                                    "Id": "Bottom.Template.10",
+                                    "FieldName": "Template",
+                                    "Order": 10,
+                                    "ComponentType": "Word",
+                                    "Column": 14,
+                                    "Row": 1,
+                                    "Precision": 640,
+                                    "Label": "Template"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "email_template_editor.Button.3",
+            "FieldName": "Button",
+            "Order": 3,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnFinish.2",
+                    "FieldName": "btnFinish",
+                    "Order": 2,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Pause",
+                    "Icon": "fal fa-pause",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{\r\n    \"click\": \"PauseSchedule\"\r\n}",
+                    "ShowExp": "this.Entity.IsStart"
+                },
+                {
+                    "Id": "Button.btnStart.1",
+                    "FieldName": "btnStart",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Start",
+                    "Icon": "fal fa-play",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{\r\n    \"click\": \"StartSchedule\"\r\n}",
+                    "ShowExp": "(this.Entity.IsPause || (!this.Entity.IsPause && !this.Entity.IsStart)) && !this.Entity.Id.startsWith('-')"
+                },
+                {
+                    "Id": "Button.btnSave.3",
+                    "FieldName": "btnSave",
+                    "Order": 3,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "Events": "{\r\n    \"click\": \"SavePatch\"\r\n}"
+                }
+            ]
+        },
+        {
+            "Id": "email_template_editor.Center1.1",
+            "FieldName": "Center1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "title-option",
+            "Style": "margin-bottom: 0px;padding: 0;",
+            "XxlCol": 12
+        }
+    ],
+    "GridPolicies": [
+        {
+            "Id": "email_template_editor.Email.3",
+            "FieldName": "Email",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Precision": 7,
+            "Label": "Email",
+            "Width": "186px",
+            "FocusSearch": true,
+            "MinWidth": "186px",
+            "MaxWidth": "186px",
+            "EntityId": "PlanEmailDetail"
+        },
+        {
+            "Id": "email_template_editor.TableName.1",
+            "FieldName": "TableName",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Precision": 3,
+            "Label": "TableName",
+            "Width": "100px",
+            "FocusSearch": true,
+            "MinWidth": "100px",
+            "MaxWidth": "100px",
+            "EntityId": "PlanEmailDetail"
+        },
+        {
+            "Id": "email_template_editor.RecordId.2",
+            "FieldName": "RecordId",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Precision": 3,
+            "Label": "Record",
+            "Width": "327px",
+            "FocusSearch": true,
+            "MinWidth": "327px",
+            "MaxWidth": "327px",
+            "EntityId": "PlanEmailDetail"
+        },
+        {
+            "Id": "email_template_editor.Id.0",
+            "FieldName": "Id",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Precision": 3,
+            "Label": "Id",
+            "Width": "60px",
+            "FocusSearch": true,
+            "MinWidth": "60px",
+            "MaxWidth": "60px",
+            "EntityId": "PlanEmailDetail"
+        },
+        {
+            "Id": "email_template_editor.InsertedDate.5",
+            "FieldName": "InsertedDate",
+            "Order": 5,
+            "ComponentType": "Datepicker",
+            "FormatData": "DD/MM/YYYY HH:mm:ss",
+            "Precision": 7,
+            "Label": "Inserted Date",
+            "Width": "142px",
+            "FocusSearch": true,
+            "MinWidth": "142px",
+            "MaxWidth": "142px",
+            "EntityId": "PlanEmailDetail"
+        },
+        {
+            "Id": "email_template_editor.NextStartDate.4",
+            "FieldName": "NextStartDate",
+            "Order": 4,
+            "ComponentType": "Datepicker",
+            "FormatData": "DD/MM/YYYY HH:mm:ss",
+            "Precision": 3,
+            "Label": "Next Start Date",
+            "Width": "153px",
+            "FocusSearch": true,
+            "MinWidth": "153px",
+            "MaxWidth": "153px",
+            "EntityId": "PlanEmailDetail"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "email_template_editor.btnFinish.2",
+            "FieldName": "btnFinish",
+            "Order": 2,
+            "ComponentType": "Button",
+            "Column": 1,
+            "Label": "Pause",
+            "Icon": "fal fa-pause",
+            "ClassName": "btn detail-button secondary-outline",
+            "Events": "{\r\n    \"click\": \"PauseSchedule\"\r\n}",
+            "ShowExp": "this.Entity.IsStart"
+        },
+        {
+            "Id": "email_template_editor.btnStart.1",
+            "FieldName": "btnStart",
+            "Order": 1,
+            "ComponentType": "Button",
+            "Column": 1,
+            "Label": "Start",
+            "Icon": "fal fa-play",
+            "ClassName": "btn detail-button secondary-outline",
+            "Events": "{\r\n    \"click\": \"StartSchedule\"\r\n}",
+            "ShowExp": "(this.Entity.IsPause || (!this.Entity.IsPause && !this.Entity.IsStart)) && !this.Entity.Id.startsWith('-')"
+        },
+        {
+            "Id": "email_template_editor.btnSave.3",
+            "FieldName": "btnSave",
+            "Order": 3,
+            "ComponentType": "Button",
+            "Column": 1,
+            "Label": "Save",
+            "Icon": "fal fa-save",
+            "ClassName": "btn detail-button primary",
+            "Events": "{\r\n    \"click\": \"SavePatch\"\r\n}"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        }
+    ]
+}

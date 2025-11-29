@@ -1,0 +1,186 @@
+{
+    "Id": "invoice_config",
+    "Name": "invoice-config",
+    "Label": "Invoice Config",
+    "Order": 11,
+    "Icon": "fal fa-square",
+    "EntityId": "Invoice Config",
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "invoice_config.StartNumer.3",
+            "FieldName": "StartNumer",
+            "Order": 3,
+            "ComponentType": "Number",
+            "Label": "Start",
+            "Width": "153px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "153px",
+            "MaxWidth": "153px",
+            "EntityId": "InvoiceConfig"
+        },
+        {
+            "Id": "invoice_config.Description.0",
+            "FieldName": "Description",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "273px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "273px",
+            "MaxWidth": "273px",
+            "EntityId": "InvoiceConfig"
+        },
+        {
+            "Id": "invoice_config.Form.1",
+            "FieldName": "Form",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Form",
+            "Width": "209px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "209px",
+            "MaxWidth": "209px",
+            "EntityId": "InvoiceConfig"
+        },
+        {
+            "Id": "invoice_config.EndNumer.4",
+            "FieldName": "EndNumer",
+            "Order": 4,
+            "ComponentType": "Number",
+            "Label": "End",
+            "Width": "124px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "124px",
+            "MaxWidth": "124px",
+            "EntityId": "InvoiceConfig"
+        },
+        {
+            "Id": "invoice_config.SeriNo.2",
+            "FieldName": "SeriNo",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "SeriNo",
+            "Width": "94px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "InvoiceConfig"
+        },
+        {
+            "Id": "invoice_config.IsMultiple.5",
+            "FieldName": "IsMultiple",
+            "Order": 5,
+            "ComponentType": "Checkbox",
+            "Label": "Multiple",
+            "Width": "111px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "111px",
+            "MaxWidth": "111px",
+            "EntityId": "InvoiceConfig"
+        },
+        {
+            "Id": "invoice_config.CompanyId.6",
+            "FieldName": "CompanyId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Company",
+            "Width": "214px",
+            "Query": "{\r\n    \"sql\": \"select * from Partner as ds where ServiceId = 5\",\r\n    \"total\": \"select count(ds.Id) as total from Partner as ds where ServiceId = 5\"\r\n}",
+            "RefName": "Partner",
+            "Template": "[\r\n    {\r\n        \"FieldName\": \"Name\",\r\n        \"Label\": \"Name\",\r\n        \"ComponentType\": \"Input\",\r\n        \"MaxWidth\": \"500px\",\r\n        \"MinWidth\": \"500px\",\r\n        \"Width\": \"500px\"\r\n    },\r\n    {\r\n        \"FieldName\": \"TaxCode\",\r\n        \"Label\": \"TaxCode\",\r\n        \"ComponentType\": \"TaxCode\",\r\n        \"MaxWidth\": \"100px\",\r\n        \"MinWidth\": \"100px\",\r\n        \"Width\": \"100px\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "ShowHotKey": true,
+            "Editable": true,
+            "MinWidth": "214px",
+            "MaxWidth": "214px",
+            "EntityId": "InvoiceConfig"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "invoice_config.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.InvoiceConfig.1",
+                    "FieldName": "InvoiceConfig",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from InvoiceConfig as ds\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "InvoiceConfig",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

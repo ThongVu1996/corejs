@@ -1,0 +1,184 @@
+{
+    "Id": "workflow_manage",
+    "Name": "workflow-manage",
+    "Label": "Workflow Manage",
+    "Order": 112,
+    "Script": "return {\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"feature-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fas fa-columns",
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "workflow_manage.Order.3",
+            "FieldName": "Order",
+            "Order": 3,
+            "ComponentType": "Number",
+            "Precision": 0,
+            "Label": "Order",
+            "Width": "59px",
+            "FocusSearch": true,
+            "MinWidth": "59px",
+            "MaxWidth": "59px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "workflow_manage.Active.9",
+            "FieldName": "Active",
+            "Order": 9,
+            "ComponentType": "Checkbox",
+            "Label": "Active",
+            "Width": "95px",
+            "FocusSearch": true,
+            "MinWidth": "95px",
+            "MaxWidth": "95px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "workflow_manage.EntityId.5",
+            "FieldName": "EntityId",
+            "Order": 5,
+            "ComponentType": "Input",
+            "Label": "Entity",
+            "Width": "129px",
+            "FocusSearch": true,
+            "MinWidth": "129px",
+            "MaxWidth": "129px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "workflow_manage.Icon.7",
+            "FieldName": "Icon",
+            "Order": 7,
+            "ComponentType": "Input",
+            "Label": "Icon",
+            "Width": "168px",
+            "FocusSearch": true,
+            "MinWidth": "168px",
+            "MaxWidth": "168px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "workflow_manage.ParentId.8",
+            "FieldName": "ParentId",
+            "Order": 8,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Parent",
+            "Width": "85px",
+            "Query": "{\r\n    \"sql\": \"select * from Feature as ds\",\r\n    \"total\": \"select count(ds.Id) as total from Feature as ds\"\r\n}",
+            "RefName": "Feature",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "85px",
+            "MaxWidth": "85px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "workflow_manage.Name.6",
+            "FieldName": "Name",
+            "Order": 6,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "290px",
+            "FocusSearch": true,
+            "MinWidth": "290px",
+            "MaxWidth": "290px",
+            "EntityId": "Feature"
+        },
+        {
+            "Id": "workflow_manage.Label.4",
+            "FieldName": "Label",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Label",
+            "Width": "290px",
+            "FocusSearch": true,
+            "MinWidth": "290px",
+            "MaxWidth": "290px",
+            "EntityId": "Feature"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "workflow_manage.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Feature.1_2",
+                    "FieldName": "Feature",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from Feature as ds where ds.IsFlow = 1\",\r\n    \"total\": \"select count(ds.Id) as total from Feature as ds where ds.IsFlow = 1\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Feature",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

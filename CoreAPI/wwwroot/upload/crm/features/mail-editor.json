@@ -1,0 +1,83 @@
+{
+    "Id": "mail_editor",
+    "Name": "mail-editor",
+    "Label": "Mail Editor",
+    "Order": 111,
+    "Style": "width: 99%",
+    "Icon": "fal fa-user",
+    "EntityId": "Feature",
+    "IgnoreEncode": true,
+    "FeaturePolicies": [
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "mail_editor.Main.1",
+            "FieldName": "Main",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Main.Container.2_1",
+                    "FieldName": "Container",
+                    "Order": 2,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Container.node"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

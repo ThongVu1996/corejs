@@ -1,0 +1,266 @@
+{
+    "Id": "accountno",
+    "Name": "accountno",
+    "Label": "Account No",
+    "Order": 11,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {\r\n            InsertedBy: this.Token.UserId\r\n        }\r\n        this.OpenPopup(\"accountno-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"accountno-editor\", entity);\r\n    }\r\n}",
+    "Icon": "far fa-th-list",
+    "IsMenu": true,
+    "EntityId": "AccountNo",
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "accountno.Name.2",
+            "FieldName": "Name",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Account Name",
+            "Width": "252px",
+            "FocusSearch": true,
+            "MinWidth": "252px",
+            "MaxWidth": "252px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "FormatData": "!this.Entity.ParentId ? `<span style=\"font-weight:700\">${this.Entity.Code}</span>` : `<span style=\"margin-left: 1rem;\">${this.Entity.Code}</span>`",
+            "Label": "Account No",
+            "Width": "77px",
+            "FocusSearch": true,
+            "MinWidth": "77px",
+            "MaxWidth": "77px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.No.8",
+            "FieldName": "No",
+            "Order": 8,
+            "ComponentType": "Number",
+            "Label": "No",
+            "Width": "33px",
+            "FocusSearch": true,
+            "MinWidth": "33px",
+            "MaxWidth": "33px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.Description.5",
+            "FieldName": "Description",
+            "Order": 5,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "171px",
+            "FocusSearch": true,
+            "MinWidth": "171px",
+            "MaxWidth": "171px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.ParentId.9",
+            "FieldName": "ParentId",
+            "Order": 9,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Primary Account",
+            "Width": "142px",
+            "Query": "{\r\n    \"sql\": \"select * from AccountNo as ds\",\r\n    \"total\": \"select count(ds.Id) as total from AccountNo as ds\"\r\n}",
+            "RefName": "AccountNo",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "142px",
+            "MaxWidth": "142px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.NameEnglish.4",
+            "FieldName": "NameEnglish",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Account Name EN",
+            "Width": "269px",
+            "FocusSearch": true,
+            "MinWidth": "269px",
+            "MaxWidth": "269px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.CurrencyId.6",
+            "FieldName": "CurrencyId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Currency",
+            "Events": "{\"change\":\"CheckCurrency\"}",
+            "Width": "115px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Currency\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "115px",
+            "MaxWidth": "115px",
+            "OrderBy": "ds.Enum asc",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.OgCurrencyId.7",
+            "FieldName": "OgCurrencyId",
+            "Order": 7,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "OG Currency",
+            "Events": "{\"change\":\"CheckCurrency\"}",
+            "Width": "115px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Currency\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "115px",
+            "MaxWidth": "115px",
+            "OrderBy": "ds.Enum asc",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.TypeId.3",
+            "FieldName": "TypeId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "Row": 100,
+            "Label": "Account Type",
+            "Width": "149px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"Debit Balance\"\r\n    }\r\n]",
+            "Template": "[\r\n    {\r\n        \"FieldName\": \"Name\",\r\n        \"Label\": \"Name\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "MinWidth": "149px",
+            "MaxWidth": "149px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.Active.10",
+            "FieldName": "Active",
+            "Order": 10,
+            "ComponentType": "Checkbox",
+            "Label": "Active",
+            "Width": "47px",
+            "FocusSearch": true,
+            "MinWidth": "47px",
+            "MaxWidth": "47px",
+            "EntityId": "AccountNo"
+        },
+        {
+            "Id": "accountno.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\r\n    \"click\": \"Edit\"\r\n}",
+            "Width": "34px",
+            "FocusSearch": true,
+            "MinWidth": "34px",
+            "MaxWidth": "34px",
+            "EntityId": "AccountNo"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "accountno.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.AccountNo.1",
+                    "FieldName": "AccountNo",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 500,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Query": "{\r\n    \"sql\": \"select * from AccountNo as ds\",\r\n    \"total\": \"select count(ds.Id) as total from AccountNo as ds\"\r\n}",
+                    "RefName": "AccountNo",
+                    "OrderBy": "ds.[Code] asc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "ACC",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanDelete": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        }
+    ],
+    "UserSettings": [
+        {
+            "Id": "067930b6-0786-78ec-8000-76cf66304725",
+            "ComponentId": "01945994-42ae-707d-89e2-d00ac0aac7e2",
+            "UserId": "00781eb8-0000-0000-8000-52bf71dcaef7",
+            "Value": "[{\"Id\":\"01945a72-c48e-766f-b6c9-e84615ea7232\",\"FieldName\":\"btnEdit\",\"Order\":0,\"Width\":\"34px\"},{\"Id\":\"01945994-434b-7564-afa1-f00a5830f71e\",\"FieldName\":\"Code\",\"Order\":1,\"Width\":\"153px\"},{\"Id\":\"01945994-4314-7029-a867-cb48cadde6e4\",\"FieldName\":\"Name\",\"Order\":2,\"Width\":\"252px\"},{\"Id\":\"0194599d-f6ff-73ce-8c4d-9c51c032341e\",\"FieldName\":\"TypeId\",\"Order\":3,\"Width\":\"149px\"},{\"Id\":\"01945999-a3af-7356-b340-54f7f8a7a819\",\"FieldName\":\"NameEnglish\",\"Order\":4,\"Width\":\"97px\"},{\"Id\":\"01945994-4431-75a8-9e42-a26a92744eb6\",\"FieldName\":\"Description\",\"Order\":5,\"Width\":\"171px\"},{\"Id\":\"0194599a-5b9c-762c-ac6f-b800447d682f\",\"FieldName\":\"CurrencyId\",\"Order\":6,\"Width\":\"115px\"},{\"Id\":\"0194599a-86e6-7608-8f12-6b0bff2a197a\",\"FieldName\":\"OgCurrencyId\",\"Order\":7,\"Width\":\"115px\"},{\"Id\":\"01945994-4398-70c3-a388-ae6fd05a2890\",\"FieldName\":\"No\",\"Order\":8,\"Width\":\"123px\"},{\"Id\":\"01945994-447d-743a-acbe-96c7b798ce6b\",\"FieldName\":\"ParentId\",\"Order\":9,\"Width\":\"142px\"},{\"Id\":\"0194599f-6312-734c-8e1e-263afb475e01\",\"FieldName\":\"Active\",\"Order\":10,\"Width\":\"68px\"}]"
+        }
+    ]
+}

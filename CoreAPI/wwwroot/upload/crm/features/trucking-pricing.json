@@ -1,0 +1,366 @@
+{
+    "Id": "trucking_pricing",
+    "Name": "trucking-pricing",
+    "Label": "Trucking Pricing",
+    "Order": 2,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {\r\n            StatusId: 1,\r\n            TypeId: 3,\r\n            ServiceId: 1,\r\n            CreatedOn: this.dayjs().format('YYYY-MM-DD'),\r\n            FromDate: this.dayjs().format('YYYY-MM-DD'),\r\n            InsertedBy: this.Token.UserId\r\n        }\r\n        this.OpenPopup(\"trucking-pricing-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"trucking-pricing-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-truck",
+    "IsMenu": true,
+    "EntityId": "Pricing",
+    "GridPolicies": [
+        {
+            "Id": "trucking_pricing.ServiceId.4",
+            "FieldName": "ServiceId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Service",
+            "Width": "92px",
+            "Query": "[\r\n    {\r\n        \"Id\": 15,\r\n        \"Name\": \"FCL TRUCKING\"\r\n    },\r\n    {\r\n        \"Id\": 10,\r\n        \"Name\": \"FTL TRUCKING\"\r\n    },\r\n    {\r\n        \"Id\": 12,\r\n        \"Name\": \"LTL TRUCKING\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "MinWidth": "92px",
+            "MaxWidth": "92px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.ModeId.5",
+            "FieldName": "ModeId",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Type",
+            "Width": "43px",
+            "RefName": "MasterData",
+            "FocusSearch": true,
+            "MinWidth": "43px",
+            "MaxWidth": "43px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.ToDate.12",
+            "FieldName": "ToDate",
+            "Order": 12,
+            "ComponentType": "Datepicker",
+            "Row": 50,
+            "Label": "Valid Until",
+            "Width": "85px",
+            "FocusSearch": true,
+            "MinWidth": "85px",
+            "MaxWidth": "85px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.ReturnsId.10",
+            "FieldName": "ReturnsId",
+            "Order": 10,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "<i class=\"fas fa-map-marker-alt\"></i> Returns CTNR",
+            "Width": "64px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "64px",
+            "MaxWidth": "64px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"Edit\"}",
+            "Width": "34px",
+            "FocusSearch": true,
+            "MinWidth": "34px",
+            "MaxWidth": "34px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.AmountText.8",
+            "FieldName": "AmountText",
+            "Order": 8,
+            "ComponentType": "Input",
+            "GroupFormat": ";",
+            "Label": "Trucking",
+            "Width": "479px",
+            "FocusSearch": true,
+            "MinWidth": "479px",
+            "MaxWidth": "479px",
+            "EntityId": "Pricing",
+            "IsMultiple": true
+        },
+        {
+            "Id": "trucking_pricing.PkEmptyId.9",
+            "FieldName": "PkEmptyId",
+            "Order": 9,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "<i class=\"fas fa-map-marker-alt\"></i> PK Empty CTNR",
+            "Width": "64px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "HasFilter": true,
+            "MinWidth": "64px",
+            "MaxWidth": "64px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.PodId.7",
+            "FieldName": "PodId",
+            "Order": 7,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "<i class=\"fas fa-map-marker-alt\"></i> POD",
+            "Width": "82px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "82px",
+            "MaxWidth": "82px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.FromDate.11",
+            "FieldName": "FromDate",
+            "Order": 11,
+            "ComponentType": "Datepicker",
+            "Row": 50,
+            "Label": "Valid From",
+            "Width": "85px",
+            "FocusSearch": true,
+            "MinWidth": "85px",
+            "MaxWidth": "85px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.VendorId.2",
+            "FieldName": "VendorId",
+            "Order": 2,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Provider",
+            "Width": "130px",
+            "RefName": "Partner",
+            "FocusSearch": true,
+            "MinWidth": "130px",
+            "MaxWidth": "130px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.PolId.6",
+            "FieldName": "PolId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "<i class=\"fas fa-map-marker-alt\"></i> POL",
+            "Width": "88px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "88px",
+            "MaxWidth": "88px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.CarrierId.3",
+            "FieldName": "CarrierId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Carrier",
+            "Width": "211px",
+            "RefName": "Partner",
+            "FocusSearch": true,
+            "MinWidth": "211px",
+            "MaxWidth": "211px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.InsertedBy.13",
+            "FieldName": "InsertedBy",
+            "Order": 13,
+            "ComponentType": "Dropdown",
+            "FormatData": "<div class=\"user-avatar\">\n    <img src=\"{Avatar}\" alt=\"{FullName}\" class=\"avatar\">\n    <a class=\"full-name\">{FullName}</a>\n</div>",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Created on",
+            "Width": "85px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "MinWidth": "85px",
+            "MaxWidth": "85px",
+            "EntityId": "Pricing"
+        },
+        {
+            "Id": "trucking_pricing.Valid.1",
+            "FieldName": "Valid",
+            "Order": 1,
+            "ComponentType": "Label",
+            "FormatData": "return (this.dayjs(this.Entity.FromDate) < this.dayjs() && (!this.Entity.ToDate || (this.Entity.ToDate &&  this.dayjs(this.Entity.ToDate ) > this.dayjs()))) ? \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #28a745;'>Valid</span>\" : \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'>InValid</span>\";",
+            "Label": "Status",
+            "Width": "65px",
+            "FocusSearch": true,
+            "MinWidth": "65px",
+            "MaxWidth": "65px",
+            "EntityId": "Pricing"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "trucking_pricing.Section.1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "Label": "All",
+            "Icon": "fal fa-border-all mr-1",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Pricing.1_3",
+                    "FieldName": "Pricing",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "BookingALL",
+                    "ClassName": "sticky",
+                    "Events": "{\"dblclick\":\"Edit\"}",
+                    "Query": "{\r\n    \"sql\": \"select * from Pricing as ds where TypeId = 3\",\r\n    \"total\": \"select count(ds.Id) as total from Pricing as ds where TypeId = 3\"\r\n}",
+                    "RefName": "Pricing",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "trucking_pricing.Section.3",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "Private",
+            "ClassName": "scroll-content",
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Pricing.3_3",
+                    "FieldName": "Pricing",
+                    "Order": 3,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "Events": "{\"dblclick\":\"Edit\"}",
+                    "Query": "{\r\n    \"sql\": \"select * from Pricing as ds where IsPublic = 0 and TypeId = 3\",\r\n    \"total\": \"select count(ds.Id) as total from Pricing as ds where IsPublic = 0 and TypeId = 3\"\r\n}",
+                    "RefName": "Pricing",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "trucking_pricing.Section.2",
+            "Order": 2,
+            "ComponentType": "Section",
+            "Label": "Public",
+            "ClassName": "scroll-content",
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Pricing.2_3",
+                    "FieldName": "Pricing",
+                    "Order": 2,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "BookingNew",
+                    "ClassName": "sticky",
+                    "Events": "{\"dblclick\":\"Edit\"}",
+                    "Query": "{\r\n    \"sql\": \"select * from Pricing as ds where IsPublic = 1 and TypeId = 3\",\r\n    \"total\": \"select count(ds.Id) as total from Pricing as ds where IsPublic = 1 and TypeId = 3\"\r\n}",
+                    "RefName": "Pricing",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "CanRead": true,
+            "CanWrite": true,
+            "CanDelete": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "CanRead": true,
+            "CanReadAll": true,
+            "TableName": "Feature"
+        }
+    ]
+}

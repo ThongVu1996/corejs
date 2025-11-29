@@ -1,0 +1,55 @@
+{
+    "Id": "flows",
+    "Name": "flows",
+    "Label": "Flows",
+    "Order": -1,
+    "Icon": "fal fa-network-wired",
+    "IsPublic": true,
+    "IgnoreEncode": true,
+    "FeaturePolicies": [
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        }
+    ]
+}

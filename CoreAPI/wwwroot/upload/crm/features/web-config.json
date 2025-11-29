@@ -1,0 +1,107 @@
+{
+    "Id": "web_config",
+    "Name": "web-config",
+    "Label": "Web Config",
+    "Order": 7,
+    "Icon": "fal fa-solar-system",
+    "IsMenu": true,
+    "GridPolicies": [
+        {
+            "Id": "web_config.Value.1",
+            "FieldName": "Value",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Width": "829px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "829px",
+            "MaxWidth": "829px",
+            "EntityId": "WebConfig"
+        },
+        {
+            "Id": "web_config.Key.0",
+            "FieldName": "Key",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Key",
+            "Width": "165px",
+            "FocusSearch": true,
+            "MinWidth": "165px",
+            "MaxWidth": "165px",
+            "EntityId": "WebConfig"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "web_config.Lang.1",
+            "FieldName": "Lang",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Lang.WebConfig.1",
+                    "FieldName": "WebConfig",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from WebConfig as ds\",\r\n    \"total\": \"select count(ds.Id) as total from WebConfig as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "WebConfig",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

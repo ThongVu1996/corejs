@@ -1,0 +1,271 @@
+{
+    "Id": "terminal",
+    "Name": "terminal",
+    "Label": "Terminal",
+    "Order": 13,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {}\r\n        this.OpenPopup(\"terminal-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"terminal-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-location",
+    "EntityId": "Terminal",
+    "GridPolicies": [
+        {
+            "Id": "terminal.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Column": 1,
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"Edit\"}",
+            "Width": "35px",
+            "MinWidth": "35px",
+            "MaxWidth": "35px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.CountryId.3",
+            "FieldName": "CountryId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Country",
+            "Width": "149px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Country Manage'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Country Manage'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "149px",
+            "MaxWidth": "149px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "158px",
+            "MinWidth": "158px",
+            "MaxWidth": "158px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.Name.2",
+            "FieldName": "Name",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "256px",
+            "MinWidth": "256px",
+            "MaxWidth": "256px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.Active.7",
+            "FieldName": "Active",
+            "Order": 7,
+            "ComponentType": "Checkbox",
+            "Label": "Active",
+            "Width": "84px",
+            "MinWidth": "84px",
+            "MaxWidth": "84px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.Address.6",
+            "FieldName": "Address",
+            "Order": 6,
+            "ComponentType": "Input",
+            "Label": "Address",
+            "Width": "178px",
+            "MinWidth": "178px",
+            "MaxWidth": "178px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.InsertedBy.8",
+            "FieldName": "InsertedBy",
+            "Order": 8,
+            "ComponentType": "Dropdown",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Inserted By",
+            "Width": "74px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "MinWidth": "74px",
+            "MaxWidth": "74px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.InsertedDate.9",
+            "FieldName": "InsertedDate",
+            "Order": 9,
+            "ComponentType": "Datepicker",
+            "Label": "Inserted Date",
+            "Width": "148px",
+            "MinWidth": "148px",
+            "MaxWidth": "148px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.UpdatedBy.10",
+            "FieldName": "UpdatedBy",
+            "Order": 10,
+            "ComponentType": "Dropdown",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "UpdatedBy",
+            "Width": "157px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "MinWidth": "157px",
+            "MaxWidth": "157px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.UpdatedDate.11",
+            "FieldName": "UpdatedDate",
+            "Order": 11,
+            "ComponentType": "Datepicker",
+            "Label": "Updated Date",
+            "Width": "167px",
+            "MinWidth": "167px",
+            "MaxWidth": "167px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.ZoneId.4",
+            "FieldName": "ZoneId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Zone",
+            "Width": "149px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Country Manage'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Country Manage'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "149px",
+            "MaxWidth": "149px",
+            "EntityId": "Terminal"
+        },
+        {
+            "Id": "terminal.ServiceIds.5",
+            "FieldName": "ServiceIds",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Service",
+            "Width": "225px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Terminal Service'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Terminal Service'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "225px",
+            "MaxWidth": "225px",
+            "EntityId": "Terminal",
+            "IsMultiple": true
+        }
+    ],
+    "Components": [
+        {
+            "Id": "terminal.Section.1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "Label": "All",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Terminal.1",
+                    "FieldName": "Terminal",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "TerminalAll",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Query": "{\r\n    \"sql\": \"select * from Terminal as ds\",\r\n    \"total\": \"select count(ds.Id) as total from Terminal as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Terminal",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "terminal.Section.2",
+            "Order": 2,
+            "ComponentType": "Section",
+            "Label": "Port",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true
+        },
+        {
+            "Id": "terminal.Section.3",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "Warehouse",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        }
+    ]
+}

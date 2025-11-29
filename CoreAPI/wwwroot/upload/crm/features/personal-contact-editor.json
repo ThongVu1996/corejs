@@ -1,0 +1,200 @@
+{
+    "Id": "personal_contact_editor",
+    "Name": "personal-contact-editor",
+    "Label": "Personal Contact Editor",
+    "Order": 111,
+    "Style": "width:600px",
+    "Script": "return {\r\n    GetInfo: async function (component, entity) {\r\n        if (this.Entity.TaxCode == null || this.Entity.TaxCode == \"\") {\r\n            this.Toast.Warning(\"Not find taxcode\");\r\n            return;\r\n        }\r\n        this.Toast.Warning(\"Waiting search infomation by taxcode\");\r\n        const response = await fetch('https://api.vietqr.io/v2/business/' + this.Entity.TaxCode);\r\n        var data = await response.json();\r\n        if (data.data == null) {\r\n            this.Toast.Warning(\"Not find taxcode\");\r\n            return;\r\n        }\r\n        this.Entity.Name = data.data.shortName;\r\n        this.Entity.CompanyName = data.data.internationalName;\r\n        this.Entity.CompanyNameInv = data.data.name;\r\n        this.Entity.Address = data.data.address;\r\n        this.Entity.AddressInv = data.data.address;\r\n        this.UpdateView(false, false, \"Name\", \"CompanyName\", \"CompanyNameInv\", \"Address\", \"AddressInv\");\r\n        this.Toast.Success(\"Update taxcode success\")\r\n    },\r\n    ToastInfo: function (component) {\r\n        this.Toast.Success(\"Input search tax code\")\r\n    },\r\n    SendMail: function () {\r\n        if (!this.Entity.Email || this.Entity.Email == \"\") {\r\n            this.Toast.Warning(\"Email is requied\");\r\n            return;\r\n        }\r\n        var entity = {\r\n            To: this.Entity.Email,\r\n            Text: \"\",\r\n            Subject: \"\"\r\n        }\r\n        this.OpenPopup(\"sendmail-editor\", entity);\r\n    },\r\n    OnSave: function (form, gridview) {\r\n        var detail = gridview.find(x => x.IsListView && x.Meta.FieldName == \"PartnerContact\");\r\n        if ((detail && detail.AllListViewItem.length > 0)) {\r\n            var firstRow = detail.AllListViewItem[0];\r\n            if (firstRow) {\r\n                this.Entity.ContactName = firstRow.Entity.ContactName;\r\n                this.Entity.ContactPhoneNumber = firstRow.Entity.ContactPhoneNumber;\r\n                this.Entity.ContactEmail = firstRow.Entity.ContactEmail;\r\n            }\r\n        }\r\n    },\r\n    Prospect: function (form, gridview) {\r\n        this.EditForm.OpenConfig(\"Move to prospect customer!\", () => {\r\n            this.EditForm.Entity.TypeId = 2;\r\n            this.EditForm.Entity.SaleId = this.Token.UserId;\r\n            this.EditForm.Dirty = true;\r\n            this.EditForm.SavePatch(true).then(() => {\r\n                this.EditForm.Dispose();\r\n                this.OpenFrom.OpenPopup(\"prospect-editor\", this.EditForm.Entity);\r\n            });\r\n        });\r\n    },\r\n    OnSaveAdd: function (form, gridview) {\r\n        this.EditForm.TypeId = 2;\r\n\r\n    },\r\n    SaveAs: async function (btn) {\r\n        var check = await this.IsFormValid();\r\n        if (!check) {\r\n            return;\r\n        }\r\n        this.Entity.Id = this.Uuid7.NewGuid();\r\n        this.Entity.Code = null;\r\n        this.Entity.TypeId = 1;\r\n        this.Entity.ServiceId = 1;\r\n        this.Entity.SaleId = this.Token.UserId;\r\n        this.UpdateView(true);\r\n        this.Dirty = true;\r\n        this.Toast.Success(\"Save as success\");\r\n    },\r\n    OnSaveAdd: function (form, gridview) {\r\n        this.Entity = {\r\n            Id: this.Uuid7.NewGuid(),\r\n            Code: null,\r\n            ServiceId: 1,\r\n            TypeId: 1,\r\n            ActionId: 1,\r\n            SaleId: this.Token.UserId\r\n        }\r\n    }\r\n}",
+    "Events": "{\r\n    \"onsave\": \"OnSave\",\r\n    \"onsaveadd\": \"OnSaveAdd\"\r\n}",
+    "EntityId": "PartnerContact",
+    "Components": [
+        {
+            "Id": "personal_contact_editor.Full.1",
+            "FieldName": "Full",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XsCol": 6,
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Full.Common.1_3",
+                    "FieldName": "Common",
+                    "Order": 1,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XsCol": 6,
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Common.Note.6",
+                            "FieldName": "Note",
+                            "Order": 6,
+                            "ComponentType": "Textarea",
+                            "Column": 12,
+                            "Label": "Note",
+                            "ShowLabel": true,
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Common.ContactEmail.3",
+                            "FieldName": "ContactEmail",
+                            "Order": 3,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Email",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.JobTiles.4",
+                            "FieldName": "JobTiles",
+                            "Order": 4,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Job Tiles",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.ContactName.1",
+                            "FieldName": "ContactName",
+                            "Order": 1,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Row": 50,
+                            "Label": "Name",
+                            "ShowLabel": true,
+                            "Events": "{\"change\":\"GetInfo\"}",
+                            "DefaultVal": "1989898989898989"
+                        },
+                        {
+                            "Id": "Common.Birthday.5",
+                            "FieldName": "Birthday",
+                            "Order": 5,
+                            "ComponentType": "Datepicker",
+                            "Column": 6,
+                            "Label": "Birthday",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.ContactPhoneNumber.2",
+                            "FieldName": "ContactPhoneNumber",
+                            "Order": 2,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Phone Number",
+                            "ShowLabel": true,
+                            "DefaultVal": "11111"
+                        },
+                        {
+                            "Id": "Common.GenderId.5",
+                            "FieldName": "GenderId",
+                            "Order": 5,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "Column": 6,
+                            "Row": 100,
+                            "Label": "Sex",
+                            "ShowLabel": true,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Gender'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Gender'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Full.btnSave.3_3",
+                    "FieldName": "btnSave",
+                    "Order": 3,
+                    "ComponentType": "Button",
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        },
+        {
+            "Id": "personal_contact_editor.Button.8",
+            "FieldName": "Button",
+            "Order": 8,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "XxlOuterColumn": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSave.3_4",
+                    "FieldName": "btnSave",
+                    "Order": 3,
+                    "ComponentType": "Button",
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        },
+        {
+            "Id": "personal_contact_editor.Center.5",
+            "FieldName": "Center",
+            "Order": 5,
+            "ComponentType": "Section",
+            "ClassName": "title-group",
+            "Style": "margin-bottom: 0px;padding: 0;",
+            "XxlCol": 12
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "CanRead": true,
+            "CanWrite": true,
+            "CanDelete": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        }
+    ]
+}

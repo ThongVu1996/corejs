@@ -1,0 +1,125 @@
+{
+    "Id": "team_group",
+    "Name": "team-group",
+    "Label": "Team Group",
+    "Order": 3,
+    "Icon": "fal fa-users-class",
+    "IsMenu": true,
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "team_group.Name.1",
+            "FieldName": "Name",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "177px",
+            "Editable": true,
+            "MinWidth": "177px",
+            "MaxWidth": "177px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "team_group.Code.0",
+            "FieldName": "Code",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "102px",
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "team_group.Description.2",
+            "FieldName": "Description",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "172px",
+            "Editable": true,
+            "MinWidth": "172px",
+            "MaxWidth": "172px",
+            "EntityId": "MasterData"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "team_group.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.MasterData.1_7",
+                    "FieldName": "MasterData",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{\r\n    \"ParentId\":\"00fb006c-0000-0000-8000-71f2a4658d3c\"\r\n}",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from MasterData as ds where ds.ParentId = '00fb006c-0000-0000-8000-71f2a4658d3c'\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds where ds.ParentId = '00fb006c-0000-0000-8000-71f2a4658d3c'\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "MasterData",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

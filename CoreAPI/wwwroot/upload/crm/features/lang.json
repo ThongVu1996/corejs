@@ -1,0 +1,121 @@
+{
+    "Id": "lang",
+    "Name": "lang",
+    "Label": "Lang",
+    "Order": 5,
+    "Icon": "fal fa-globe-americas",
+    "IsMenu": true,
+    "GridPolicies": [
+        {
+            "Id": "lang.LangCode.0",
+            "FieldName": "LangCode",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Lang Code",
+            "Width": "84px",
+            "Editable": true,
+            "MinWidth": "84px",
+            "MaxWidth": "84px",
+            "EntityId": "Dictionary"
+        },
+        {
+            "Id": "lang.Key.1",
+            "FieldName": "Key",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Key",
+            "Width": "417px",
+            "Editable": true,
+            "MinWidth": "417px",
+            "MaxWidth": "417px",
+            "EntityId": "Dictionary"
+        },
+        {
+            "Id": "lang.Value.2",
+            "FieldName": "Value",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Value",
+            "Width": "197px",
+            "Editable": true,
+            "MinWidth": "197px",
+            "MaxWidth": "197px",
+            "EntityId": "Dictionary"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "lang.Lang.1",
+            "FieldName": "Lang",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Lang.Dictionary.1",
+                    "FieldName": "Dictionary",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from Dictionary as ds\",\r\n    \"total\": \"select count(ds.Id) as total from Dictionary as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Dictionary",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

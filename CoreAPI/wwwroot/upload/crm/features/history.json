@@ -1,0 +1,140 @@
+{
+    "Id": "history",
+    "Name": "history",
+    "Label": "History",
+    "Order": 8,
+    "Icon": "fal fa-history",
+    "IsMenu": true,
+    "GridPolicies": [
+        {
+            "Id": "history.InsertedBy.3",
+            "FieldName": "InsertedBy",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{FullName}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "InsertedBy",
+            "Width": "197px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "MinWidth": "197px",
+            "MaxWidth": "197px",
+            "OrderBy": "ds.InsertedDate desc",
+            "EntityId": "History"
+        },
+        {
+            "Id": "history.TextContent.0",
+            "FieldName": "TextContent",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Text Content",
+            "Width": "1086px",
+            "FocusSearch": true,
+            "MinWidth": "1086px",
+            "MaxWidth": "1086px",
+            "EntityId": "History"
+        },
+        {
+            "Id": "history.InsertedDate.2",
+            "FieldName": "InsertedDate",
+            "Order": 2,
+            "ComponentType": "Datepicker",
+            "FormatData": "DD/MM/YYYY HH:mm",
+            "Label": "InsertedDate",
+            "Width": "197px",
+            "FocusSearch": true,
+            "MinWidth": "197px",
+            "MaxWidth": "197px",
+            "EntityId": "History"
+        },
+        {
+            "Id": "history.TableName.1",
+            "FieldName": "TableName",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Table Name",
+            "Width": "165px",
+            "FocusSearch": true,
+            "MinWidth": "165px",
+            "MaxWidth": "165px",
+            "EntityId": "History"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "history.Lang.1",
+            "FieldName": "Lang",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Lang.History.1",
+                    "FieldName": "History",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from History as ds where TableName is not null\",\r\n    \"total\": \"select count(ds.Id) as total from History as ds where TableName is not null\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "History",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

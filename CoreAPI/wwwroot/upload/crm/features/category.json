@@ -1,0 +1,176 @@
+{
+    "Id": "category",
+    "Name": "category",
+    "Label": "Category",
+    "Order": 2,
+    "Script": "return {\r\n    AddNew() {\r\n        this.OpenPopup(\"component-editor\", null);\r\n    },\r\n    Hello() {\r\n        alert(\"Hello\");\r\n    }\r\n}\r\n",
+    "Icon": "fal fa-list",
+    "IsMenu": true,
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "category.Name.3",
+            "FieldName": "Name",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        },
+        {
+            "Id": "category.Label.3",
+            "FieldName": "Label",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        },
+        {
+            "Id": "category.IsPublic.3",
+            "FieldName": "IsPublic",
+            "Order": 3,
+            "ComponentType": "Checkbox",
+            "Label": "IsPublic",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        },
+        {
+            "Id": "category.LoadEntity.3",
+            "FieldName": "LoadEntity",
+            "Order": 3,
+            "ComponentType": "Checkbox",
+            "Label": "LoadEntity",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        },
+        {
+            "Id": "category.EntityName.3",
+            "FieldName": "EntityName",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Entity",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        },
+        {
+            "Id": "category.IsPublic.3_1",
+            "FieldName": "IsPublic",
+            "Order": 3,
+            "ComponentType": "Checkbox",
+            "Label": "IsPublic",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        },
+        {
+            "Id": "category.Style.3",
+            "FieldName": "Style",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Style",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        },
+        {
+            "Id": "6e63c20d-2788-4776-9da0-4cfe7c98rrrr",
+            "FieldName": "Id",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Id",
+            "ShowLabel": true,
+            "created_by": "GridView",
+            "EntityId": "GridView"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "category.Section.8",
+            "Order": 8,
+            "ComponentType": "Section",
+            "ClassName": "wrapper scroll-content",
+            "Width": "100%",
+            "XxlCol": 3,
+            "Components": [
+                {
+                    "Id": "Section.Section.9_1",
+                    "Order": 9,
+                    "ComponentType": "Section",
+                    "Label": "Component",
+                    "ClassName": "wrapper",
+                    "IsTab": true,
+                    "XxlOuterColumn": 3,
+                    "Components": [
+                        {
+                            "Id": "Section.GridView.1",
+                            "FieldName": "GridView",
+                            "Order": 1,
+                            "ComponentType": "GridView",
+                            "Row": 50,
+                            "CanSearch": true,
+                            "ClassName": "sticky",
+                            "Query": "{ \"sql\" : \"select * from Component as ds\" , \"total\" : \"select count(ds.Id) as total from Component as ds\" }",
+                            "RefName": "Component",
+                            "ShowHotKey": true,
+                            "OrderBy": "ds.InsertedDate desc"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        }
+    ]
+}

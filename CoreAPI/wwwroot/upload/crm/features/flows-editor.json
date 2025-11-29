@@ -1,0 +1,341 @@
+{
+    "Id": "flows_editor",
+    "Name": "flows-editor",
+    "Label": "Flows Editor",
+    "Order": 111,
+    "Style": "width:1100px;",
+    "Script": "return {\r\n    GetInfo: async function (component, entity) {\r\n        if (this.Entity.TaxCode == null || this.Entity.TaxCode == \"\") {\r\n            this.Toast.Warning(\"Not find taxcode\");\r\n            return;\r\n        }\r\n        this.Toast.Warning(\"Waiting search infomation by taxcode\");\r\n        const response = await fetch('https://api.vietqr.io/v2/business/' + this.Entity.TaxCode);\r\n        const data = await response.json();\r\n        if (data.data == null) {\r\n            this.Toast.Warning(\"Not find taxcode\");\r\n            return;\r\n        }\r\n        this.Entity.Name = data.data.shortName || data.data.internationalName;\r\n        this.Entity.CompanyName = data.data.internationalName;\r\n        this.Entity.CompanyNameInv = data.data.name;\r\n        this.Entity.Address = data.data.address;\r\n        this.Entity.AddressInv = data.data.address;\r\n        this.UpdateView(false, false, \"Name\", \"CompanyName\", \"CompanyNameInv\", \"Address\", \"AddressInv\");\r\n        this.Toast.Success(\"Update taxcode success\");\r\n    },\r\n    ToastInfo: function (component) {\r\n        this.Toast.Success(\"Input search tax code\")\r\n    },\r\n    SendMail: function () {\r\n        if (!this.Entity.Email || this.Entity.Email == \"\") {\r\n            this.Toast.Warning(\"Email is requied\");\r\n            return;\r\n        }\r\n        var entity = {\r\n            To: this.Entity.Email,\r\n            Text: \"\",\r\n            Subject: \"\"\r\n        }\r\n        this.OpenPopup(\"sendmail-editor\", entity);\r\n    },\r\n    OnSave: function (form, gridview) {\r\n        var detail = gridview.find(x => x.IsListView && x.Meta.FieldName == \"PartnerContact\");\r\n        if ((detail && detail.AllListViewItem.length > 0)) {\r\n            var mainRow = detail.AllListViewItem.find(item => item.Entity.IsMain) || detail.AllListViewItem[0];\r\n            if (mainRow) {\r\n                this.Entity.ContactName = mainRow.Entity.ContactName;\r\n                this.Entity.ContactPhoneNumber = mainRow.Entity.ContactPhoneNumber;\r\n                this.Entity.ContactEmail = mainRow.Entity.ContactEmail;\r\n            }\r\n        }\r\n    },\r\n    Prospect: function (form, gridview) {\r\n        this.EditForm.OpenConfig(\"Move to prospect customer!\", () => {\r\n            this.EditForm.Entity.TypeId = 2;\r\n            this.EditForm.Entity.SaleId = this.Token.UserId;\r\n            this.EditForm.Dirty = true;\r\n            this.EditForm.SavePatch(true).then(() => {\r\n                this.EditForm.Dispose();\r\n                this.OpenFrom.OpenPopup(\"prospect-editor\", this.EditForm.Entity);\r\n            });\r\n        });\r\n    },\r\n    SaveAs: async function (btn) {\r\n        var newEntity = JSON.parse(JSON.stringify(this.Entity));\r\n        this.Entity = newEntity;\r\n        this.Entity.Id = this.Uuid7.NewGuid();\r\n        this.Entity.Code = null;\r\n        this.Entity.TypeId = 1;\r\n        this.Entity.ServiceId = 1;\r\n        this.Entity.SaleId = this.Token.UserId;\r\n        this.UpdateView(true);\r\n        this.Dirty = true;\r\n        this.Toast.Success(\"Save as success\");\r\n    },\r\n    OnSaveAdd: function (form, gridview) {\r\n        this.Entity = {\r\n            Id: this.Uuid7.NewGuid(),\r\n            Code: null,\r\n            ServiceId: 1,\r\n            TypeId: 1,\r\n            ActionId: 1,\r\n            SaleId: this.Token.UserId\r\n        }\r\n    }\r\n}",
+    "Events": "{\r\n    \"onsave\": \"OnSave\",\r\n    \"onsaveadd\": \"OnSaveAdd\"\r\n}",
+    "EntityId": "Feature",
+    "GridPolicies": [
+        {
+            "Id": "flows_editor.IsMain.5",
+            "FieldName": "IsMain",
+            "Order": 5,
+            "ComponentType": "Checkbox",
+            "Label": "Main",
+            "Width": "51px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "51px",
+            "MaxWidth": "51px",
+            "EntityId": "ComponentGroup"
+        },
+        {
+            "Id": "flows_editor.Note.6",
+            "FieldName": "Note",
+            "Order": 6,
+            "ComponentType": "Input",
+            "Label": "Note",
+            "Width": "230px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "230px",
+            "MaxWidth": "230px",
+            "EntityId": "ComponentGroup"
+        },
+        {
+            "Id": "flows_editor.ContactEmail.1",
+            "FieldName": "ContactEmail",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Email",
+            "Width": "158px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "158px",
+            "MaxWidth": "158px",
+            "EntityId": "ComponentGroup"
+        },
+        {
+            "Id": "flows_editor.Birthday.3",
+            "FieldName": "Birthday",
+            "Order": 3,
+            "ComponentType": "Datepicker",
+            "Label": "Birthday",
+            "Width": "188px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "188px",
+            "MaxWidth": "188px",
+            "EntityId": "ComponentGroup"
+        },
+        {
+            "Id": "flows_editor.Label.0",
+            "FieldName": "Label",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Label",
+            "Width": "146px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "146px",
+            "MaxWidth": "146px",
+            "EntityId": "ComponentGroup"
+        },
+        {
+            "Id": "flows_editor.JobTitles.4",
+            "FieldName": "JobTitles",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Job Titles",
+            "Width": "180px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "180px",
+            "MaxWidth": "180px",
+            "EntityId": "ComponentGroup"
+        },
+        {
+            "Id": "flows_editor.ContactPhoneNumber.2",
+            "FieldName": "ContactPhoneNumber",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Phone",
+            "Width": "175px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "175px",
+            "MaxWidth": "175px",
+            "EntityId": "ComponentGroup"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "flows_editor.Full.1",
+            "FieldName": "Full",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XsCol": 6,
+            "XxlCol": 12,
+            "DisabledExp": "this.Entity.ActionId == 2",
+            "Components": [
+                {
+                    "Id": "Full.Common.1_1",
+                    "FieldName": "Common",
+                    "Order": 1,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Common.Label.1",
+                            "FieldName": "Label",
+                            "Order": 1,
+                            "ComponentType": "Input",
+                            "Column": 12,
+                            "Row": 50,
+                            "Label": "Label",
+                            "ShowLabel": true,
+                            "Events": "{\"change\":\"GetInfo\"}"
+                        },
+                        {
+                            "Id": "Common.Description.2",
+                            "FieldName": "Description",
+                            "Order": 2,
+                            "ComponentType": "Input",
+                            "Column": 12,
+                            "Label": "Group Name",
+                            "ShowLabel": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Full.Section.5_1",
+                    "Order": 5,
+                    "ComponentType": "Section",
+                    "Label": "Steps",
+                    "Icon": "fal fa-sticky-note mr-1",
+                    "XxlCol": 12,
+                    "IsTab": true,
+                    "XxlOuterColumn": 12,
+                    "DisplayBadge": true,
+                    "Components": [
+                        {
+                            "Id": "Section.ComponentGroup.1",
+                            "FieldName": "ComponentGroup",
+                            "Order": 1,
+                            "ComponentType": "GridView",
+                            "Column": 12,
+                            "Row": 200,
+                            "Label": "Contact details",
+                            "DefaultVal": "{\r\n    \"FeatureId\": this.EditForm.Entity.Id\r\n}",
+                            "CanAdd": true,
+                            "Query": "{\r\n    \"sql\": \"select * from Component as ds where FeatureId = '{FeatureId}' and ComponentType = 'Section'\",\r\n    \"total\": \"select count(ds.Id) as total from Component as ds where FeatureId = '{FeatureId}' and ComponentType = 'Section'\"\r\n}",
+                            "RefName": "Component",
+                            "PreQuery": "{\r\n    \"FeatureId\": this.EditForm.Entity.Id\r\n}",
+                            "Editable": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Full.btnSaveAdd.0",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 0,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "GroupFormat": "Options",
+                    "Label": "Save As",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAs\" }"
+                },
+                {
+                    "Id": "Full.btnProspect.1",
+                    "FieldName": "btnProspect",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Label": "Prospect",
+                    "Icon": "fal fa-exchange-alt",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"Prospect\" }",
+                    "ShowExp": "this.Entity.ActionId == 1"
+                },
+                {
+                    "Id": "Full.btnSaveAdd.2_1",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 2,
+                    "ComponentType": "Button",
+                    "GroupFormat": "Options",
+                    "Label": "Save & Add",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAdd\" }"
+                },
+                {
+                    "Id": "Full.btnSave.3",
+                    "FieldName": "btnSave",
+                    "Order": 3,
+                    "ComponentType": "Button",
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        },
+        {
+            "Id": "flows_editor.Center.5",
+            "FieldName": "Center",
+            "Order": 5,
+            "ComponentType": "Section",
+            "ClassName": "title-group",
+            "Style": "margin-bottom: 0px;padding: 0;",
+            "XxlCol": 12,
+            "DisabledExp": "this.Entity.ActionId == 2"
+        },
+        {
+            "Id": "flows_editor.Button.8",
+            "FieldName": "Button",
+            "Order": 8,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "XxlOuterColumn": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSaveAdd.0_4",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 0,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "GroupFormat": "Options",
+                    "Label": "Save As",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAs\" }"
+                },
+                {
+                    "Id": "Button.btnProspect.1",
+                    "FieldName": "btnProspect",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Label": "Prospect",
+                    "Icon": "fal fa-exchange-alt",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"Prospect\" }",
+                    "ShowExp": "this.Entity.ActionId == 1"
+                },
+                {
+                    "Id": "Button.btnSaveAdd.2_1",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 2,
+                    "ComponentType": "Button",
+                    "GroupFormat": "Options",
+                    "Label": "Save & Add",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAdd\" }"
+                },
+                {
+                    "Id": "Button.btnSave.3_1",
+                    "FieldName": "btnSave",
+                    "Order": 3,
+                    "ComponentType": "Button",
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        }
+    ]
+}

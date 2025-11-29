@@ -1,0 +1,117 @@
+{
+    "Id": "approval_config",
+    "Name": "approval-config",
+    "Label": "Approval Config",
+    "Order": 3,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {}\r\n        this.OpenPopup(\"approval-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"approval-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-smile",
+    "IsMenu": true,
+    "EntityId": "ApprovalConfig",
+    "GridPolicies": [
+        {
+            "Id": "approval_config.NameId.2",
+            "FieldName": "NameId",
+            "Order": 2,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Name",
+            "Width": "149px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Voucher Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Voucher Type'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "149px",
+            "MaxWidth": "149px",
+            "EntityId": "ApprovalConfig"
+        },
+        {
+            "Id": "approval_config.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\r\n    \"click\": \"Edit\"\r\n}",
+            "Width": "52px",
+            "FocusSearch": true,
+            "MinWidth": "52px",
+            "MaxWidth": "52px",
+            "EntityId": "ApprovalConfig"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "approval_config.Lang.1",
+            "FieldName": "Lang",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Lang.ApprovalConfig.1",
+                    "FieldName": "ApprovalConfig",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from ApprovalConfig as ds where ParentId is null\",\r\n    \"total\": \"select count(ds.Id) as total from ApprovalConfig as ds where ParentId is null\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "ApprovalConfig",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        }
+    ]
+}

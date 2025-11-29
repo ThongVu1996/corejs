@@ -1,0 +1,140 @@
+{
+    "Id": "role",
+    "Name": "role",
+    "Label": "Role",
+    "Order": 2,
+    "Script": "return {\r\n    AddUser: function () {\r\n        var entity = {\r\n        };\r\n        this.OpenPopup(\"role-editor\", entity);\r\n    },\r\n    EditUser: function (btn, entity) {\r\n        this.OpenPopup(\"role-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-user-tag",
+    "IsMenu": true,
+    "EntityId": "Role",
+    "GridPolicies": [
+        {
+            "Id": "role.btnEdit.1",
+            "FieldName": "btnEdit",
+            "Order": 1,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"EditUser\"}",
+            "Width": "65px",
+            "FocusSearch": true,
+            "MinWidth": "65px",
+            "MaxWidth": "65px",
+            "EntityId": "Role"
+        },
+        {
+            "Id": "role.Description.3",
+            "FieldName": "Description",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "143px",
+            "FocusSearch": true,
+            "MinWidth": "143px",
+            "MaxWidth": "143px",
+            "EntityId": "Role"
+        },
+        {
+            "Id": "role.Name.2",
+            "FieldName": "Name",
+            "Order": 2,
+            "ComponentType": "Input",
+            "PlainText": "Select data",
+            "Label": "Name",
+            "Width": "504px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "504px",
+            "MaxWidth": "504px",
+            "EntityId": "Role"
+        },
+        {
+            "Id": "role.Hidden.3",
+            "FieldName": "Hidden",
+            "Order": 3,
+            "ComponentType": "Checkbox",
+            "Label": "Hidden",
+            "Width": "143px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "143px",
+            "MaxWidth": "143px",
+            "EntityId": "Role"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "role.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Role.1",
+                    "FieldName": "Role",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\r\n    \"dblclick\": \"EditUser\"\r\n}",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from [Role] as ds\",\r\n    \"total\": \"select count(ds.Id) as total from [Role] as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Role",
+                    "OrderBy": "ds.Hidden asc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        }
+    ]
+}

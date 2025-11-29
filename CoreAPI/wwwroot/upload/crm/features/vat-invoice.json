@@ -1,0 +1,382 @@
+{
+    "Id": "vat_invoice",
+    "Name": "vat-invoice",
+    "Label": "VAT Invoice",
+    "Order": 2,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {\r\n            StatusId: this.SalesFunction[\"APPROVE_VAT_INV\"] ? 3 : 1,\r\n            NoApproved: this.SalesFunction[\"APPROVE_VAT_INV\"] ? true : false,\r\n            VoucherTypeId: 12,\r\n            InsertedBy: this.Token.UserId,\r\n            FeeTypeId: 0,\r\n            TypeId: 3,\r\n            ObhTypeId: 1,\r\n            ActionId: 2,\r\n            PostDate: this.dayjs().format('YYYY-MM-DDTHH:mm:ss'),\r\n            InvoiceDate: this.dayjs().format('YYYY-MM-DDTHH:mm:ss'),\r\n            ExchangeRateINV: this.Decimal(1).div(this.Decimal(JSON.parse(localStorage.getItem(\"ExchangeRateUSD\"))[\"VND\"]))\r\n        }\r\n        this.OpenPopup(\"vatinvoice-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"vatinvoice-editor\", entity);\r\n    }\r\n}",
+    "Icon": "far fa-file-invoice-dollar",
+    "IsMenu": true,
+    "EntityId": "ShipmentInvoice",
+    "GridPolicies": [
+        {
+            "Id": "vat_invoice.InsertedBy.8",
+            "FieldName": "InsertedBy",
+            "Order": 8,
+            "ComponentType": "Dropdown",
+            "FormatData": "<div class=\"user-avatar\">\n    <img src=\"{Avatar}\" alt=\"{FullName}\" class=\"avatar\">\n    <a class=\"full-name\">{FullName}</a>\n</div>",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Create On",
+            "Width": "159px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "TextAlign": "center",
+            "MinWidth": "159px",
+            "MaxWidth": "159px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.ServiceIds.9",
+            "FieldName": "ServiceIds",
+            "Order": 9,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Service",
+            "Width": "151px",
+            "Query": "[\r\n    {\r\n        \"Id\": \"1\",\r\n        \"Name\": \"Air Export\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #007bff;'><i class='fas fa-plane-departure mr-1'></i>Air Export</span>\"\r\n    },\r\n    {\r\n        \"Id\": \"1\",\r\n        \"Name\": \"Air Import\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'><i class='fas fa-plane-arrival mr-1'></i>Air Import</span>\"\r\n    },\r\n    {\r\n        \"Id\": \"1\",\r\n        \"Name\": \"Sea Export\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #007bff;'><i class='fas fa-ship mr-1'></i>Sea Export FCL</span>\"\r\n    }\r\n]\r\n",
+            "FocusSearch": true,
+            "MinWidth": "151px",
+            "MaxWidth": "151px",
+            "EntityId": "ShipmentInvoice",
+            "IsMultiple": true
+        },
+        {
+            "Id": "vat_invoice.InsertedDate.2",
+            "FieldName": "InsertedDate",
+            "Order": 2,
+            "ComponentType": "Datepicker",
+            "Label": "<i class=\"far fa-calendar-alt\"></i> Date Create",
+            "Width": "108px",
+            "FocusSearch": true,
+            "MinWidth": "108px",
+            "MaxWidth": "108px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Ref No",
+            "Width": "130px",
+            "FocusSearch": true,
+            "MinWidth": "130px",
+            "MaxWidth": "130px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.VendorIds.5",
+            "FieldName": "VendorIds",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Vendor",
+            "Width": "178px",
+            "RefName": "Partner",
+            "FocusSearch": true,
+            "MinWidth": "178px",
+            "MaxWidth": "178px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\r\n    \"click\": \"Edit\"\r\n}",
+            "Width": "34px",
+            "FocusSearch": true,
+            "MinWidth": "34px",
+            "MaxWidth": "34px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.PostDate.3",
+            "FieldName": "PostDate",
+            "Order": 3,
+            "ComponentType": "Datepicker",
+            "Column": 2,
+            "Row": 50,
+            "Label": "Post Date",
+            "ShowLabel": true,
+            "Width": "95px",
+            "FocusSearch": true,
+            "MinWidth": "95px",
+            "MaxWidth": "95px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.CurrencyId.6",
+            "FieldName": "CurrencyId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Currency",
+            "Events": "{\"change\":\"CheckCurrency\"}",
+            "Width": "124px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Currency'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Currency\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "124px",
+            "MaxWidth": "124px",
+            "OrderBy": "ds.Enum asc",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.ExchangeRateINV.7",
+            "FieldName": "ExchangeRateINV",
+            "Order": 7,
+            "ComponentType": "Number",
+            "Precision": 7,
+            "Label": "Exchange Rate",
+            "Events": "{\r\n    \"change\": \"CalcPrice\"\r\n}",
+            "Width": "101px",
+            "FocusSearch": true,
+            "MinWidth": "101px",
+            "MaxWidth": "101px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.StatusId.10",
+            "FieldName": "StatusId",
+            "Order": 10,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "State",
+            "Width": "116px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #007bff;'><i class='fal fa-plus mr-1'></i>New</span>\"\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: #333; background-color: #ffc107;'><i class='fal fa-ellipsis-h mr-1'></i>Approving</span>\"\r\n    },\r\n    {\r\n        \"Id\": 3,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #28a745;'><i class='fal fa-smile mr-1'></i>Approved</span>\"\r\n    },\r\n    {\r\n        \"Id\": 4,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'><i class='fal fa-frown mr-1'></i>Decline</span>\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "HasFilter": true,
+            "MinWidth": "116px",
+            "MaxWidth": "116px",
+            "EntityId": "ShipmentInvoice"
+        },
+        {
+            "Id": "vat_invoice.CustomerId.4",
+            "FieldName": "CustomerId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Customer",
+            "Width": "186px",
+            "RefName": "Partner",
+            "FocusSearch": true,
+            "MinWidth": "186px",
+            "MaxWidth": "186px",
+            "EntityId": "ShipmentInvoice"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "vat_invoice.Section.1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "Label": "ALL",
+            "Icon": "fal fa-border-all mr-1",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.ShipmentInvoice.1_8",
+                    "FieldName": "ShipmentInvoice",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "BookingALL",
+                    "ClassName": "sticky",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from ShipmentInvoice as ds where (ds.TypeId = 3)\",\r\n    \"total\": \"select count(ds.Id) as total from ShipmentInvoice as ds where (ds.TypeId = 3)\"\r\n}",
+                    "RefName": "ShipmentInvoice",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "vat_invoice.Section.2",
+            "Order": 2,
+            "ComponentType": "Section",
+            "Label": "New",
+            "Icon": "fal fa-plus mr-1",
+            "ClassName": "scroll-content",
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.ShipmentInvoice.1_9",
+                    "FieldName": "ShipmentInvoice",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "BookingALL",
+                    "ClassName": "sticky",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 1)\",\r\n    \"total\": \"select count(ds.Id) as total from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 1)\"\r\n}",
+                    "RefName": "ShipmentInvoice",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "vat_invoice.Section.3",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "Approving",
+            "Icon": "fal fa-ellipsis-h mr-1",
+            "ClassName": "scroll-content",
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.ShipmentInvoice.1_10",
+                    "FieldName": "ShipmentInvoice",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "BookingALL",
+                    "ClassName": "sticky",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 2)\",\r\n    \"total\": \"select count(ds.Id) as total from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 2)\"\r\n}",
+                    "RefName": "ShipmentInvoice",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "vat_invoice.Section.4",
+            "Order": 4,
+            "ComponentType": "Section",
+            "Label": "Approved",
+            "Icon": "fal fa-smile mr-1",
+            "ClassName": "scroll-content",
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.ShipmentInvoice.1_11",
+                    "FieldName": "ShipmentInvoice",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "BookingALL",
+                    "ClassName": "sticky",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 3)\",\r\n    \"total\": \"select count(ds.Id) as total from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 3)\"\r\n}",
+                    "RefName": "ShipmentInvoice",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "vat_invoice.Section.5",
+            "Order": 5,
+            "ComponentType": "Section",
+            "Label": "Decline",
+            "Icon": "fal fa-frown mr-1",
+            "ClassName": "scroll-content",
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.ShipmentInvoice.1_12",
+                    "FieldName": "ShipmentInvoice",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "BookingALL",
+                    "ClassName": "sticky",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 4)\",\r\n    \"total\": \"select count(ds.Id) as total from ShipmentInvoice as ds where (ds.TypeId = 3 and ds.StatusId = 4)\"\r\n}",
+                    "RefName": "ShipmentInvoice",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        }
+    ],
+    "UserSettings": [
+        {
+            "Id": "0678e714-36e8-7981-8000-a7d151c80a87",
+            "ComponentId": "01943bfc-9d9e-70b4-836d-1eb063aefc91",
+            "UserId": "00781eb8-0000-0000-8000-52bf71dcaef7",
+            "Value": "[{\"Id\":\"01943bfc-a139-71ba-82b0-4b895b41ffb5\",\"FieldName\":\"btnEdit\",\"Order\":0,\"Width\":\"34px\"},{\"Id\":\"01943bfc-a0dd-76f0-a422-eb611dde567e\",\"FieldName\":\"Code\",\"Order\":1,\"Width\":\"130px\"},{\"Id\":\"01943bfc-a075-709f-a8ed-a4d98972489e\",\"FieldName\":\"InsertedDate\",\"Order\":2,\"Width\":\"108px\"},{\"Id\":\"01943bfc-a172-716c-aac8-78520b6215ea\",\"FieldName\":\"PostDate\",\"Order\":3,\"Width\":\"95px\"},{\"Id\":\"01945558-9655-7245-92ea-815c91738c0b\",\"FieldName\":\"CustomerId\",\"Order\":4,\"Width\":\"305px\"},{\"Id\":\"01943bfc-a106-722c-8cc4-b92506ba6c7b\",\"FieldName\":\"VendorIds\",\"Order\":5,\"Width\":\"178px\"},{\"Id\":\"01943bfc-a1b2-739d-8a57-35c6f782a30e\",\"FieldName\":\"CurrencyId\",\"Order\":6,\"Width\":\"124px\"},{\"Id\":\"01943bfc-a1f6-706a-8955-b5f13fa7666a\",\"FieldName\":\"ExchangeRateINV\",\"Order\":7,\"Width\":\"101px\"},{\"Id\":\"01943bfc-9ff2-77cb-b983-9bfca4dcfedf\",\"FieldName\":\"InsertedBy\",\"Order\":8,\"Width\":\"159px\"},{\"Id\":\"01943bfc-a03e-73bf-bceb-09e3618f354b\",\"FieldName\":\"ServiceIds\",\"Order\":9,\"Width\":\"151px\"},{\"Id\":\"01943bfc-a273-704d-94ca-21d07e8b666c\",\"FieldName\":\"StatusId\",\"Order\":10,\"Width\":\"116px\"}]"
+        }
+    ]
+}

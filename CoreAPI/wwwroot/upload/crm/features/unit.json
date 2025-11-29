@@ -1,0 +1,160 @@
+{
+    "Id": "unit",
+    "Name": "unit",
+    "Label": "Unit",
+    "Order": 1,
+    "Icon": "fal fa-square",
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "unit.Description.3",
+            "FieldName": "Description",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "305px",
+            "Editable": true,
+            "MinWidth": "305px",
+            "MaxWidth": "305px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "unit.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "102px",
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "unit.Name.2",
+            "FieldName": "Name",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "131px",
+            "Editable": true,
+            "MinWidth": "131px",
+            "MaxWidth": "131px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "unit.IsKGS.6",
+            "FieldName": "IsKGS",
+            "Order": 6,
+            "ComponentType": "Checkbox",
+            "Label": "KGS",
+            "Width": "124px",
+            "Editable": true,
+            "MinWidth": "124px",
+            "MaxWidth": "124px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "unit.IsContainer.4",
+            "FieldName": "IsContainer",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Label": "Container",
+            "Width": "94px",
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "unit.IsCBM.5",
+            "FieldName": "IsCBM",
+            "Order": 5,
+            "ComponentType": "Checkbox",
+            "Label": "CBM",
+            "Width": "95px",
+            "Editable": true,
+            "MinWidth": "95px",
+            "MaxWidth": "95px",
+            "EntityId": "MasterData"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "unit.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.MasterData.1_8",
+                    "FieldName": "MasterData",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{\r\n    \"ParentId\":\"00ff0174-0000-0000-8000-117c2b1fb653\"\r\n}",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from MasterData as ds where (ds.ParentId in ('00ff0174-0000-0000-8000-117c2b1fb653','006f1b9c-0000-0000-8000-55553171db6a'))\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds where (ds.ParentId in ('00ff0174-0000-0000-8000-117c2b1fb653','006f1b9c-0000-0000-8000-55553171db6a'))\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "MasterData",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

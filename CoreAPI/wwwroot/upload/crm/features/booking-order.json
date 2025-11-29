@@ -1,0 +1,83 @@
+{
+    "Id": "booking_order",
+    "Name": "booking-order",
+    "Label": "Booking Order",
+    "Order": 10,
+    "Icon": "fal fa-file-spreadsheet",
+    "IsPublic": true,
+    "EntityId": "Booking",
+    "IgnoreEncode": true,
+    "FeaturePolicies": [
+        {
+            "RoleId": "PRICING",
+            "CanRead": true,
+            "CanWrite": true,
+            "CanDelete": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "CanRead": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "booking_order.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Report1.1",
+                    "FieldName": "Report1",
+                    "Order": 1,
+                    "ComponentType": "HtmlCode",
+                    "Column": 12,
+                    "Query": "select * from Partner as ds where (ds.SaleId = '{TokenUserId}' or ds.InsertedBy = '{TokenUserId}' or ds.PicId = '{TokenUserId}')",
+                    "RefName": "Partner",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }"
+                }
+            ]
+        }
+    ]
+}

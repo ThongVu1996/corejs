@@ -1,0 +1,380 @@
+{
+    "Id": "company_editor",
+    "Name": "company-editor",
+    "Label": "Company-Editor",
+    "Order": 0,
+    "Style": "width:220mm;",
+    "EntityId": "Partner",
+    "GridPolicies": [
+        {
+            "Id": "company_editor.BankId.0",
+            "FieldName": "BankId",
+            "Order": 0,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Bank",
+            "Width": "112px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Bank'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Bank'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "112px",
+            "MaxWidth": "112px",
+            "EntityId": "PartnerBankAccount"
+        },
+        {
+            "Id": "company_editor.AccountNumber.1",
+            "FieldName": "AccountNumber",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Row": 50,
+            "Label": "Number",
+            "Width": "102px",
+            "Query": "{\r\n    \"sql\": \"select * from Role as ds\",\r\n    \"total\": \"select count(ds.Id) as total from Role as ds\"\r\n}",
+            "RefName": "Role",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "PartnerBankAccount"
+        },
+        {
+            "Id": "company_editor.AccountName.2",
+            "FieldName": "AccountName",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Row": 50,
+            "Label": "Name",
+            "Width": "94px",
+            "Query": "{\r\n    \"sql\": \"select * from Role as ds\",\r\n    \"total\": \"select count(ds.Id) as total from Role as ds\"\r\n}",
+            "RefName": "Role",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "PartnerBankAccount"
+        },
+        {
+            "Id": "company_editor.SwiftCode.3",
+            "FieldName": "SwiftCode",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Row": 50,
+            "Label": "Swift Code",
+            "Width": "127px",
+            "RefName": "Role",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "127px",
+            "MaxWidth": "127px",
+            "EntityId": "PartnerBankAccount"
+        },
+        {
+            "Id": "company_editor.IsMain.4",
+            "FieldName": "IsMain",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Row": 50,
+            "Label": "Main",
+            "Width": "94px",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "PartnerBankAccount"
+        },
+        {
+            "Id": "company_editor.IsReceives.4",
+            "FieldName": "IsReceives",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Row": 50,
+            "Label": "Receives",
+            "Width": "94px",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "PartnerBankAccount"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "company_editor.Container.3",
+            "FieldName": "Container ",
+            "Order": 3,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Right.5",
+                    "FieldName": "Right",
+                    "Order": 5,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body profile",
+                    "XxlCol": 10,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Right.Logo.1",
+                            "FieldName": "Logo",
+                            "Order": 1,
+                            "ComponentType": "FileUpload",
+                            "Column": 4,
+                            "Label": "Logo",
+                            "ShowLabel": true,
+                            "ClassName": "profile",
+                            "VirtualScroll": true
+                        },
+                        {
+                            "Id": "Right.PartnerBankAccount.2",
+                            "FieldName": "PartnerBankAccount",
+                            "Order": 2,
+                            "ComponentType": "GridView",
+                            "Column": 6,
+                            "RowSpan": 2,
+                            "Row": 20,
+                            "Label": "PartnerBankAccount",
+                            "DefaultVal": "{ PartnerId: this.EditForm.Entity.Id}",
+                            "CanAdd": true,
+                            "Query": "{\r\n    \"sql\": \"select * from PartnerBankAccount as ds where PartnerId = '{PartnerId}'\",\r\n    \"total\": \"select count(ds.Id) as total from PartnerBankAccount as ds where PartnerId = '{PartnerId}'\"\r\n}",
+                            "RefName": "PartnerBankAccount",
+                            "PreQuery": "{ PartnerId: this.EditForm.Entity.Id}",
+                            "Editable": true
+                        },
+                        {
+                            "Id": "Right.Icon.3",
+                            "FieldName": "Icon",
+                            "Order": 3,
+                            "ComponentType": "FileUpload",
+                            "Column": 4,
+                            "Label": "Icon",
+                            "ShowLabel": true,
+                            "ClassName": "profile",
+                            "VirtualScroll": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Section.6",
+                    "Order": 6,
+                    "ComponentType": "Section",
+                    "Label": "Info",
+                    "Icon": "fal fa-info mr-1",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Section.Name.1",
+                            "FieldName": "Name",
+                            "Order": 1,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Name VN",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.PhoneNumber.5_1",
+                            "FieldName": "PhoneNumber",
+                            "Order": 5,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Phone",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.CompanyName.2",
+                            "FieldName": "CompanyName",
+                            "Order": 2,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Name EN",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.Address.4",
+                            "FieldName": "Address",
+                            "Order": 4,
+                            "ComponentType": "Textarea",
+                            "Column": 6,
+                            "Label": "Address VN",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.Email.8",
+                            "FieldName": "Email",
+                            "Order": 8,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Email",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.TaxCode.6",
+                            "FieldName": "TaxCode",
+                            "Order": 6,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "TaxCode",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.Fax.7",
+                            "FieldName": "Fax",
+                            "Order": 7,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Fax",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.WebSite.9",
+                            "FieldName": "WebSite",
+                            "Order": 9,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Web",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.AddressInv.3",
+                            "FieldName": "AddressInv",
+                            "Order": 3,
+                            "ComponentType": "Textarea",
+                            "Column": 6,
+                            "Label": "Address EN",
+                            "ShowLabel": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Header.7",
+                    "FieldName": "Header",
+                    "Order": 7,
+                    "ComponentType": "Section",
+                    "Label": "Header",
+                    "ClassName": "card-body",
+                    "Components": [
+                        {
+                            "Id": "Header.Header.9",
+                            "FieldName": "Header",
+                            "Order": 9,
+                            "ComponentType": "Word",
+                            "Column": 6,
+                            "Label": "Header"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Footer.8",
+                    "FieldName": "Footer",
+                    "Order": 8,
+                    "ComponentType": "Section",
+                    "Label": "Footer",
+                    "ClassName": "card-body",
+                    "Components": [
+                        {
+                            "Id": "Footer.Footer.9",
+                            "FieldName": "Footer",
+                            "Order": 9,
+                            "ComponentType": "Word",
+                            "Column": 6,
+                            "Label": "Footer"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.btnSave.1_1",
+                    "FieldName": "btnSave",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        },
+        {
+            "Id": "company_editor.Button.2",
+            "FieldName": "Button",
+            "Order": 2,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSave.1_3",
+                    "FieldName": "btnSave",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        }
+    ]
+}

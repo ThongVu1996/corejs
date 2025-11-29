@@ -1,0 +1,87 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  # Disable Docker TLS for dind
+  DOCKER_TLS_CERTDIR: ""
+
+# Build CoreAPI image using buildx and push to Docker Hub (registry cache enabled)
+build_coreapi:
+  stage: build
+  image: docker:24
+  services:
+    - name: docker:24-dind
+      alias: docker
+  variables:
+    DOCKER_DRIVER: overlay2
+  before_script:
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    - docker buildx create --use || true
+  script:
+    - DATE=$(date +%Y%m%d)
+    - SHA=${CI_COMMIT_SHORT_SHA}
+    - IMAGE_TAG="$DATE-$SHA"
+    - REPO="$DOCKER_USERNAME/corejs-coreapi"
+    - docker buildx build --progress=plain --platform linux/amd64 --push \
+        --tag "$REPO:latest" --tag "$REPO:$IMAGE_TAG" \
+        --cache-from=type=registry,ref="$REPO:buildcache" \
+        --cache-to=type=registry,ref="$REPO:buildcache",mode=max \
+        -f CoreAPI/Dockerfile CoreAPI
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "nodejs"'
+
+# Build Frontend image using buildx and push to Docker Hub (registry cache enabled)
+build_frontend:
+  stage: build
+  image: docker:24
+  services:
+    - name: docker:24-dind
+      alias: docker
+  before_script:
+    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    - docker buildx create --use || true
+  script:
+    - DATE=$(date +%Y%m%d)
+    - SHA=${CI_COMMIT_SHORT_SHA}
+    - IMAGE_TAG="$DATE-$SHA"
+    - REPO="$DOCKER_USERNAME/corejs-frontend"
+    - docker buildx build --progress=plain --platform linux/amd64 --push \
+        --tag "$REPO:latest" --tag "$REPO:$IMAGE_TAG" \
+        --cache-from=type=registry,ref="$REPO:buildcache" \
+        --cache-to=type=registry,ref="$REPO:buildcache",mode=max \
+        --build-arg NODE_ENV=production \
+        -f frontend/Dockerfile frontend
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "nodejs"'
+
+# Deploy to remote server by SSH (uses SSH_PRIVATE_KEY variable)
+deploy:
+  stage: deploy
+  image: alpine:3.18
+  before_script:
+    - apk add --no-cache openssh-client bash
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - |
+      if [ -n "$PORT" ]; then
+        ssh-keyscan -p $PORT $SERVER >> ~/.ssh/known_hosts
+      else
+        ssh-keyscan $SERVER >> ~/.ssh/known_hosts
+      fi
+  script:
+    - DESTINATION_PATH="/home/$USERNAME/deployments/corejs"
+    - DATE=$(date +%Y%m%d)
+    - SHA=${CI_COMMIT_SHORT_SHA}
+    - IMAGE_TAG="$DATE-$SHA"
+    - ssh -p ${PORT} ${USERNAME}@${SERVER} "mkdir -p $DESTINATION_PATH"
+    - scp -P ${PORT} scripts/deploy.sh ${USERNAME}@${SERVER}:$DESTINATION_PATH/
+    - |
+      ssh -p ${PORT} ${USERNAME}@${SERVER} "cd $DESTINATION_PATH && \
+        DOCKER_USERNAME='${DOCKER_USERNAME}' DOCKER_PASSWORD='${DOCKER_PASSWORD}' IMAGE_TAG='${IMAGE_TAG}' ALLOWED_HOSTS='${ALLOWED_HOSTS}' bash ./deploy.sh"
+  dependencies:
+    - build_coreapi
+    - build_frontend
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'

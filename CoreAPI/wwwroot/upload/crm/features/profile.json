@@ -1,0 +1,433 @@
+{
+    "Id": "profile",
+    "Name": "profile",
+    "Label": "Profile",
+    "Order": 18,
+    "Script": "return {\r\n    Init: async function (com, entity) {\r\n        const ds = await this.Client.GetByIdAsync(\"User\", [this.Token.UserId]);\r\n        this.Entity = ds.data[0];\r\n        this.UpdateView(true)\r\n    },\r\n    ChangePassword: function (btn, entity) {\r\n        this.OpenPopup(\"change-password-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-user",
+    "IsMenu": true,
+    "EntityId": "User",
+    "Components": [
+        {
+            "Id": "profile.FullPage.1",
+            "FieldName": "FullPage",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "Style": "width: 375px;margin: auto;padding-bottom:10rem;",
+            "XxlCol": 12,
+            "XxlOuterColumn": 12,
+            "Components": [
+                {
+                    "Id": "FullPage.General.1",
+                    "FieldName": "General",
+                    "Order": 1,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "General.DepartmentId.1",
+                            "FieldName": "DepartmentId",
+                            "Order": 1,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 6,
+                            "Row": 100,
+                            "Label": "Department",
+                            "ShowLabel": true,
+                            "Disabled": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                            "SmCol": 6,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Department Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Department Type'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "General.PositionId.3",
+                            "FieldName": "PositionId",
+                            "Order": 3,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 6,
+                            "Row": 100,
+                            "Label": "Position",
+                            "ShowLabel": true,
+                            "Disabled": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                            "SmCol": 6,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Position Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Position Type'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "General.TeamId.4",
+                            "FieldName": "TeamId",
+                            "Order": 4,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 6,
+                            "Row": 100,
+                            "Label": "Group",
+                            "ShowLabel": true,
+                            "Disabled": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                            "SmCol": 6,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Team Group'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Team Group'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "General.JointDate.5",
+                            "FieldName": "JointDate",
+                            "Order": 5,
+                            "ComponentType": "Datepicker",
+                            "Column": 6,
+                            "Label": "Joint Date",
+                            "ShowLabel": true,
+                            "Disabled": true,
+                            "SmCol": 6
+                        },
+                        {
+                            "Id": "General.Knowledge.6",
+                            "FieldName": "Knowledge",
+                            "Order": 6,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Row": 50,
+                            "Label": "Knowledge",
+                            "ShowLabel": true,
+                            "SmCol": 6
+                        },
+                        {
+                            "Id": "General.CompanyId.7",
+                            "FieldName": "CompanyId",
+                            "Order": 7,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 6,
+                            "Row": 100,
+                            "Label": "Company",
+                            "ShowLabel": true,
+                            "Disabled": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                            "SmCol": 6,
+                            "Query": "{\r\n    \"sql\": \"select * from [Partner] as ds where ServiceId = 5\",\r\n    \"total\": \"select count(ds.Id) as total from [Partner] as ds where ServiceId = 5\"\r\n}",
+                            "RefName": "Partner",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "General.Avatar.0",
+                            "FieldName": "Avatar",
+                            "Order": 0,
+                            "ComponentType": "FileUpload",
+                            "Column": 12,
+                            "SmCol": 12,
+                            "VirtualScroll": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "FullPage.Section.2",
+                    "Order": 2,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Section.FullName.1",
+                            "FieldName": "FullName",
+                            "Order": 1,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Full Name",
+                            "ShowLabel": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                            "SmCol": 6
+                        },
+                        {
+                            "Id": "Section.NickName.2",
+                            "FieldName": "NickName",
+                            "Order": 2,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Nick Name",
+                            "ShowLabel": true,
+                            "SmCol": 6
+                        },
+                        {
+                            "Id": "Section.GenderId.3",
+                            "FieldName": "GenderId",
+                            "Order": 3,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 6,
+                            "Row": 100,
+                            "Label": "Sex",
+                            "ShowLabel": true,
+                            "SmCol": 6,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Gender'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Gender'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Section.Dob.4",
+                            "FieldName": "Dob",
+                            "Order": 4,
+                            "ComponentType": "Datepicker",
+                            "Column": 6,
+                            "Label": "Brithday",
+                            "ShowLabel": true,
+                            "SmCol": 6
+                        },
+                        {
+                            "Id": "Section.IdentityCard.5",
+                            "FieldName": "IdentityCard",
+                            "Order": 5,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Row": 50,
+                            "Label": "Identity Card",
+                            "ShowLabel": true,
+                            "SmCol": 6,
+                            "RefName": "Partner",
+                            "Template": "[\r\n    {\r\n        \"FieldName\": \"Name\",\r\n        \"Label\": \"Name\",\r\n        \"ComponentType\": \"Input\",\r\n        \"MaxWidth\": \"500px\",\r\n        \"MinWidth\": \"500px\",\r\n        \"Width\": \"500px\"\r\n    },\r\n    {\r\n        \"FieldName\": \"TaxCode\",\r\n        \"Label\": \"TaxCode\",\r\n        \"ComponentType\": \"TaxCode\",\r\n        \"MaxWidth\": \"100px\",\r\n        \"MinWidth\": \"100px\",\r\n        \"Width\": \"100px\"\r\n    }\r\n]"
+                        },
+                        {
+                            "Id": "Section.IdentityCardDate.6",
+                            "FieldName": "IdentityCardDate",
+                            "Order": 6,
+                            "ComponentType": "Datepicker",
+                            "Column": 4,
+                            "Row": 50,
+                            "Label": "Date ",
+                            "ShowLabel": true,
+                            "SmCol": 6
+                        },
+                        {
+                            "Id": "Section.PlaceIssue.7",
+                            "FieldName": "PlaceIssue",
+                            "Order": 7,
+                            "ComponentType": "Datepicker",
+                            "Column": 4,
+                            "Label": "Place of Issue",
+                            "ShowLabel": true,
+                            "SmCol": 6
+                        }
+                    ]
+                },
+                {
+                    "Id": "FullPage.Section.3",
+                    "Order": 3,
+                    "ComponentType": "Section",
+                    "Label": "Contact Info",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Section.Address.1",
+                            "FieldName": "Address",
+                            "Order": 1,
+                            "ComponentType": "Textarea",
+                            "Column": 12,
+                            "Label": "Address",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.UserName.2",
+                            "FieldName": "UserName",
+                            "Order": 2,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "User Name",
+                            "ShowLabel": true,
+                            "Disabled": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]"
+                        },
+                        {
+                            "Id": "Section.PhoneNumber.3",
+                            "FieldName": "PhoneNumber",
+                            "Order": 3,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Phone",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.Email.4",
+                            "FieldName": "Email",
+                            "Order": 4,
+                            "ComponentType": "Input",
+                            "Column": 12,
+                            "Label": "Email",
+                            "ShowLabel": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]"
+                        }
+                    ]
+                },
+                {
+                    "Id": "FullPage.Section.4",
+                    "Order": 4,
+                    "ComponentType": "Section",
+                    "Label": "Bank",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Section.AccNumber.1",
+                            "FieldName": "AccNumber",
+                            "Order": 1,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Acc Number",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.AccName.2",
+                            "FieldName": "AccName",
+                            "Order": 2,
+                            "ComponentType": "Input",
+                            "Column": 6,
+                            "Label": "Acc Name",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Section.BankId.3",
+                            "FieldName": "BankId",
+                            "Order": 3,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 12,
+                            "Row": 100,
+                            "Label": "Bank Name",
+                            "ShowLabel": true,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Bank'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Bank'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Section.btnChangePassword.5",
+                            "FieldName": "btnChangePassword",
+                            "Order": 5,
+                            "ComponentType": "Button",
+                            "Column": 1,
+                            "Label": "Password",
+                            "Icon": "fal fa-edit",
+                            "ClassName": "btn btn-sm btn-secondary",
+                            "HotKey": "Ctrl-S",
+                            "Events": "{ \"click\" : \"ChangePassword\" }"
+                        },
+                        {
+                            "Id": "Section.btnSave.4",
+                            "FieldName": "btnSave",
+                            "Order": 4,
+                            "ComponentType": "Button",
+                            "Column": 1,
+                            "Label": "Save",
+                            "Icon": "fal fa-save",
+                            "ClassName": "btn btn-sm btn-primary",
+                            "HotKey": "Ctrl-S",
+                            "Events": "{ \"click\" : \"SavePatch\" }"
+                        }
+                    ]
+                },
+                {
+                    "Id": "FullPage.btnChangePassword.5",
+                    "FieldName": "btnChangePassword",
+                    "Order": 5,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Password",
+                    "Icon": "fal fa-edit",
+                    "ClassName": "btn btn-sm btn-secondary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"ChangePassword\" }"
+                },
+                {
+                    "Id": "FullPage.btnSave.4",
+                    "FieldName": "btnSave",
+                    "Order": 4,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn btn-sm btn-primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "OPS",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        }
+    ]
+}

@@ -1,0 +1,154 @@
+{
+    "Id": "currency",
+    "Name": "currency",
+    "Label": "Currency",
+    "Order": 9,
+    "Icon": "fal fa-usd-circle",
+    "IsMenu": true,
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "currency.IsLocal.4",
+            "FieldName": "IsLocal",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Label": "Local",
+            "Width": "211px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "211px",
+            "MaxWidth": "211px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "currency.Enum.2",
+            "FieldName": "Enum",
+            "Order": 2,
+            "ComponentType": "Number",
+            "Label": "Enum",
+            "Width": "211px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "211px",
+            "MaxWidth": "211px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "currency.Description.3",
+            "FieldName": "Description",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "211px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "211px",
+            "MaxWidth": "211px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "currency.Code.0",
+            "FieldName": "Code",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "117px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "117px",
+            "MaxWidth": "117px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "currency.Name.1",
+            "FieldName": "Name",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "122px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "122px",
+            "MaxWidth": "122px",
+            "EntityId": "MasterData"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "currency.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.MasterData.1_4",
+                    "FieldName": "MasterData",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{\r\n    \"ParentId\":\"00e2025c-0000-0000-8000-1ea76ef31b31\"\r\n}",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from MasterData as ds where ds.ParentId = '00e2025c-0000-0000-8000-1ea76ef31b31'\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds where ds.ParentId = '00e2025c-0000-0000-8000-1ea76ef31b31'\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "MasterData",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

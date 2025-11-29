@@ -1,0 +1,182 @@
+{
+    "Id": "daily_email",
+    "Name": "daily-email",
+    "Label": "Daily Email",
+    "Order": 12,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {\r\n            UserId: this.Token.UserId\r\n        }\r\n        this.OpenPopup(\"email-template-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"email-template-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fas fa-at",
+    "IsMenu": true,
+    "EntityId": "PlanEmail",
+    "GridPolicies": [
+        {
+            "Id": "daily_email.InsertedBy.5",
+            "FieldName": "InsertedBy",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{FullName}",
+            "Row": 100,
+            "Label": "Inserted By",
+            "Width": "256px",
+            "RefName": "User",
+            "FocusSearch": true,
+            "MinWidth": "256px",
+            "MaxWidth": "256px",
+            "EntityId": "EmailTemplate"
+        },
+        {
+            "Id": "daily_email.FeatureId.4",
+            "FieldName": "FeatureId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Label}",
+            "Row": 100,
+            "Label": "Feature",
+            "Width": "255px",
+            "RefName": "Feature",
+            "FocusSearch": true,
+            "MinWidth": "255px",
+            "MaxWidth": "255px",
+            "EntityId": "EmailTemplate"
+        },
+        {
+            "Id": "daily_email.SubjectMail.3",
+            "FieldName": "SubjectMail",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Subject Mail",
+            "Width": "267px",
+            "FocusSearch": true,
+            "MinWidth": "267px",
+            "MaxWidth": "267px",
+            "EntityId": "EmailTemplate"
+        },
+        {
+            "Id": "daily_email.Name.2",
+            "FieldName": "Name",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "241px",
+            "FocusSearch": true,
+            "MinWidth": "241px",
+            "MaxWidth": "241px",
+            "EntityId": "EmailTemplate"
+        },
+        {
+            "Id": "daily_email.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Column": 1,
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"Edit\"}",
+            "Width": "35px",
+            "FocusSearch": true,
+            "MinWidth": "35px",
+            "MaxWidth": "35px",
+            "EntityId": "EmailTemplate"
+        },
+        {
+            "Id": "daily_email.DailyDate.6",
+            "FieldName": "DailyDate",
+            "Order": 6,
+            "ComponentType": "Datepicker",
+            "Label": "Daily Date",
+            "Width": "175px",
+            "FocusSearch": true,
+            "MinWidth": "175px",
+            "MaxWidth": "175px",
+            "EntityId": "EmailTemplate"
+        },
+        {
+            "Id": "daily_email.IsPause.1",
+            "FieldName": "IsPause",
+            "Order": 1,
+            "ComponentType": "Checkbox",
+            "Label": "Pause",
+            "Disabled": true,
+            "Width": "84px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "84px",
+            "MaxWidth": "84px",
+            "EntityId": "EmailTemplate"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "daily_email.Section.1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.EmailTemplate.1",
+                    "FieldName": "EmailTemplate",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "EmailTemplate",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Query": "{\r\n    \"sql\": \"select * from PlanEmail as ds\",\r\n    \"total\": \"select count(ds.Id) as total from PlanEmail as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "PlanEmail",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        }
+    ]
+}

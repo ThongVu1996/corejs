@@ -1,0 +1,381 @@
+{
+    "Id": "inquiry",
+    "Name": "inquiry",
+    "Label": "Inquiry",
+    "Order": 4,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {\r\n            StatusId: 1,\r\n            VoucherTypeId: 1,\r\n            TypeId: 1,\r\n            SaleId: this.Token.UserId\r\n        }\r\n        this.OpenPopup(\"inquiry-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"inquiry-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-comment-exclamation",
+    "EntityId": "Inquiry",
+    "GridPolicies": [
+        {
+            "Id": "inquiry.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Inquiry No",
+            "Width": "122px",
+            "MinWidth": "122px",
+            "MaxWidth": "122px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.GroupReceiverIdsText.8",
+            "FieldName": "GroupReceiverIdsText",
+            "Order": 8,
+            "ComponentType": "Input",
+            "Row": 50,
+            "Label": "Group Receiver",
+            "Width": "84px",
+            "RefName": "User",
+            "FocusSearch": true,
+            "MinWidth": "84px",
+            "MaxWidth": "84px",
+            "EntityId": "Inquiry",
+            "IsMultiple": true
+        },
+        {
+            "Id": "inquiry.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"Edit\"}",
+            "Width": "35px",
+            "MinWidth": "35px",
+            "MaxWidth": "35px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.InsertedDate.2",
+            "FieldName": "InsertedDate",
+            "Order": 2,
+            "ComponentType": "Datepicker",
+            "Label": "<i class=\"far fa-calendar-alt\"></i> Date Create",
+            "Width": "89px",
+            "FocusSearch": true,
+            "MinWidth": "89px",
+            "MaxWidth": "89px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.CustomerId.3",
+            "FieldName": "CustomerId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Customer",
+            "Width": "211px",
+            "RefName": "Partner",
+            "ShowHotKey": true,
+            "MinWidth": "211px",
+            "MaxWidth": "211px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.PodId.5",
+            "FieldName": "PodId",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "<i class=\"fas fa-map-marker-alt\"></i> POD",
+            "Width": "102px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.PolId.4",
+            "FieldName": "PolId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "<i class=\"fas fa-map-marker-alt\"></i> POL",
+            "Width": "176px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "176px",
+            "MaxWidth": "176px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.Quantity.6",
+            "FieldName": "Quantity",
+            "Order": 6,
+            "ComponentType": "Number",
+            "Label": "Volume",
+            "Width": "66px",
+            "MinWidth": "66px",
+            "MaxWidth": "66px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.InsertedBy.11",
+            "FieldName": "InsertedBy",
+            "Order": 11,
+            "ComponentType": "Dropdown",
+            "FormatData": "<div class=\"user-avatar\">\n    <img src=\"{Avatar}\" alt=\"{FullName}\" class=\"avatar\">\n    <a class=\"full-name\">{FullName}</a>\n</div>",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Create On",
+            "Width": "79px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "TextAlign": "center",
+            "MinWidth": "79px",
+            "MaxWidth": "79px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.StatusId.10",
+            "FieldName": "StatusId",
+            "Order": 10,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Status",
+            "Width": "110px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #007bff;'><i class='fal fa-plus mr-1'></i>New</span>\"\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: #333; background-color: #ffc107;'><i class='fal fa-ellipsis-h mr-1'></i>Approving</span>\"\r\n    },\r\n    {\r\n        \"Id\": 3,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #28a745;'><i class='fal fa-smile mr-1'></i>Approved</span>\"\r\n    },\r\n    {\r\n        \"Id\": 4,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'><i class='fal fa-frown mr-1'></i>Decline</span>\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "MinWidth": "110px",
+            "MaxWidth": "110px",
+            "EntityId": "Inquiry"
+        },
+        {
+            "Id": "inquiry.ServiceText.7",
+            "FieldName": "ServiceText",
+            "Order": 7,
+            "ComponentType": "Input",
+            "Label": "Type Service",
+            "Width": "353px",
+            "FocusSearch": true,
+            "MinWidth": "353px",
+            "MaxWidth": "353px",
+            "EntityId": "Inquiry",
+            "IsMultiple": true
+        },
+        {
+            "Id": "inquiry.UserReceiverIdsText.9",
+            "FieldName": "UserReceiverIdsText",
+            "Order": 9,
+            "ComponentType": "Input",
+            "Row": 50,
+            "Label": "User Receiver",
+            "Width": "152px",
+            "RefName": "User",
+            "FocusSearch": true,
+            "MinWidth": "152px",
+            "MaxWidth": "152px",
+            "EntityId": "Inquiry",
+            "IsMultiple": true
+        }
+    ],
+    "Components": [
+        {
+            "Id": "inquiry.Section.3",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "Approved",
+            "Icon": "fal fa-smile mr-1",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Inquiry.3",
+                    "FieldName": "Inquiry",
+                    "Order": 3,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "ApprovedGrid",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Query": "{\r\n    \"sql\": \"select *,(select Max(StatusId) from InquiryDetail ds1 where ds1.InquiryId = ds.Id and (ds1.InsertedBy = '{TokenUserId}' or (ds1.IsSend = 1 and (ds1.UserReceiverId = '{TokenUserId}' or ds1.GroupReceiverId = '{TokenGroupId}')))) as MaxStatusId  from Inquiry as ds where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 3\",\r\n    \"total\": \"select count(ds.Id) as total from Inquiry as ds  where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 3\"\r\n}",
+                    "RefName": "Inquiry",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "inquiry.Section.4",
+            "Order": 4,
+            "ComponentType": "Section",
+            "Label": "Decline",
+            "Icon": "fal fa-frown mr-1",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Inquiry.4",
+                    "FieldName": "Inquiry",
+                    "Order": 4,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "RejectGrid",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Query": "{\r\n    \"sql\": \"select *,(select Max(StatusId) from InquiryDetail ds1 where ds1.InquiryId = ds.Id and (ds1.InsertedBy = '{TokenUserId}' or (ds1.IsSend = 1 and (ds1.UserReceiverId = '{TokenUserId}' or ds1.GroupReceiverId = '{TokenGroupId}')))) as MaxStatusId  from Inquiry as ds where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 4\",\r\n    \"total\": \"select count(ds.Id) as total from Inquiry as ds  where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 4\"\r\n}",
+                    "RefName": "Inquiry",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "inquiry.Section.0",
+            "Order": 0,
+            "ComponentType": "Section",
+            "Label": "All",
+            "Icon": "fal fa-border-all mr-1",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Inquiry.1",
+                    "FieldName": "Inquiry",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "AllGrid",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select *,(select min(StatusId) from InquiryDetail ds1 where ds1.InquiryId = ds.Id and (ds1.InsertedBy = '{TokenUserId}' or (ds1.IsSend = 1 and (ds1.UserReceiverId = '{TokenUserId}' or ds1.GroupReceiverId = '{TokenGroupId}')))) as MaxStatusId  from Inquiry as ds where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1\",\r\n    \"total\": \"select count(ds.Id) as total from Inquiry as ds  where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1\"\r\n}",
+                    "RefName": "Inquiry",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "inquiry.Section.1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "Label": "New",
+            "Icon": "fal fa-plus mr-1",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Inquiry.1_1",
+                    "FieldName": "Inquiry",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "NewGrid",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\"dblclick\":\"Edit\"}",
+                    "Query": "{\r\n    \"sql\": \"select *,(select Max(StatusId) from InquiryDetail ds1 where ds1.InquiryId = ds.Id and (ds1.InsertedBy = '{TokenUserId}' or (ds1.IsSend = 1 and (ds1.UserReceiverId = '{TokenUserId}' or ds1.GroupReceiverId = '{TokenGroupId}')))) as MaxStatusId  from Inquiry as ds where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 1\",\r\n    \"total\": \"select count(ds.Id) as total from Inquiry as ds  where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 1\"\r\n}",
+                    "RefName": "Inquiry",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "inquiry.Section.2",
+            "Order": 2,
+            "ComponentType": "Section",
+            "Label": "Approving",
+            "Icon": "fal fa-ellipsis-h mr-1",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Inquiry.2",
+                    "FieldName": "Inquiry",
+                    "Order": 2,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "ApprovingGrid",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Query": "{\r\n    \"sql\": \"select *,(select Max(StatusId) from InquiryDetail ds1 where ds1.InquiryId = ds.Id and (ds1.InsertedBy = '{TokenUserId}' or (ds1.IsSend = 1 and (ds1.UserReceiverId = '{TokenUserId}' or ds1.GroupReceiverId = '{TokenGroupId}')))) as MaxStatusId  from Inquiry as ds where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 2\",\r\n    \"total\": \"select count(ds.Id) as total from Inquiry as ds  where (ds.InsertedBy = '{TokenUserId}' or exists (select Id from InquiryDetail ds2 where ds2.InquiryId = ds.Id and (ds2.IsSend = 1 and (ds2.UserReceiverId = '{TokenUserId}' or ds2.GroupReceiverId = '{TokenGroupId}')))) and ds.TypeId = 1 and ds.StatusId = 2\"\r\n}",
+                    "RefName": "Inquiry",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "SALES",
+            "CanRead": true,
+            "CanWrite": true,
+            "CanDelete": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "CanRead": true,
+            "CanWrite": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        }
+    ]
+}

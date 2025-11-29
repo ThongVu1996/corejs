@@ -1,0 +1,251 @@
+{
+    "Id": "markup_pricing",
+    "Name": "markup-pricing",
+    "Label": "Markup Pricing",
+    "Order": 4,
+    "Script": "return {\r\n    Add: function () {\r\n        var entity = {\r\n            StatusId: 1,\r\n            TypeId: 1,\r\n            CreatedOn: this.dayjs().format('YYYY-MM-DD'),\r\n        }\r\n        this.OpenPopup(\"sea-pricing-editor\", entity);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"sea-pricing-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-wrench",
+    "IsMenu": true,
+    "EntityId": "MarkupPricing",
+    "GridPolicies": [
+        {
+            "Id": "markup_pricing.InsertedBy.11",
+            "FieldName": "InsertedBy",
+            "Order": 11,
+            "ComponentType": "Dropdown",
+            "FormatData": "<div class=\"user-avatar\">\n    <img src=\"{Avatar}\" alt=\"{FullName}\" class=\"avatar\">\n    <a class=\"full-name\">{FullName}</a>\n</div>",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Created on",
+            "Width": "85px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "MinWidth": "85px",
+            "MaxWidth": "85px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.PartnerId.3",
+            "FieldName": "PartnerId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Partner",
+            "Events": "{\r\n    \"add\": \"this.EditForm.OpenPopup('provider-editor',{ ServiceId: 3, ActionId: 1})\",\r\n    \"edit\": \"this.EditForm.OpenPopup('provider-editor',this.Matched)\"\r\n}",
+            "Width": "240px",
+            "Query": "{\r\n    \"sql\": \"select * from Partner as ds where (ActionId = 1 and IsNoDebt = 0 and (ServiceId = 3 or (ServiceId = 2 and (PartnerTypeIdsText like N'%Agent%'))))\",\r\n    \"total\": \"select count(ds.Id) as total from Partner as ds  where (ActionId = 1 and IsNoDebt = 0 and (ServiceId = 3 or (ServiceId = 2 and (PartnerTypeIdsText like N'%Agent%'))))\"\r\n}",
+            "RefName": "Partner",
+            "Template": "[\r\n    {\r\n        \"FieldName\": \"Name\",\r\n        \"Label\": \"Name\",\r\n        \"ComponentType\": \"Input\",\r\n        \"MaxWidth\": \"500px\",\r\n        \"MinWidth\": \"500px\",\r\n        \"Width\": \"500px\"\r\n    },\r\n    {\r\n        \"FieldName\": \"TaxCode\",\r\n        \"Label\": \"TaxCode\",\r\n        \"ComponentType\": \"TaxCode\",\r\n        \"MaxWidth\": \"100px\",\r\n        \"MinWidth\": \"100px\",\r\n        \"Width\": \"100px\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "ShowHotKey": true,
+            "Editable": true,
+            "MinWidth": "240px",
+            "MaxWidth": "240px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.PolId.4",
+            "FieldName": "PolId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "POL",
+            "Width": "116px",
+            "Query": "{ \"sql\": \"select * from [Terminal] as ds\", \"total\": \"select count(ds.Id) as total from [Terminal] as ds\" }",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "116px",
+            "MaxWidth": "116px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.PodId.5",
+            "FieldName": "PodId",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "POD",
+            "Width": "132px",
+            "Query": "{ \"sql\": \"select * from [Terminal] as ds\", \"total\": \"select count(ds.Id) as total from [Terminal] as ds\" }",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "132px",
+            "MaxWidth": "132px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.PriceTypeId.6",
+            "FieldName": "PriceTypeId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Price Type",
+            "Width": "102px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Pricing Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Pricing Type'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.Description.1",
+            "FieldName": "Description",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "136px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "136px",
+            "MaxWidth": "136px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.ServiceId.2",
+            "FieldName": "ServiceId",
+            "Order": 2,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Service mode",
+            "Width": "123px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"FCL\",\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"LCL\",\r\n    }, {\r\n        \"Id\": 3,\r\n        \"Name\": \"Consol\",\r\n    },\r\n    {\r\n        \"Id\": 4,\r\n        \"Name\": \"Trucking\",\r\n    },\r\n    {\r\n        \"Id\": 5,\r\n        \"Name\": \"Logistics\",\r\n    },\r\n    {\r\n        \"Id\": 6,\r\n        \"Name\": \"Air Export\",\r\n    },\r\n    {\r\n        \"Id\": 7,\r\n        \"Name\": \"Air Import\",\r\n    }\r\n]",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "123px",
+            "MaxWidth": "123px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.TypeId.0",
+            "FieldName": "TypeId",
+            "Order": 0,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Type",
+            "Width": "102px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Markup Pricing Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Markup Pricing Type'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "MarkupPricing"
+        },
+        {
+            "Id": "markup_pricing.MarkupLevel.7",
+            "FieldName": "MarkupLevel",
+            "Order": 7,
+            "ComponentType": "Number",
+            "Label": "Markup Level (%)",
+            "Width": "136px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "136px",
+            "MaxWidth": "136px",
+            "EntityId": "MarkupPricing"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "CanRead": true,
+            "CanWrite": true,
+            "CanDelete": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "CanRead": true,
+            "CanReadAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "markup_pricing.Section.1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.MarkupPricing.1",
+                    "FieldName": "MarkupPricing",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "MarkupPricing",
+                    "ClassName": "sticky",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from MarkupPricing as ds\",\r\n    \"total\": \"select count(ds.Id) as total from MarkupPricing as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "MarkupPricing",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

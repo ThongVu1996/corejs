@@ -1,0 +1,680 @@
+{
+    "Id": "leads_editor",
+    "Name": "leads-editor",
+    "Label": "Leads Editor",
+    "Order": 111,
+    "Style": "width:99%;",
+    "Script": "return {\r\n    Prospect: function (form, gridview) {\r\n        this.EditForm.OpenConfig(\"Move to prospect customer!\", () => {\r\n            this.EditForm.Entity.TypeId = 2;\r\n            this.EditForm.Entity.SaleId = this.Token.UserId;\r\n            this.EditForm.Dirty = true;\r\n            this.EditForm.SavePatch(true).then(() => {\r\n                this.EditForm.Dispose();\r\n                this.OpenFrom.OpenPopup(\"prospect-editor\", this.EditForm.Entity);\r\n            });\r\n        });\r\n    }\r\n}",
+    "Events": "{\r\n    \"onsave\": \"OnSave\",\r\n    \"onsaveadd\": \"OnSaveAdd\"\r\n}",
+    "EntityId": "Partner",
+    "CodeId": "0066f8fc-0000-0000-8000-902fce3743cc",
+    "GridPolicies": [
+        {
+            "Id": "leads_editor.IsMain.5",
+            "FieldName": "IsMain",
+            "Order": 5,
+            "ComponentType": "Checkbox",
+            "Label": "Main",
+            "Width": "51px",
+            "Editable": true,
+            "MinWidth": "51px",
+            "MaxWidth": "51px",
+            "EntityId": "PartnerContact"
+        },
+        {
+            "Id": "leads_editor.ActionId.4",
+            "FieldName": "ActionId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Status",
+            "Width": "83px",
+            "Query": "{ \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Status Contact'\", \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Status Contact'\" }",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "83px",
+            "MaxWidth": "83px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.Notes.8",
+            "FieldName": "Notes",
+            "Order": 8,
+            "ComponentType": "Input",
+            "Label": "Notes",
+            "Width": "102px",
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.TaskName.1",
+            "FieldName": "TaskName",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "102px",
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.AssigneeId.6",
+            "FieldName": "AssigneeId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{FullName}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Assignee",
+            "Width": "90px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [User] as ds where (TypeId = 1)\",\r\n    \"total\": \"select count(ds.Id) as total from [User] as ds where (TypeId = 1)\"\r\n}",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "90px",
+            "MaxWidth": "90px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.Note.6",
+            "FieldName": "Note",
+            "Order": 6,
+            "ComponentType": "Input",
+            "Label": "Note",
+            "Width": "230px",
+            "Editable": true,
+            "MinWidth": "230px",
+            "MaxWidth": "230px",
+            "EntityId": "PartnerContact"
+        },
+        {
+            "Id": "leads_editor.ContactEmail.1",
+            "FieldName": "ContactEmail",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Email",
+            "Width": "158px",
+            "Editable": true,
+            "MinWidth": "158px",
+            "MaxWidth": "158px",
+            "EntityId": "PartnerContact"
+        },
+        {
+            "Id": "leads_editor.NotificationNumber.7",
+            "FieldName": "NotificationNumber",
+            "Order": 7,
+            "ComponentType": "Number",
+            "Label": "Notification before",
+            "Width": "110px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "110px",
+            "MaxWidth": "110px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.Birthday.3",
+            "FieldName": "Birthday",
+            "Order": 3,
+            "ComponentType": "Datepicker",
+            "Label": "Birthday",
+            "Width": "188px",
+            "Editable": true,
+            "MinWidth": "188px",
+            "MaxWidth": "188px",
+            "EntityId": "PartnerContact"
+        },
+        {
+            "Id": "leads_editor.Deadline.5",
+            "FieldName": "Deadline",
+            "Order": 5,
+            "ComponentType": "Datepicker",
+            "Label": "Deadline",
+            "Width": "106px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "106px",
+            "MaxWidth": "106px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.ContactName.0",
+            "FieldName": "ContactName",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "146px",
+            "Editable": true,
+            "MinWidth": "146px",
+            "MaxWidth": "146px",
+            "EntityId": "PartnerContact"
+        },
+        {
+            "Id": "leads_editor.CategoryId.3",
+            "FieldName": "CategoryId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Category",
+            "Width": "101px",
+            "Query": "{ \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Category Contact'\", \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Category Contact'\" }",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "101px",
+            "MaxWidth": "101px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.Attachment.9",
+            "FieldName": "Attachment",
+            "Order": 9,
+            "ComponentType": "FileUpload",
+            "Label": "Attachment",
+            "Width": "133px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "133px",
+            "MaxWidth": "133px",
+            "EntityId": "PartnerCare",
+            "VirtualScroll": true
+        },
+        {
+            "Id": "leads_editor.JobTitles.4",
+            "FieldName": "JobTitles",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Job Titles",
+            "Width": "180px",
+            "Editable": true,
+            "MinWidth": "180px",
+            "MaxWidth": "180px",
+            "EntityId": "PartnerContact"
+        },
+        {
+            "Id": "leads_editor.PriorityId.2",
+            "FieldName": "PriorityId",
+            "Order": 2,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Priority",
+            "Width": "123px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Priority Contact'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Priority Contact'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "123px",
+            "MaxWidth": "123px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.InsertedDate.0",
+            "FieldName": "InsertedDate",
+            "Order": 0,
+            "ComponentType": "Datepicker",
+            "Label": "Date",
+            "Width": "117px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "117px",
+            "MaxWidth": "117px",
+            "EntityId": "PartnerCare"
+        },
+        {
+            "Id": "leads_editor.ContactPhoneNumber.2",
+            "FieldName": "ContactPhoneNumber",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Phone",
+            "Width": "175px",
+            "Editable": true,
+            "MinWidth": "175px",
+            "MaxWidth": "175px",
+            "EntityId": "PartnerContact"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "leads_editor.Full.1",
+            "FieldName": "Full",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XsCol": 6,
+            "XxlCol": 12,
+            "DisabledExp": "this.Entity.ActionId == 2",
+            "Components": [
+                {
+                    "Id": "Full.Common.1_2",
+                    "FieldName": "Common",
+                    "Order": 1,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Common.IsPublic.11",
+                            "FieldName": "IsPublic",
+                            "Order": 11,
+                            "ComponentType": "Checkbox",
+                            "Column": 2,
+                            "Row": 3,
+                            "Label": "Public",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.GroupId.12_1",
+                            "FieldName": "GroupId",
+                            "Order": 12,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 4,
+                            "Row": 100,
+                            "Label": "Group",
+                            "ShowLabel": true,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Team Group'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Team Group'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Common.Raiting.10",
+                            "FieldName": "Raiting",
+                            "Order": 10,
+                            "ComponentType": "Number",
+                            "Column": 2,
+                            "Row": 3,
+                            "Label": "Raiting",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.Note.14",
+                            "FieldName": "Note",
+                            "Order": 14,
+                            "ComponentType": "Textarea",
+                            "Column": 6,
+                            "Row": 3,
+                            "Label": "Note",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.Industry.9",
+                            "FieldName": "Industry",
+                            "Order": 9,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Row": 50,
+                            "Label": "Industry",
+                            "ShowLabel": true,
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Common.CompanyName.6",
+                            "FieldName": "CompanyName",
+                            "Order": 6,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Row": 50,
+                            "Label": "Company Name (EN)",
+                            "ShowLabel": true,
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Common.Email.4",
+                            "FieldName": "Email",
+                            "Order": 4,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Label": "Email",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.Address.13",
+                            "FieldName": "Address",
+                            "Order": 13,
+                            "ComponentType": "Textarea",
+                            "Column": 6,
+                            "Row": 3,
+                            "Label": "Address",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.ResidenceTypeId.7",
+                            "FieldName": "ResidenceTypeId",
+                            "Order": 7,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 4,
+                            "Row": 100,
+                            "Label": "Residence Type",
+                            "ShowLabel": true,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Residence Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Residence Type'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Common.TaxCode.0",
+                            "FieldName": "TaxCode",
+                            "Order": 0,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Row": 50,
+                            "Label": "Tax Code",
+                            "ShowLabel": true,
+                            "Events": "{\"change\":\"GetInfo\"}"
+                        },
+                        {
+                            "Id": "Common.Name.3",
+                            "FieldName": "Name",
+                            "Order": 3,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Label": "Abbreviation",
+                            "ShowLabel": true,
+                            "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]"
+                        },
+                        {
+                            "Id": "Common.PhoneNumber.1",
+                            "FieldName": "PhoneNumber",
+                            "Order": 1,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Label": "Works Phone",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.SourseId.5",
+                            "FieldName": "SourseId",
+                            "Order": 5,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{Name}",
+                            "PlainText": "Select data",
+                            "Column": 4,
+                            "Row": 100,
+                            "Label": "Sourse",
+                            "ShowLabel": true,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Sourse Customer'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Sourse Customer'\"\r\n}",
+                            "RefName": "MasterData",
+                            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]"
+                        },
+                        {
+                            "Id": "Common.RegularShippingFrom.2",
+                            "FieldName": "RegularShippingFrom",
+                            "Order": 2,
+                            "ComponentType": "Input",
+                            "Column": 4,
+                            "Label": "Regular Shipping From",
+                            "ShowLabel": true
+                        },
+                        {
+                            "Id": "Common.AssignId.8",
+                            "FieldName": "AssignId",
+                            "Order": 8,
+                            "ComponentType": "Dropdown",
+                            "FormatData": "{FullName}",
+                            "PlainText": "Select data",
+                            "Column": 4,
+                            "Row": 100,
+                            "Label": "Assign to",
+                            "ShowLabel": true,
+                            "Query": "{\r\n    \"sql\": \"select ds.* from [User] as ds where (TypeId = 1)\",\r\n    \"total\": \"select count(ds.Id) as total from [User] as ds where (TypeId = 1)\"\r\n}",
+                            "RefName": "User",
+                            "Template": "[\r\n    {\r\n        \"FieldName\": \"FullName\",\r\n        \"Label\": \"Full Name\",\r\n        \"ComponentType\": \"FullName\"\r\n    },\r\n    {\r\n        \"FieldName\": \"NickName\",\r\n        \"Label\": \"NickName\",\r\n        \"ComponentType\": \"Input\"\r\n    },\r\n    {\r\n        \"FieldName\": \"DepartmentId\",\r\n        \"Label\": \"Department\",\r\n        \"ComponentType\": \"Dropdown\",\r\n        \"RefName\": \"MasterData\",\r\n        \"FormatData\": \"{Name}\"\r\n    }\r\n]"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Full.Section.5_2",
+                    "Order": 5,
+                    "ComponentType": "Section",
+                    "Label": "Contact details",
+                    "Icon": "fal fa-sticky-note mr-1",
+                    "XxlCol": 12,
+                    "IsTab": true,
+                    "XxlOuterColumn": 12,
+                    "DisplayBadge": true,
+                    "Components": [
+                        {
+                            "Id": "Section.PartnerContact.1_1",
+                            "FieldName": "PartnerContact",
+                            "Order": 1,
+                            "ComponentType": "GridView",
+                            "Column": 12,
+                            "Row": 200,
+                            "Label": "Contact details",
+                            "DefaultVal": "{ PartnerId: this.EditForm.Entity.Id}",
+                            "CanAdd": true,
+                            "Query": "{\r\n    \"sql\": \"select * from PartnerContact as ds where PartnerId = '{PartnerId}'\",\r\n    \"total\": \"select count(ds.Id) as total from PartnerContact as ds where PartnerId = '{PartnerId}'\"\r\n}",
+                            "RefName": "PartnerContact",
+                            "PreQuery": "{ PartnerId: this.EditForm.Entity.Id}",
+                            "Editable": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Full.btnSaveAdd.0_1",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 0,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "GroupFormat": "Options",
+                    "Label": "Save As",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAs\" }"
+                },
+                {
+                    "Id": "Full.btnSaveAdd.2_2",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 2,
+                    "ComponentType": "Button",
+                    "GroupFormat": "Options",
+                    "Label": "Save & Add",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAdd\" }"
+                },
+                {
+                    "Id": "Full.btnSave.3_1",
+                    "FieldName": "btnSave",
+                    "Order": 3,
+                    "ComponentType": "Button",
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                },
+                {
+                    "Id": "Full.btnProspect.1_1",
+                    "FieldName": "btnProspect",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Label": "Prospect",
+                    "Icon": "fal fa-exchange-alt",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"Prospect\" }",
+                    "ShowExp": "this.Entity.ActionId == 1"
+                }
+            ]
+        },
+        {
+            "Id": "leads_editor.Center.5",
+            "FieldName": "Center",
+            "Order": 5,
+            "ComponentType": "Section",
+            "ClassName": "title-group",
+            "Style": "margin-bottom: 0px;padding: 0;",
+            "XxlCol": 12,
+            "DisabledExp": "this.Entity.ActionId == 2",
+            "Components": [
+                {
+                    "Id": "Center.ActionId.5",
+                    "FieldName": "ActionId",
+                    "Order": 5,
+                    "ComponentType": "Select",
+                    "FormatData": "{Name}",
+                    "PlainText": "Select data",
+                    "Column": 1,
+                    "Row": 50,
+                    "Label": "Status",
+                    "ShowLabel": true,
+                    "Style": "display: flex;align-items: center;gap: 1rem;",
+                    "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #28a745;'><i class='fal fa-heart mr-1'></i>Active</span>\"\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'><i class='fal fa-lock mr-1'></i>Lock</span>\"\r\n    },\r\n    {\r\n        \"Id\": 3,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #ffc107;'><i class='fal fa-rss mr-1'></i>Awaiting</span>\"\r\n    }\r\n]",
+                    "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+                    "DisabledExp": "!this.Token.RoleNames.some(x => x.toUpperCase() == \"APPROVE PARTNER\")"
+                },
+                {
+                    "Id": "Center.Code.1_2",
+                    "FieldName": "Code",
+                    "Order": 1,
+                    "ComponentType": "Input",
+                    "Column": 1,
+                    "Label": "Code",
+                    "ShowLabel": true,
+                    "Style": "display: flex;align-items: center;gap: 1rem;"
+                },
+                {
+                    "Id": "Center.SaleId.3_1",
+                    "FieldName": "SaleId",
+                    "Order": 3,
+                    "ComponentType": "Dropdown",
+                    "FormatData": "{FullName}",
+                    "PlainText": "Select data",
+                    "Column": 1,
+                    "Row": 100,
+                    "Label": "Sales man",
+                    "ShowLabel": true,
+                    "Style": "display: flex;align-items: center;gap: 1rem;",
+                    "Validation": "[{\"Rule\": \"required\", \"Message\": \"{0} is required\"}]",
+                    "Query": "{\r\n    \"sql\": \"select ds.* from [User] as ds where (TypeId = 1)\",\r\n    \"total\": \"select count(ds.Id) as total from [User] as ds where (TypeId = 1)\"\r\n}",
+                    "RefName": "User",
+                    "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]"
+                }
+            ]
+        },
+        {
+            "Id": "leads_editor.Button.8",
+            "FieldName": "Button",
+            "Order": 8,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "XxlOuterColumn": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSaveAdd.0_5",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 0,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "GroupFormat": "Options",
+                    "Label": "Save As",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAs\" }"
+                },
+                {
+                    "Id": "Button.btnSaveAdd.2_3",
+                    "FieldName": "btnSaveAdd",
+                    "Order": 2,
+                    "ComponentType": "Button",
+                    "GroupFormat": "Options",
+                    "Label": "Save & Add",
+                    "Icon": "fas fa-sliders-h-square",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"SaveAdd\" }"
+                },
+                {
+                    "Id": "Button.btnSave.3_2",
+                    "FieldName": "btnSave",
+                    "Order": 3,
+                    "ComponentType": "Button",
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                },
+                {
+                    "Id": "Button.btnProspect.1_1",
+                    "FieldName": "btnProspect",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Label": "Prospect",
+                    "Icon": "fal fa-exchange-alt",
+                    "ClassName": "btn detail-button secondary-outline",
+                    "Events": "{ \"click\" : \"Prospect\" }",
+                    "ShowExp": "this.Entity.ActionId == 1"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "CanRead": true,
+            "CanWrite": true,
+            "CanDelete": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        }
+    ]
+}

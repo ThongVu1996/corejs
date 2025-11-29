@@ -1,0 +1,424 @@
+{
+    "Id": "role_editor",
+    "Name": "role-editor",
+    "Label": "Role Editor",
+    "Order": 0,
+    "Style": "width:99%;",
+    "EntityId": "Role",
+    "GridPolicies": [
+        {
+            "Id": "role_editor.TeamId.10",
+            "FieldName": "TeamId",
+            "Order": 10,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Group",
+            "Width": "96px",
+            "RefName": "MasterData",
+            "MinWidth": "96px",
+            "MaxWidth": "96px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"EditUser\"}",
+            "Width": "65px",
+            "MinWidth": "65px",
+            "MaxWidth": "65px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "ID",
+            "Width": "180px",
+            "FocusSearch": true,
+            "MinWidth": "180px",
+            "MaxWidth": "180px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.NickName.2",
+            "FieldName": "NickName",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Nick Name",
+            "Width": "143px",
+            "MinWidth": "143px",
+            "MaxWidth": "143px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.FullName.3",
+            "FieldName": "FullName",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Full Name",
+            "Width": "143px",
+            "MinWidth": "143px",
+            "MaxWidth": "143px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.Brithday.4",
+            "FieldName": "Brithday",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Brithday",
+            "Width": "143px",
+            "MinWidth": "143px",
+            "MaxWidth": "143px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.GenderId.5",
+            "FieldName": "GenderId",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Sex",
+            "Width": "118px",
+            "RefName": "MasterData",
+            "MinWidth": "118px",
+            "MaxWidth": "118px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.IdentityCard.6",
+            "FieldName": "IdentityCard",
+            "Order": 6,
+            "ComponentType": "Input",
+            "Label": "Identity Card",
+            "Width": "143px",
+            "MinWidth": "143px",
+            "MaxWidth": "143px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.Address.7",
+            "FieldName": "Address",
+            "Order": 7,
+            "ComponentType": "Input",
+            "Label": "Address",
+            "Width": "127px",
+            "MinWidth": "127px",
+            "MaxWidth": "127px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.PhoneNumber.8",
+            "FieldName": "PhoneNumber",
+            "Order": 8,
+            "ComponentType": "Input",
+            "Label": "Phone Number",
+            "Width": "207px",
+            "MinWidth": "207px",
+            "MaxWidth": "207px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.RoleIdsText.9",
+            "FieldName": "RoleIdsText",
+            "Order": 9,
+            "ComponentType": "Input",
+            "Label": "Job Position",
+            "Width": "200px",
+            "MinWidth": "200px",
+            "MaxWidth": "200px",
+            "EntityId": "User"
+        },
+        {
+            "Id": "role_editor.GroupFeatureId.7",
+            "FieldName": "GroupFeatureId",
+            "Order": 7,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Id}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Parent",
+            "Width": "1px",
+            "RefName": "FeaturePolicy",
+            "FocusSearch": true,
+            "MinWidth": "1px",
+            "MaxWidth": "1px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        },
+        {
+            "Id": "role_editor.Label.0",
+            "FieldName": "Label",
+            "Order": 0,
+            "ComponentType": "Input",
+            "PlainText": "Select data",
+            "Row": 50,
+            "Label": "Feature",
+            "Width": "241px",
+            "FocusSearch": true,
+            "MinWidth": "241px",
+            "MaxWidth": "241px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        },
+        {
+            "Id": "role_editor.CanRead.1",
+            "FieldName": "CanRead",
+            "Order": 1,
+            "ComponentType": "Checkbox",
+            "Label": "Read",
+            "ShowLabel": true,
+            "Width": "100px",
+            "TextAlign": "center",
+            "Editable": true,
+            "MinWidth": "100px",
+            "MaxWidth": "100px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        },
+        {
+            "Id": "role_editor.CanReadAll.2",
+            "FieldName": "CanReadAll",
+            "Order": 2,
+            "ComponentType": "Checkbox",
+            "Label": "Read All",
+            "ShowLabel": true,
+            "Width": "122px",
+            "FocusSearch": true,
+            "TextAlign": "center",
+            "Editable": true,
+            "MinWidth": "122px",
+            "MaxWidth": "122px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        },
+        {
+            "Id": "role_editor.CanWrite.3",
+            "FieldName": "CanWrite",
+            "Order": 3,
+            "ComponentType": "Checkbox",
+            "Label": "Write",
+            "ShowLabel": true,
+            "Width": "122px",
+            "TextAlign": "center",
+            "Editable": true,
+            "MinWidth": "122px",
+            "MaxWidth": "122px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        },
+        {
+            "Id": "role_editor.CanWriteAll.4",
+            "FieldName": "CanWriteAll",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Label": "Write All",
+            "ShowLabel": true,
+            "Width": "145px",
+            "TextAlign": "center",
+            "Editable": true,
+            "MinWidth": "145px",
+            "MaxWidth": "145px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        },
+        {
+            "Id": "role_editor.CanDelete.5",
+            "FieldName": "CanDelete",
+            "Order": 5,
+            "ComponentType": "Checkbox",
+            "Label": "Delete",
+            "ShowLabel": true,
+            "Width": "117px",
+            "TextAlign": "center",
+            "Editable": true,
+            "MinWidth": "117px",
+            "MaxWidth": "117px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        },
+        {
+            "Id": "role_editor.CanDeleteAll.6",
+            "FieldName": "CanDeleteAll",
+            "Order": 6,
+            "ComponentType": "Checkbox",
+            "Label": "Delete All",
+            "ShowLabel": true,
+            "Width": "125px",
+            "TextAlign": "center",
+            "Editable": true,
+            "MinWidth": "125px",
+            "MaxWidth": "125px",
+            "created_by": "FeaturePolicy",
+            "EntityId": "FeaturePolicy"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "role_editor.Section.3",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "Policy",
+            "Icon": "fal fa-user-tag mr-1",
+            "ClassName": "card-body",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.FeaturePolicy.1",
+                    "FieldName": "FeaturePolicy",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 500,
+                    "GroupBy": "GroupFeatureId",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 20.5rem)",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select ds.*,ds1.ParentId,seq.Id as GroupFeatureId from FeaturePolicy as ds left join Feature ds1 on ds.FeatureId = ds1.Id left join Feature ds2 on ds1.ParentId = ds2.Id outer apply (select top 1 * from FeaturePolicy where FeatureId = ds1.ParentId and RoleId = ds.RoleId) seq where ds.RoleId = '{RoleId}' and ds1.ParentId is not null and seq.Id is not null\",\r\n    \"total\": \"select count(ds.Id) as total from FeaturePolicy as ds left join Feature ds1 on ds.FeatureId = ds1.Id left join Feature ds2 on ds1.ParentId = ds2.Id outer apply (select top 1 * from FeaturePolicy where FeatureId = ds1.ParentId and RoleId = ds.RoleId) seq where ds.RoleId = '{RoleId}' and ds1.ParentId is not null and seq.Id is not null\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "FeaturePolicy",
+                    "PreQuery": "{\r\n    \"RoleId\" : this.EditForm.Entity.Id\r\n}",
+                    "OrderBy": "ds2.[Order] asc,seq.Id asc",
+                    "IsMultiple": true
+                }
+            ]
+        },
+        {
+            "Id": "role_editor.Button.1",
+            "FieldName": "Button",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSave.1_5",
+                    "FieldName": "btnSave",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        },
+        {
+            "Id": "role_editor.Container.2",
+            "FieldName": "Container",
+            "Order": 2,
+            "ComponentType": "Section",
+            "ClassName": "card-body",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Name.1",
+                    "FieldName": "Name",
+                    "Order": 1,
+                    "ComponentType": "Input",
+                    "Column": 6,
+                    "Label": "Name",
+                    "ShowLabel": true
+                },
+                {
+                    "Id": "Container.Description.2",
+                    "FieldName": "Description",
+                    "Order": 2,
+                    "ComponentType": "Input",
+                    "Column": 6,
+                    "Label": "Description",
+                    "ShowLabel": true
+                }
+            ]
+        },
+        {
+            "Id": "role_editor.Section.4",
+            "Order": 4,
+            "ComponentType": "Section",
+            "Label": "Users",
+            "Icon": "fal fa-users mr-1",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.User.1",
+                    "FieldName": "User",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\"dblclick\":\"EditUser\"}",
+                    "Query": "{\r\n    \"sql\": \"select * from [User] as ds where RoleIds like N'%{RoleId}%'\",\r\n    \"total\": \"select count(ds.Id) as total from [User] as ds where RoleIds like N'%{RoleId}%'\"\r\n}",
+                    "RefName": "User",
+                    "PreQuery": "{\r\n    \"RoleId\" : this.EditForm.Entity.Id\r\n}",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "outputFileName": "wwwroot/css/all.min.css",
+    "inputFiles": [
+      "wwwroot/css/font-awesome.css",
+      "wwwroot/css/metro-all.css",
+      "wwwroot/css/main.css",
+      "wwwroot/css/style.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/all.js",
+    "inputFiles": [
+      "wwwroot/js/tms.bridge.js",
+      "wwwroot/js/newtonsoft.json.js",
+      "wwwroot/js/fix.js",
+      "wwwroot/js/Core.meta.js",
+      "wwwroot/js/Core.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "commentMode": "all"
+    }
+  }
+]

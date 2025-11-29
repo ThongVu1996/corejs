@@ -1,0 +1,160 @@
+{
+    "Id": "container_type",
+    "Name": "container-type",
+    "Label": "Container Type",
+    "Order": 4,
+    "Icon": "fal fa-container-storage",
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "container_type.IsContainer.4",
+            "FieldName": "IsContainer",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Label": "Container",
+            "Width": "94px",
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "container_type.Description.2",
+            "FieldName": "Description",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "228px",
+            "Editable": true,
+            "MinWidth": "228px",
+            "MaxWidth": "228px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "container_type.Code.0",
+            "FieldName": "Code",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "118px",
+            "Editable": true,
+            "MinWidth": "118px",
+            "MaxWidth": "118px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "container_type.Name.1",
+            "FieldName": "Name",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "105px",
+            "Editable": true,
+            "MinWidth": "105px",
+            "MaxWidth": "105px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "container_type.Active.4",
+            "FieldName": "Active",
+            "Order": 4,
+            "ComponentType": "Checkbox",
+            "Label": "Active",
+            "Width": "94px",
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "container_type.CodeMn.4",
+            "FieldName": "CodeMn",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Group",
+            "Width": "94px",
+            "Editable": true,
+            "MinWidth": "94px",
+            "MaxWidth": "94px",
+            "EntityId": "MasterData"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "container_type.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.MasterData.1_2",
+                    "FieldName": "MasterData",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "DefaultVal": "{\r\n    \"ParentId\":\"00a10160-0000-0000-8000-117700e7cf7e\",\r\n        \"IsContainer\":true\r\n}",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from MasterData as ds where ds.ParentId = '00a10160-0000-0000-8000-117700e7cf7e'\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds where ds.ParentId = '00a10160-0000-0000-8000-117700e7cf7e'\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "MasterData",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,221 @@
+{
+    "Id": "account_transfer_setup",
+    "Name": "account-transfer-setup",
+    "Label": "Account Transfer",
+    "Order": 12,
+    "Icon": "fal fa-square",
+    "IsMenu": true,
+    "EntityId": "AccountTransferSetup",
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "account_transfer_setup.Description.5",
+            "FieldName": "Description",
+            "Order": 5,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "305px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "305px",
+            "MaxWidth": "305px",
+            "EntityId": "AccountTransferSetup"
+        },
+        {
+            "Id": "account_transfer_setup.Priority.0",
+            "FieldName": "Priority",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Priority",
+            "Width": "102px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "102px",
+            "MaxWidth": "102px",
+            "EntityId": "AccountTransferSetup"
+        },
+        {
+            "Id": "account_transfer_setup.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Id",
+            "Width": "131px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "131px",
+            "MaxWidth": "131px",
+            "EntityId": "AccountTransferSetup"
+        },
+        {
+            "Id": "account_transfer_setup.FromAccountNoId.2",
+            "FieldName": "FromAccountNoId",
+            "Order": 2,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "From AC",
+            "Width": "142px",
+            "Query": "{\r\n    \"sql\": \"select * from AccountNo as ds\",\r\n    \"total\": \"select count(ds.Id) as total from AccountNo as ds\"\r\n}",
+            "RefName": "AccountNo",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "Editable": true,
+            "MinWidth": "142px",
+            "MaxWidth": "142px",
+            "EntityId": "AccountTransferSetup"
+        },
+        {
+            "Id": "account_transfer_setup.ToAccountNoId.3",
+            "FieldName": "ToAccountNoId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Code}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "To AC",
+            "Width": "142px",
+            "Query": "{\r\n    \"sql\": \"select * from AccountNo as ds\",\r\n    \"total\": \"select count(ds.Id) as total from AccountNo as ds\"\r\n}",
+            "RefName": "AccountNo",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "Editable": true,
+            "MinWidth": "142px",
+            "MaxWidth": "142px",
+            "EntityId": "AccountTransferSetup"
+        },
+        {
+            "Id": "account_transfer_setup.Active.8",
+            "FieldName": "Active",
+            "Order": 8,
+            "ComponentType": "Checkbox",
+            "Label": "Active",
+            "Width": "131px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "131px",
+            "MaxWidth": "131px",
+            "EntityId": "AccountTransferSetup"
+        },
+        {
+            "Id": "account_transfer_setup.TransferSideId.4",
+            "FieldName": "TransferSideId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Transfer Side",
+            "Width": "149px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"Debit\"\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"Credit\"\r\n    },\r\n    {\r\n        \"Id\": 3,\r\n        \"Name\": \"Both sides\"\r\n    }\r\n]",
+            "Template": "[\r\n    {\r\n        \"FieldName\": \"Name\",\r\n        \"Label\": \"Name\",\r\n        \"ComponentType\": \"Input\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "149px",
+            "MaxWidth": "149px",
+            "EntityId": "AccountTransferSetup"
+        },
+        {
+            "Id": "account_transfer_setup.CompanyId.7",
+            "FieldName": "CompanyId",
+            "Order": 7,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Company",
+            "Events": "{\r\n    \"add\": \"this.EditForm.OpenPopup('provider-editor',{ ServiceId: 3, ActionId: 1})\",\r\n    \"edit\": \"this.EditForm.OpenPopup('provider-editor',this.Matched)\"\r\n}",
+            "Width": "118px",
+            "Query": "{\r\n    \"sql\": \"select * from Partner as ds where ServiceId in (5)\",\r\n    \"total\": \"select count(ds.Id) as total from Partner as ds  where ServiceId in (5)\"\r\n}",
+            "RefName": "Partner",
+            "Template": "[\r\n    {\r\n        \"FieldName\": \"Name\",\r\n        \"Label\": \"Name\",\r\n        \"ComponentType\": \"Input\",\r\n        \"MaxWidth\": \"500px\",\r\n        \"MinWidth\": \"500px\",\r\n        \"Width\": \"500px\"\r\n    },\r\n    {\r\n        \"FieldName\": \"TaxCode\",\r\n        \"Label\": \"TaxCode\",\r\n        \"ComponentType\": \"TaxCode\",\r\n        \"MaxWidth\": \"100px\",\r\n        \"MinWidth\": \"100px\",\r\n        \"Width\": \"100px\"\r\n    }\r\n]",
+            "DisabledExp": "this.Entity.DisableRow",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "118px",
+            "MaxWidth": "118px",
+            "EntityId": "AccountTransferSetup"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "account_transfer_setup.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.AccountTransferSetup.1",
+                    "FieldName": "AccountTransferSetup",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from AccountTransferSetup as ds\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "AccountTransferSetup",
+                    "OrderBy": "ds.InsertedDate asc"
+                }
+            ]
+        }
+    ]
+}

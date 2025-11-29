@@ -1,0 +1,282 @@
+{
+    "Id": "shipper",
+    "Name": "shipper",
+    "Label": "Shipper",
+    "Order": 0,
+    "Script": "return {\r\n    Add: function () {\r\n        var cus = {\r\n            ServiceId: 2\r\n        }\r\n        this.OpenPopup(\"partner-editor\", cus);\r\n    },\r\n    EditSubjects: function (btn, entity) {\r\n        debugger;\r\n        this.OpenPopup(\"partner-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-shipping-timed",
+    "GridPolicies": [
+        {
+            "Id": "shipper.Address.4",
+            "FieldName": "Address",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Address",
+            "Width": "330px",
+            "FocusSearch": true,
+            "MinWidth": "330px",
+            "MaxWidth": "330px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.Code.2",
+            "FieldName": "Code",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "89px",
+            "FocusSearch": true,
+            "MinWidth": "89px",
+            "MaxWidth": "89px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.btnEdit.1",
+            "FieldName": "btnEdit",
+            "Order": 1,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\"click\":\"EditSubjects\"}",
+            "Width": "61px",
+            "FocusSearch": true,
+            "MinWidth": "61px",
+            "MaxWidth": "61px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.InsertedBy.10",
+            "FieldName": "InsertedBy",
+            "Order": 10,
+            "ComponentType": "Dropdown",
+            "FormatData": "{FullName}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Inserted By",
+            "Width": "150px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "MinWidth": "150px",
+            "MaxWidth": "150px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.Name.3",
+            "FieldName": "Name",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "227px",
+            "FocusSearch": true,
+            "MinWidth": "227px",
+            "MaxWidth": "227px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.PhoneNumber.5",
+            "FieldName": "PhoneNumber",
+            "Order": 5,
+            "ComponentType": "Input",
+            "Label": "Phone Number",
+            "Width": "193px",
+            "FocusSearch": true,
+            "MinWidth": "193px",
+            "MaxWidth": "193px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.PicId.7",
+            "FieldName": "PicId",
+            "Order": 7,
+            "ComponentType": "Dropdown",
+            "FormatData": "{FullName}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "PIC",
+            "Width": "69px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "MinWidth": "69px",
+            "MaxWidth": "69px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.Active.9",
+            "FieldName": "Active",
+            "Order": 9,
+            "ComponentType": "Checkbox",
+            "Label": "Active",
+            "Width": "98px",
+            "FocusSearch": true,
+            "MinWidth": "98px",
+            "MaxWidth": "98px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.InsertedDate.11",
+            "FieldName": "InsertedDate",
+            "Order": 11,
+            "ComponentType": "Datepicker",
+            "Label": "Inserted Date",
+            "Width": "173px",
+            "FocusSearch": true,
+            "MinWidth": "173px",
+            "MaxWidth": "173px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "shipper.TaxCode.6",
+            "FieldName": "TaxCode",
+            "Order": 6,
+            "ComponentType": "Input",
+            "Label": "Tax Code",
+            "Width": "128px",
+            "FocusSearch": true,
+            "MinWidth": "128px",
+            "MaxWidth": "128px",
+            "EntityId": "Customer"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "shipper.Section.1",
+            "Order": 1,
+            "ComponentType": "Section",
+            "Label": "All",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Customer.1_17",
+                    "FieldName": "Customer",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "CustomerAll",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\"dblclick\":\"EditSubjects\"}",
+                    "Query": "{\r\n    \"sql\": \"select * from Partner as ds where ServiceId = 2\",\r\n    \"total\": \"select count(ds.Id) as total from Partner as ds where ServiceId = 2\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Partner",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "shipper.Section.3",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "Agent",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Customer.3_4",
+                    "FieldName": "Customer",
+                    "Order": 3,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "CustomerAgent",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\"dblclick\":\"EditSubjects\"}",
+                    "Query": "{\r\n    \"sql\": \"select * from Partner as ds where ServiceId = 2 and exists (select s.Id from PartnerService s where s.ServiceId = 2 and s.PartnerId = ds.Id)\",\r\n    \"total\": \"select count(ds.Id) as total from Partner as ds where ServiceId = 2 and exists (select s.Id from PartnerService s where s.ServiceId = 2 and s.PartnerId = ds.Id)\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Partner",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "shipper.Section.2",
+            "Order": 2,
+            "ComponentType": "Section",
+            "Label": "Shipper",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "IsTab": true,
+            "DisplayBadge": true,
+            "Components": [
+                {
+                    "Id": "Section.Customer.2_4",
+                    "FieldName": "Customer",
+                    "Order": 2,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "Label": "CustomerShipper",
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\"dblclick\":\"EditSubjects\"}",
+                    "Query": "{\r\n    \"sql\": \"select * from Partner as ds where ServiceId = 2 and exists (select s.Id from PartnerService s where s.ServiceId = 1 and s.PartnerId = ds.Id)\",\r\n    \"total\": \"select count(ds.Id) as total from Partner as ds where ServiceId = 2 and exists (select s.Id from PartnerService s where s.ServiceId = 1 and s.PartnerId = ds.Id)\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "Partner",
+                    "PreQuery": "{ \"UserId\": this.Token.UserId }",
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        }
+    ]
+}

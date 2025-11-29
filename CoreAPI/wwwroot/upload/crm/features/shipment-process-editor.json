@@ -1,0 +1,260 @@
+{
+    "Id": "shipment_process_editor",
+    "Name": "shipment-process-editor",
+    "Label": "Shipment Process Editor",
+    "Order": 0,
+    "Style": "width:1400px;",
+    "EntityId": "ShipmentProcess",
+    "GridPolicies": [
+        {
+            "Id": "shipment_process_editor.JobName.0",
+            "FieldName": "JobName",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Precision": 3,
+            "Label": "Job Name",
+            "Width": "166px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "166px",
+            "MaxWidth": "166px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.ModeId.1",
+            "FieldName": "ModeId",
+            "Order": 1,
+            "ComponentType": "Select",
+            "Label": "Update Mode",
+            "Width": "136px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"Manual\"\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"Automation\"\r\n    }\r\n]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "136px",
+            "MaxWidth": "136px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.IsTracing.2",
+            "FieldName": "IsTracing",
+            "Order": 2,
+            "ComponentType": "Checkbox",
+            "Label": "Tracing",
+            "Width": "136px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "136px",
+            "MaxWidth": "136px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.IsDefault.3",
+            "FieldName": "IsDefault",
+            "Order": 3,
+            "ComponentType": "Checkbox",
+            "Precision": 3,
+            "Label": "Show On Tasklist",
+            "Width": "119px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "119px",
+            "MaxWidth": "119px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.BaseId.4",
+            "FieldName": "BaseId",
+            "Order": 4,
+            "ComponentType": "Select",
+            "Label": "Base on",
+            "Width": "136px",
+            "Query": "[    {        \"Id\": 1,        \"Name\": \"Manual\"    },    {        \"Id\": 2,        \"Name\": \"Automation\"    }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "136px",
+            "MaxWidth": "136px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.DeadLineNumer.5",
+            "FieldName": "DeadLineNumer",
+            "Order": 5,
+            "ComponentType": "Number",
+            "Precision": 3,
+            "Label": "Deadline Num",
+            "Width": "110px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "110px",
+            "MaxWidth": "110px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.AlertNumer.6",
+            "FieldName": "AlertNumer",
+            "Order": 6,
+            "ComponentType": "Number",
+            "Precision": 3,
+            "Label": "Alert Before",
+            "Width": "110px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "110px",
+            "MaxWidth": "110px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.IsLockShipment.7",
+            "FieldName": "IsLockShipment",
+            "Order": 7,
+            "ComponentType": "Checkbox",
+            "Precision": 3,
+            "Label": "Lock Shipment",
+            "Width": "119px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "119px",
+            "MaxWidth": "119px",
+            "EntityId": "ShipmentProcessDetail"
+        },
+        {
+            "Id": "shipment_process_editor.IsCompleteShipment.8",
+            "FieldName": "IsCompleteShipment",
+            "Order": 8,
+            "ComponentType": "Checkbox",
+            "Precision": 3,
+            "Label": "Complete Shipment",
+            "Width": "119px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "119px",
+            "MaxWidth": "119px",
+            "EntityId": "ShipmentProcessDetail"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "shipment_process_editor.Button.1",
+            "FieldName": "Button",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "ribbon-group",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Button.btnSave.1_6",
+                    "FieldName": "btnSave",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                },
+                {
+                    "Id": "Button.btnSave.1_7",
+                    "FieldName": "btnSave",
+                    "Order": 1,
+                    "ComponentType": "Button",
+                    "Column": 1,
+                    "Label": "Save",
+                    "Icon": "fal fa-save",
+                    "ClassName": "btn detail-button primary",
+                    "HotKey": "Ctrl-S",
+                    "Events": "{ \"click\" : \"SavePatch\" }"
+                }
+            ]
+        },
+        {
+            "Id": "shipment_process_editor.Container.2",
+            "FieldName": "Container ",
+            "Order": 2,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.Right.3_3",
+                    "FieldName": "Right",
+                    "Order": 3,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body profile",
+                    "XxlCol": 12,
+                    "XxlOuterColumn": 12,
+                    "Components": [
+                        {
+                            "Id": "Right.ShipmentProcessDetail.9",
+                            "FieldName": "ShipmentProcessDetail",
+                            "Order": 9,
+                            "ComponentType": "GridView",
+                            "Column": 12,
+                            "Row": 20,
+                            "Label": "ShipmentProcessDetail",
+                            "DefaultVal": "{\r\n    \"ProcessId\": this.EditForm.Entity.Id,\r\n    \"TypeId\": this.EditForm.Entity.TypeId\r\n}",
+                            "CanAdd": true,
+                            "Query": "{\r\n    \"sql\": \"select * from ShipmentProcessDetail as ds where ProcessId = '{ProcessId}'\",\r\n    \"total\": \"select count(ds.Id) as total from ShipmentProcessDetail as ds where ProcessId = '{ProcessId}'\"\r\n}",
+                            "RefName": "ShipmentProcessDetail",
+                            "PreQuery": "{\r\n    \"ProcessId\": this.EditForm.Entity.Id,\r\n    \"TypeId\": this.EditForm.Entity.TypeId\r\n}",
+                            "Editable": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        }
+    ]
+}

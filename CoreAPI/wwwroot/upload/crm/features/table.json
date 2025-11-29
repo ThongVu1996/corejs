@@ -1,0 +1,192 @@
+{
+    "Id": "table",
+    "Name": "table",
+    "Label": "Table",
+    "Order": 4,
+    "Script": "return {\r\n    Edit: function (btn, entity) {\r\n        this.OpenPopup(\"table-editor\", entity);\r\n    }\r\n}",
+    "Icon": "fal fa-table",
+    "IsMenu": true,
+    "GridPolicies": [
+        {
+            "Id": "table.Duplicate.1",
+            "FieldName": "Duplicate",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Duplicate",
+            "Width": "180px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "180px",
+            "MaxWidth": "180px",
+            "EntityId": "WebConfig"
+        },
+        {
+            "Id": "table.Name.0",
+            "FieldName": "Name",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "165px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "165px",
+            "MaxWidth": "165px",
+            "EntityId": "WebConfig"
+        },
+        {
+            "Id": "table.Description.2",
+            "FieldName": "Description",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Message",
+            "Width": "774px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "774px",
+            "MaxWidth": "774px",
+            "EntityId": "WebConfig"
+        },
+        {
+            "Id": "table.TableTrigger.3",
+            "FieldName": "TableTrigger",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Table Trigger",
+            "Width": "651px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "651px",
+            "MaxWidth": "651px",
+            "EntityId": "WebConfig"
+        },
+        {
+            "Id": "table.TABLE_NAME.0",
+            "FieldName": "TABLE_NAME",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "TABLE_NAME",
+            "Width": "165px",
+            "FocusSearch": true,
+            "MinWidth": "165px",
+            "MaxWidth": "165px",
+            "EntityId": "TableName"
+        },
+        {
+            "Id": "table.TABLE_SCHEMA.0",
+            "FieldName": "TABLE_SCHEMA",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "TABLE_SCHEMA",
+            "Width": "165px",
+            "FocusSearch": true,
+            "MinWidth": "165px",
+            "MaxWidth": "165px",
+            "EntityId": "TableName"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "table.WebConfig.3",
+            "FieldName": "WebConfig",
+            "Order": 3,
+            "ComponentType": "Section",
+            "Label": "WebConfig",
+            "XxlCol": 12,
+            "IsTab": true,
+            "Components": [
+                {
+                    "Id": "WebConfig.WebConfig.1",
+                    "FieldName": "WebConfig",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from TableName as ds\",\r\n    \"total\": \"select count(ds.Id) as total from TableName as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "TableName",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        },
+        {
+            "Id": "table.Table.2",
+            "FieldName": "Table",
+            "Order": 2,
+            "ComponentType": "Section",
+            "Label": "Table",
+            "XxlCol": 12,
+            "IsTab": true,
+            "Components": [
+                {
+                    "Id": "Table.TableName.1",
+                    "FieldName": "TableName",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 150,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"SELECT * FROM INFORMATION_SCHEMA.TABLES as ds WHERE TABLE_TYPE = 'BASE TABLE'\",\r\n    \"total\": \"SELECT count(*) as total FROM INFORMATION_SCHEMA.TABLES as ds WHERE TABLE_TYPE = 'BASE TABLE'\"\r\n}",
+                    "RefName": "TABLES",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.TABLE_NAME asc"
+                }
+            ]
+        }
+    ]
+}

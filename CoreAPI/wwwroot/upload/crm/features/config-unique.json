@@ -1,0 +1,133 @@
+{
+    "Id": "config_unique",
+    "Name": "config-unique",
+    "Label": "Config Unique",
+    "Order": 4,
+    "Icon": "fal fa-table",
+    "IsMenu": true,
+    "EntityId": "ConfigUnique",
+    "GridPolicies": [
+        {
+            "Id": "config_unique.ObjectId.1",
+            "FieldName": "ObjectId",
+            "Order": 1,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "Row": 100,
+            "Label": "Object",
+            "Width": "469px",
+            "Query": "{\r\n    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Object Type'\",\r\n    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Object Type'\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "469px",
+            "MaxWidth": "469px",
+            "EntityId": "ConfigUnique"
+        },
+        {
+            "Id": "config_unique.IsSave.0",
+            "FieldName": "IsSave",
+            "Order": 0,
+            "ComponentType": "Checkbox",
+            "Label": "Save",
+            "Width": "165px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "165px",
+            "MaxWidth": "165px",
+            "EntityId": "ConfigUnique"
+        },
+        {
+            "Id": "config_unique.ComponentIds.1",
+            "FieldName": "ComponentIds",
+            "Order": 1,
+            "ComponentType": "Dropdown",
+            "Row": 100,
+            "Label": "Field",
+            "Width": "469px",
+            "Query": "{    \"sql\": \"select ds.* from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Object Type'\",    \"total\": \"select count(ds.Id) as total from [MasterData] as ds left join [MasterData] ds1 on ds.ParentId = ds1.Id where  ds1.Name = N'Object Type'\"}",
+            "RefName": "MasterData",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "469px",
+            "MaxWidth": "469px",
+            "EntityId": "ConfigUnique"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "config_unique.Lang.1",
+            "FieldName": "Lang",
+            "Order": 1,
+            "ComponentType": "Section",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Lang.ConfigUnique.1",
+                    "FieldName": "ConfigUnique",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 50,
+                    "CanSearch": true,
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from ConfigUnique as ds\",\r\n    \"total\": \"select count(ds.Id) as total from ConfigUnique as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "ConfigUnique",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

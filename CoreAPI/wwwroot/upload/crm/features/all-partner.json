@@ -1,0 +1,226 @@
+{
+    "Id": "all_partner",
+    "Name": "all-partner",
+    "Label": "All Partner",
+    "Order": 18,
+    "Script": "return {\r\n    Add: function () {\r\n        var config = JSON.parse(localStorage.getItem(\"SalesFunction\"));\r\n        var cus = {\r\n            ServiceId: 2,\r\n            ActionId: config[\"DEFAULT_CREATE_OBJECTS_APPROVE\"] ? 1 : 3,\r\n        }\r\n        this.OpenPopup(\"partner-editor\", cus);\r\n    },\r\n    Edit: function (btn, entity) {\r\n        if (entity.ServiceId == 1) {\r\n            this.OpenPopup(\"customer-editor\", entity);\r\n        }\r\n        else {\r\n            this.OpenPopup(\"partner-editor\", entity);\r\n        }\r\n    }\r\n}",
+    "Icon": "fal fa-user-chart",
+    "IsMenu": true,
+    "EntityId": "Partner",
+    "GridPolicies": [
+        {
+            "Id": "all_partner.btnEdit.0",
+            "FieldName": "btnEdit",
+            "Order": 0,
+            "ComponentType": "Button",
+            "Icon": "fal fa-expand",
+            "ClassName": "btn",
+            "Events": "{\r\n    \"click\": \"Edit\"\r\n}",
+            "Width": "56px",
+            "FocusSearch": true,
+            "MinWidth": "56px",
+            "MaxWidth": "56px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.Code.1",
+            "FieldName": "Code",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "82px",
+            "FocusSearch": true,
+            "MinWidth": "82px",
+            "MaxWidth": "82px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.Name.2",
+            "FieldName": "Name",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Abbreviation",
+            "Width": "367px",
+            "FocusSearch": true,
+            "MinWidth": "367px",
+            "MaxWidth": "367px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.PhoneNumber.3",
+            "FieldName": "PhoneNumber",
+            "Order": 3,
+            "ComponentType": "Input",
+            "Label": "Works Phone",
+            "Width": "177px",
+            "FocusSearch": true,
+            "MinWidth": "177px",
+            "MaxWidth": "177px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.Email.4",
+            "FieldName": "Email",
+            "Order": 4,
+            "ComponentType": "Input",
+            "Label": "Email",
+            "Width": "118px",
+            "FocusSearch": true,
+            "MinWidth": "118px",
+            "MaxWidth": "118px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.TaxCode.5",
+            "FieldName": "TaxCode",
+            "Order": 5,
+            "ComponentType": "Input",
+            "Label": "Tax Code",
+            "Width": "118px",
+            "FocusSearch": true,
+            "MinWidth": "118px",
+            "MaxWidth": "118px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.SourseId.6",
+            "FieldName": "SourseId",
+            "Order": 6,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Sourse",
+            "Width": "138px",
+            "RefName": "MasterData",
+            "FocusSearch": true,
+            "MinWidth": "138px",
+            "MaxWidth": "138px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.PartnerTypeIdsText.7",
+            "FieldName": "PartnerTypeIdsText",
+            "Order": 7,
+            "ComponentType": "Input",
+            "Label": "Type",
+            "Width": "287px",
+            "FocusSearch": true,
+            "MinWidth": "287px",
+            "MaxWidth": "287px",
+            "EntityId": "Customer",
+            "IsMultiple": true
+        },
+        {
+            "Id": "all_partner.ActionId.8",
+            "FieldName": "ActionId",
+            "Order": 8,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Status",
+            "Column": 1,
+            "Row": 100,
+            "Label": "Status",
+            "Width": "138px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #28a745;'><i class='fal fa-heart mr-1'></i>Active</span>\"\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'><i class='fal fa-lock mr-1'></i>Lock</span>\"\r\n    },\r\n    {\r\n        \"Id\": 3,\r\n        \"Name\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #ffc107;'><i class='fal fa-rss mr-1'></i>Awaiting</span>\"\r\n    }\r\n]",
+            "Template": "[{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "BasicSearch": true,
+            "MinWidth": "138px",
+            "MaxWidth": "138px",
+            "EntityId": "Customer"
+        },
+        {
+            "Id": "all_partner.InsertedBy.9",
+            "FieldName": "InsertedBy",
+            "Order": 9,
+            "ComponentType": "Dropdown",
+            "FormatData": "<div class=\"user-avatar\">\n    <img src=\"{Avatar}\" alt=\"{FullName}\" class=\"avatar\">\n    <a class=\"full-name\">{FullName}</a>\n</div>",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Created on",
+            "Width": "85px",
+            "RefName": "User",
+            "Template": "[{ \"FieldName\" : \"FullName\", \"Label\" : \"Full Name\", \"ComponentType\" : \"FullName\" },\r\n{ \"FieldName\" : \"NickName\", \"Label\" : \"NickName\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"DepartmentId\", \"Label\" : \"Department\", \"ComponentType\" : \"Dropdown\", \"RefName\":\"MasterData\",\"FormatData\" : \"{Name}\" }]",
+            "FocusSearch": true,
+            "MinWidth": "85px",
+            "MaxWidth": "85px",
+            "EntityId": "Customer"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "all_partner.Section.1",
+            "FieldName": " ",
+            "Order": 1,
+            "ComponentType": "Section",
+            "Icon": "fal fa-border-all mr-1",
+            "XxlCol": 1,
+            "Components": [
+                {
+                    "Id": "Section.Customer.1",
+                    "FieldName": "Customer",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 100,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "Events": "{\r\n    \"dblclick\": \"Edit\"\r\n}",
+                    "Query": "{\r\n    \"sql\": \"select * from [Partner] as ds\",\r\n    \"total\": \"select count(ds.Id) as total from [Partner] as ds\",\r\n    \"delete\": \"select top 1 CustomerId from Inquiry where CustomerId in ({EntityIds}) union select top 1 VendorId from DefaultFee where VendorId in ({EntityIds}) union select top 1 PayerId from InquiryDetail where PayerId in ({EntityIds}) union select top 1 PayerId from InquiryDetail where PayeeId in ({EntityIds}) union select top 1 CustomerId from Booking where CustomerId in ({EntityIds})\",\r\n    \"update\" : \"update Inquiry set CustomerId = '{NewId}' where CustomerId in ({EntityIds}); update DefaultFee set VendorId = '{NewId}' where VendorId in ({EntityIds}); update InquiryDetail set PayerId = '{NewId}' where PayerId in ({EntityIds}); update InquiryDetail set PayerId = '{NewId}' where PayeeId in ({EntityIds}); update Booking set  CustomerId = '{NewId}' where CustomerId in ({EntityIds});UPDATE p1 SET p1.History = CONCAT(ISNULL(p1.History, ''), '', N'The partner ', ISNULL(agg.PartnerNames, N''), N' was deleted by user {TokenUserName} on ', GETDATE() ) FROM [Partner] p1 CROSS APPLY ( SELECT STRING_AGG(CONCAT(p2.Name, N' (', p2.Id, ')'), N', ') AS PartnerNames FROM [Partner] p2 WHERE p2.Id IN ({EntityIds}) ) agg WHERE p1.Id = '{NewId}';\"\r\n}",
+                    "RefName": "Partner",
+                    "PreQuery": "{\r\n    \"Message\": \"Unable to delete issue data\"\r\n}",
+                    "OrderBy": "ServiceId desc"
+                }
+            ]
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        }
+    ]
+}

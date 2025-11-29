@@ -1,0 +1,168 @@
+{
+    "Id": "master_data",
+    "Name": "master-data",
+    "Label": "Master Data",
+    "Order": 11,
+    "Icon": "far fa-th-list",
+    "IsMenu": true,
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "master_data.Name.1",
+            "FieldName": "Name",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "Name",
+            "Width": "243px",
+            "Editable": true,
+            "MinWidth": "243px",
+            "MaxWidth": "243px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "master_data.Code.0",
+            "FieldName": "Code",
+            "Order": 0,
+            "ComponentType": "Input",
+            "Label": "Code",
+            "Width": "241px",
+            "Editable": true,
+            "MinWidth": "241px",
+            "MaxWidth": "241px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "master_data.Enum.3",
+            "FieldName": "Enum",
+            "Order": 3,
+            "ComponentType": "Number",
+            "Label": "Enum",
+            "Width": "123px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "123px",
+            "MaxWidth": "123px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "master_data.GroupEnum.4",
+            "FieldName": "GroupEnum",
+            "Order": 4,
+            "ComponentType": "Number",
+            "Label": "Group Enum",
+            "Width": "104px",
+            "FocusSearch": true,
+            "Editable": true,
+            "MinWidth": "104px",
+            "MaxWidth": "104px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "master_data.Description.2",
+            "FieldName": "Description",
+            "Order": 2,
+            "ComponentType": "Input",
+            "Label": "Description",
+            "Width": "389px",
+            "Editable": true,
+            "MinWidth": "389px",
+            "MaxWidth": "389px",
+            "EntityId": "MasterData"
+        },
+        {
+            "Id": "master_data.ParentId.5",
+            "FieldName": "ParentId",
+            "Order": 5,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "Parent",
+            "Width": "212px",
+            "Query": "{\r\n    \"sql\": \"select * from MasterData as ds\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds\"\r\n}",
+            "RefName": "MasterData",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" }]",
+            "Editable": true,
+            "MinWidth": "212px",
+            "MaxWidth": "212px",
+            "EntityId": "MasterData"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "CanWrite": true,
+            "CanWriteAll": true,
+            "CanDelete": true,
+            "CanDeleteAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "master_data.Container.1",
+            "FieldName": "Container",
+            "Order": 1,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 12,
+            "Components": [
+                {
+                    "Id": "Container.MasterData.1_6",
+                    "FieldName": "MasterData",
+                    "Order": 1,
+                    "ComponentType": "GridView",
+                    "Column": 12,
+                    "Row": 150,
+                    "CanSearch": true,
+                    "ClassName": "sticky",
+                    "ChildStyle": "height: calc(100vh - 10.5rem)",
+                    "CanAdd": true,
+                    "Query": "{\r\n    \"sql\": \"select * from MasterData as ds\",\r\n    \"total\": \"select count(ds.Id) as total from MasterData as ds\"\r\n}",
+                    "IsRealtime": true,
+                    "RefName": "MasterData",
+                    "TopEmpty": true,
+                    "OrderBy": "ds.InsertedDate desc"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,437 @@
+{
+    "Id": "overview_sales",
+    "Name": "overview-sales",
+    "Label": "Overview Sales",
+    "Order": 0,
+    "Script": "return {\r\n    EditHbl: function (btn, entity) {\r\n        var featureName = \"sea-export-fcl-editor\";\r\n        switch (entity.TypeId) {\r\n            case 1:\r\n                featureName = \"air-export-editor\";\r\n                break;\r\n            case 2:\r\n                featureName = \"sea-import-editor\";\r\n                break;\r\n            case 3:\r\n                featureName = \"sea-export-fcl-editor\";\r\n                break;\r\n            case 4:\r\n                featureName = \"sea-import-fcl-editor\";\r\n                break;\r\n            case 5:\r\n                featureName = \"sea-export-lcl-editor\";\r\n                break;\r\n            case 6:\r\n                featureName = \"sea-import-lcl-editor\";\r\n                break;\r\n            case 16:\r\n                featureName = \"sea-import-consol-editor\";\r\n                break;\r\n            case 17:\r\n                featureName = \"sea-export-consol-editor\";\r\n                break;\r\n            default:\r\n                break;\r\n        }\r\n        this.OpenPopup(featureName, { Id: entity.ParentId }, true, { HblEntity: entity });\r\n    }\r\n}",
+    "Icon": "fal fa-chart-pie-alt",
+    "IsMenu": true,
+    "IgnoreEncode": true,
+    "GridPolicies": [
+        {
+            "Id": "overview_sales.TypeId.0",
+            "FieldName": "TypeId",
+            "Order": 0,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Description}",
+            "Row": 100,
+            "Label": "Service mode",
+            "Width": "120px",
+            "Query": "[\r\n    {\r\n        \"Id\": 1,\r\n        \"Name\": \"Air Export\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #007bff;'><i class='fas fa-plane-departure mr-1'></i>Air Export</span>\"\r\n    },\r\n    {\r\n        \"Id\": 2,\r\n        \"Name\": \"Air Import\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'><i class='fas fa-plane-arrival mr-1'></i>Air Import</span>\"\r\n    },\r\n    {\r\n        \"Id\": 3,\r\n        \"Name\": \"Sea Export FCL\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #007bff;'><i class='fas fa-ship mr-1'></i>Sea Export FCL</span>\"\r\n    },\r\n    {\r\n        \"Id\": 4,\r\n        \"Name\": \"Sea Import FCL\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #dc3545;'><i class='fas fa-shipping-fast mr-1'></i>Sea Import FCL</span>\"\r\n    },\r\n    {\r\n        \"Id\": 5,\r\n        \"Name\": \"Sea Export LCL\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #28a745;'><i class='fas fa-boxes mr-1'></i>Sea Export LCL</span>\"\r\n    },\r\n    {\r\n        \"Id\": 6,\r\n        \"Name\": \"Sea Import LCL\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #ffc107;'><i class='fas fa-dolly mr-1'></i>Sea Import LCL</span>\"\r\n    },\r\n    {\r\n        \"Id\": 16,\r\n        \"Name\": \"Import Consol\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #17a2b8;'><i class='fas fa-warehouse mr-1'></i>Import Consol</span>\"\r\n    },\r\n    {\r\n        \"Id\": 17,\r\n        \"Name\": \"Export Consol\",\r\n        \"Description\": \"<span style='padding: 5px 10px; border-radius: 12px; color: white; background-color: #343a40;'><i class='fas fa-plane-departure mr-1'></i>Export Consol</span>\"\r\n    }\r\n]\r\n",
+            "FocusSearch": true,
+            "MinWidth": "120px",
+            "MaxWidth": "120px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.HblNo.1",
+            "FieldName": "HblNo",
+            "Order": 1,
+            "ComponentType": "Input",
+            "Label": "HBL No",
+            "Width": "104px",
+            "FocusSearch": true,
+            "MinWidth": "104px",
+            "MaxWidth": "104px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.PodId.3",
+            "FieldName": "PodId",
+            "Order": 3,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "P/AOL",
+            "Width": "85px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "85px",
+            "MaxWidth": "85px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.PolId.4",
+            "FieldName": "PolId",
+            "Order": 4,
+            "ComponentType": "Dropdown",
+            "FormatData": "{Name}",
+            "PlainText": "Select data",
+            "Row": 100,
+            "Label": "P/AOD",
+            "Width": "92px",
+            "RefName": "Terminal",
+            "Template": "[{ \"FieldName\" : \"Code\", \"Label\" : \"Code\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Name\", \"Label\" : \"Name\", \"ComponentType\" : \"Input\" },\r\n{ \"FieldName\" : \"Address\", \"Label\" : \"Address\", \"ComponentType\" : \"Input\" }]",
+            "FocusSearch": true,
+            "MinWidth": "92px",
+            "MaxWidth": "92px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.ShipmentDate.2",
+            "FieldName": "ShipmentDate",
+            "Order": 2,
+            "ComponentType": "Datepicker",
+            "Label": "Shipment Date",
+            "Width": "89px",
+            "FocusSearch": true,
+            "MinWidth": "89px",
+            "MaxWidth": "89px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.IsComplete.5",
+            "FieldName": "IsComplete",
+            "Order": 5,
+            "ComponentType": "Checkbox",
+            "Label": "Complete",
+            "Width": "52px",
+            "FocusSearch": true,
+            "MinWidth": "52px",
+            "MaxWidth": "52px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.ActualCostUSD.7",
+            "FieldName": "ActualCostUSD",
+            "Order": 7,
+            "ComponentType": "Number",
+            "Label": "Costing",
+            "Width": "104px",
+            "FocusSearch": true,
+            "MinWidth": "104px",
+            "MaxWidth": "104px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.ActualRevenueUSD.6",
+            "FieldName": "ActualRevenueUSD",
+            "Order": 6,
+            "ComponentType": "Number",
+            "Label": "Revenue",
+            "Width": "104px",
+            "FocusSearch": true,
+            "MinWidth": "104px",
+            "MaxWidth": "104px",
+            "EntityId": "Shipment"
+        },
+        {
+            "Id": "overview_sales.ActualProfitUSD.8",
+            "FieldName": "ActualProfitUSD",
+            "Order": 8,
+            "ComponentType": "Number",
+            "Label": "Profit",
+            "Width": "104px",
+            "FocusSearch": true,
+            "MinWidth": "104px",
+            "MaxWidth": "104px",
+            "EntityId": "Shipment"
+        }
+    ],
+    "FeaturePolicies": [
+        {
+            "RoleId": "CUSTOMER",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ACC",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "ADMIN",
+            "CanRead": true,
+            "CanReadAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DEPUTY BOD",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "DOCS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "SALES",
+            "CanRead": true,
+            "CanReadAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "BOD",
+            "CanRead": true,
+            "CanReadAll": true,
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "PRICING",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "OPS",
+            "TableName": "Feature"
+        },
+        {
+            "RoleId": "CHIEF ACC",
+            "TableName": "Feature"
+        }
+    ],
+    "Components": [
+        {
+            "Id": "overview_sales.Container.0",
+            "FieldName": "Container",
+            "Order": 0,
+            "ComponentType": "Section",
+            "ClassName": "scroll-content",
+            "XxlCol": 20,
+            "Components": [
+                {
+                    "Id": "Container.Container1.1_1",
+                    "FieldName": "Container1",
+                    "Order": 1,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height: 92px;",
+                    "XxlCol": 12,
+                    "SmOuterColumn": 10,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container1.Label",
+                            "ComponentType": "Label",
+                            "FormatData": "<div class=\"report-box shipment\">\r\n\t<h3 class=\"report-number\">{CompletedTotal}/{Total}</h3>\r\n\t<p class=\"report-title\">SHIPMENT</p>\r\n</div>",
+                            "Column": 12,
+                            "Label": "Lead",
+                            "Query": "SELECT \r\n    COUNT(ds2.Id) AS Total,\r\n    isnull(SUM(CASE WHEN s.IsComplete = 1 THEN 1 ELSE 0 END),0) AS CompletedTotal\r\nFROM Shipment AS ds2\r\njoin Shipment s on ds2.ParentId = s.Id\r\nWHERE ds2.ParentId IS NOT NULL and ds2.ShipmentDate >= '{FromDate}' and ds2.ShipmentDate < '{ToDate}'\r\nAND ds2.SaleId = '{TokenUserId}'",
+                            "PreQuery": "const formatDate = (date) => this.dayjs(date).format(\"YYYY-MM-DD\");\r\nlet today = this.dayjs();\r\nlet firstDayOfMonth = today.startOf(\"month\");\r\nlet lastDayOfMonth = today.endOf(\"month\").add(1, \"day\");\r\nreturn {\r\n    FromDate: formatDate(firstDayOfMonth),\r\n    ToDate: formatDate(lastDayOfMonth),\r\n}",
+                            "IsMultiple": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.2_1",
+                    "FieldName": "Container2",
+                    "Order": 2,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height: 92px;",
+                    "XxlCol": 1,
+                    "SmOuterColumn": 10,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container2.Label",
+                            "ComponentType": "Label",
+                            "FormatData": "<div class=\"report-box lead\">\r\n\t<h3 class=\"report-number\">{Total}</h3>\r\n\t<p class=\"report-title\">LEAD</p>\r\n</div>",
+                            "Column": 12,
+                            "Label": "Lead",
+                            "Query": "select count(ds2.Id) as Total \r\nfrom Partner as ds2 \r\nwhere ds2.ServiceId = 1 and ds2.TypeId = 1 and ds2.SaleId = '{TokenUserId}'",
+                            "PreQuery": "const formatDate = (date) => this.dayjs(date).format(\"YYYY-MM-DD\");\r\nlet today = this.dayjs();\r\nlet firstDayOfMonth = today.startOf(\"month\");\r\nlet lastDayOfMonth = today.endOf(\"month\").add(1, \"day\");\r\nreturn {\r\n    FromDate: formatDate(firstDayOfMonth),\r\n    ToDate: formatDate(lastDayOfMonth),\r\n}",
+                            "IsMultiple": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.3",
+                    "FieldName": "Container2",
+                    "Order": 3,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height: 92px;",
+                    "XxlCol": 1,
+                    "SmOuterColumn": 10,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container2.Label_1",
+                            "ComponentType": "Label",
+                            "FormatData": "<div class=\"report-box shipment prospect\">\r\n\t<h3 class=\"report-number\">{Total}</h3>\r\n\t<p class=\"report-title\">PROSPECT</p>\r\n</div>",
+                            "Column": 12,
+                            "Label": "Lead",
+                            "Query": "select count(ds2.Id) as Total \r\nfrom Partner as ds2 \r\nwhere ds2.ServiceId = 1 and ds2.TypeId = 2 and ds2.SaleId = '{TokenUserId}' and ds2.InsertedDate >= '{FromDate}' and ds2.InsertedDate < '{ToDate}'",
+                            "PreQuery": "const formatDate = (date) => this.dayjs(date).format(\"YYYY-MM-DD\");\r\nlet today = this.dayjs();\r\nlet firstDayOfMonth = today.startOf(\"month\");\r\nlet lastDayOfMonth = today.endOf(\"month\").add(1, \"day\");\r\nreturn {\r\n    FromDate: formatDate(firstDayOfMonth),\r\n    ToDate: formatDate(lastDayOfMonth),\r\n}",
+                            "IsMultiple": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.3_1",
+                    "FieldName": "Container2",
+                    "Order": 3,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height: 92px;",
+                    "XxlCol": 1,
+                    "SmOuterColumn": 10,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container2.Label_2",
+                            "ComponentType": "Label",
+                            "FormatData": "<div class=\"report-box shipment customers\">\r\n\t<h3 class=\"report-number\">{Total}</h3>\r\n\t<p class=\"report-title\">CUSTOMERS</p>\r\n</div>",
+                            "Column": 12,
+                            "Label": "Lead",
+                            "Query": "select count(ds2.Id) as Total \r\nfrom Partner as ds2 \r\nwhere ds2.ServiceId = 1 and ds2.TypeId = 3 and ds2.SaleId = '{TokenUserId}' and ds2.InsertedDate >= '{FromDate}' and ds2.InsertedDate < '{ToDate}'",
+                            "PreQuery": "const formatDate = (date) => this.dayjs(date).format(\"YYYY-MM-DD\");\r\nlet today = this.dayjs();\r\nlet firstDayOfMonth = today.startOf(\"month\");\r\nlet lastDayOfMonth = today.endOf(\"month\").add(1, \"day\");\r\nreturn {\r\n    FromDate: formatDate(firstDayOfMonth),\r\n    ToDate: formatDate(lastDayOfMonth),\r\n}",
+                            "IsMultiple": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.4",
+                    "FieldName": "Container2",
+                    "Order": 4,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height: 92px;",
+                    "XxlCol": 1,
+                    "SmOuterColumn": 20,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container2.Label_3",
+                            "ComponentType": "Label",
+                            "FormatData": "<div class=\"report-box clock\">\r\n\t<h3 class=\"report-number\">{Total}</h3>\r\n\t<p class=\"report-title\">LOCK</p>\r\n</div>",
+                            "Column": 12,
+                            "Label": "Lead",
+                            "Query": "select count(ds2.Id) as Total \r\nfrom Partner as ds2 \r\nwhere ds2.ServiceId = 1 and ds2.ActionId = 2 and ds2.SaleId = '{TokenUserId}' and ds2.InsertedDate >= '{FromDate}' and ds2.InsertedDate < '{ToDate}'",
+                            "PreQuery": "const formatDate = (date) => this.dayjs(date).format(\"YYYY-MM-DD\");\r\nlet today = this.dayjs();\r\nlet firstDayOfMonth = today.startOf(\"month\");\r\nlet lastDayOfMonth = today.endOf(\"month\").add(1, \"day\");\r\nreturn {\r\n    FromDate: formatDate(firstDayOfMonth),\r\n    ToDate: formatDate(lastDayOfMonth),\r\n}",
+                            "IsMultiple": true
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container1.5",
+                    "FieldName": "Container1",
+                    "Order": 5,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height:325px;",
+                    "XxlCol": 1,
+                    "SmOuterColumn": 20,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container1.Report.2_1",
+                            "FieldName": "Report",
+                            "Order": 2,
+                            "ComponentType": "Chart",
+                            "PlainText": "Customer Activities",
+                            "Column": 4,
+                            "Query": "select sum(ds2.ActualProfitUSD) as Amount\r\nfrom Shipment ds2\r\nwhere ds2.ParentId is not null and ds2.SaleId = '{TokenUserId}' and ds2.ShipmentTypeId = 0 and ds2.ShipmentDate >= '{FromDate}' and ds2.ShipmentDate < '{ToDate}'\r\n\r\nselect top 1 ds2.TargetUSDCurr as TotalAmount\r\nfrom [User] ds2\r\nwhere ds2.Id = '{TokenUserId}'",
+                            "RefName": "Partner",
+                            "Template": "let Amount = this.Data[0][0].Amount || 0;\r\nlet TotalAmount = this.Data[1][0].TotalAmount || 0;\r\nlet percentage = ((Amount / TotalAmount) * 100).toFixed(0);\r\n\r\n// Giới hạn giá trị tối đa là 120%\r\nlet gaugeValue = percentage;\r\n\r\nreturn {\r\n    title: {\r\n        text: 'KPI',\r\n        left: 'left'\r\n    },\r\n    series: [\r\n        {\r\n            type: 'gauge',\r\n            splitNumber: 12,\r\n            axisLine: {\r\n                lineStyle: {\r\n                    width: 25,\r\n                    color: [\r\n                        [0.42, '#67e0e3'],  // 0% - 50% (Xanh nhạt)\r\n                        [0.67, '#37a2da'],  // 50% - 80% (Xanh đậm)\r\n                        [0.83, '#ffa500'],  // 80% - 100% (Vàng cam)\r\n                        [1.0, '#fd666d']    // 100% - 120% (Đỏ)\r\n                    ]\r\n                }\r\n            },\r\n            pointer: {\r\n                itemStyle: {\r\n                    color: 'auto'\r\n                }\r\n            },\r\n            axisTick: {\r\n                distance: -25,\r\n                length: 8,\r\n                lineStyle: {\r\n                    color: '#fff',\r\n                    width: 2\r\n                }\r\n            },\r\n            splitLine: {\r\n                distance: -25,\r\n                length: 25,\r\n                lineStyle: {\r\n                    color: '#fff',\r\n                    width: 4\r\n                }\r\n            },\r\n            axisLabel: {\r\n                color: '#333',\r\n                distance: 40,\r\n                fontSize: 9,\r\n                fontFamily: 'Arial, sans-serif'\r\n            },\r\n            detail: {\r\n                valueAnimation: true,\r\n                formatter: '{value}%',\r\n                color: '#333',\r\n                fontSize: 22,\r\n                fontWeight: 'bold',\r\n                fontFamily: 'Arial, sans-serif'\r\n            },\r\n            max: 120, // Giới hạn tối đa là 120%\r\n            data: [\r\n                {\r\n                    value: gaugeValue // Đưa vào giá trị đã scale\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n};"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.6",
+                    "FieldName": "Container2",
+                    "Order": 6,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height:325px;",
+                    "XxlCol": 1,
+                    "SmOuterColumn": 20,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container2.Report.2_1",
+                            "FieldName": "Report",
+                            "Order": 2,
+                            "ComponentType": "Chart",
+                            "PlainText": "Customer Activities",
+                            "Column": 4,
+                            "CanSearch": true,
+                            "ClassName": "column",
+                            "Query": "select count(ds2.Id) as value, \r\n(case when ds2.TypeId = 2 then 'SEA'\r\nwhen ds2.TypeId = 3 then 'AIR'\r\nwhen ds2.TypeId = 4 then 'TRUCKING'\r\nwhen ds2.TypeId = 5 then 'LOGISTICS'\r\nend) name\r\nfrom Inquiry ds2\r\nwhere (ds2.TypeId in (2,3,4,5) and ds2.InsertedBy = '{TokenUserId}'  and ds2.InsertedDate >= '{FromDate}' and ds2.InsertedDate < '{ToDate}')\r\ngroup by ds2.TypeId\r\n\r\nselect count(ds2.Id) as value, \r\n(case when ds2.TypeId = 2 then 'SEA'\r\nwhen ds2.TypeId = 3 then 'AIR'\r\nwhen ds2.TypeId = 4 then 'TRUCKING'\r\nwhen ds2.TypeId = 5 then 'LOGISTICS'\r\nend) name\r\nfrom Inquiry ds2\r\nwhere (ds2.TypeId in (2,3,4,5) and ds2.InsertedBy = '{TokenUserId}' and ds2.BookingLocalId is not null  and ds2.InsertedDate >= '{FromDate}' and ds2.InsertedDate < '{ToDate}')\r\ngroup by ds2.TypeId",
+                            "RefName": "Partner",
+                            "Template": "return {\r\n    title: {\r\n        left: 'left',\r\n        text: 'Quotation'\r\n    },\r\n    tooltip: {\r\n        trigger: 'item',\r\n        formatter: '{a} <br/>{b}: {c} ({d}%)'\r\n    },\r\n    series: [\r\n        {\r\n            name: 'Win',\r\n            type: 'pie',\r\n            selectedMode: 'single',\r\n            radius: [0, '30%'],\r\n            label: {\r\n                position: 'inner',\r\n                fontSize: 9\r\n            },\r\n            labelLine: {\r\n                show: false\r\n            },\r\n            data: this.Data[1]\r\n        },\r\n        {\r\n            name: 'Quotation',\r\n            type: 'pie',\r\n            radius: ['45%', '60%'],\r\n            labelLine: {\r\n                length: 30\r\n            },\r\n            data: this.Data[0]\r\n        }\r\n    ]\r\n};"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.7",
+                    "FieldName": "Container2",
+                    "Order": 7,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height:325px;",
+                    "XxlCol": 1,
+                    "SmOuterColumn": 20,
+                    "XxlOuterColumn": 4,
+                    "Components": [
+                        {
+                            "Id": "Container2.Report.2_2",
+                            "FieldName": "Report",
+                            "Order": 2,
+                            "ComponentType": "Chart",
+                            "PlainText": "Customer Activities",
+                            "Column": 4,
+                            "CanSearch": true,
+                            "ClassName": "column",
+                            "Query": "select count(ds2.Id) as value, \r\np.Name as name\r\nfrom PartnerCare ds2\r\njoin Partner p on ds2.PartnerId = p.Id\r\nwhere ds2.CategoryId is not null and ds2.InsertedBy = '{TokenUserId}' and ds2.InsertedDate >= '{FromDate}' and ds2.InsertedDate < '{ToDate}'\r\ngroup by p.Name\r\n\r\nselect count(ds2.Id) as value, \r\nc.Name as name\r\nfrom PartnerCare ds2\r\njoin MasterData c on ds2.CategoryId = c.Id\r\nwhere ds2.CategoryId is not null and ds2.InsertedBy = '{TokenUserId}' and ds2.InsertedDate >= '{FromDate}' and ds2.InsertedDate < '{ToDate}'\r\ngroup by c.Name",
+                            "RefName": "Partner",
+                            "Template": "return {\r\n    title: {\r\n        left: 'left',\r\n        text: 'Activities'\r\n    },\r\n    tooltip: {\r\n        trigger: 'item',\r\n        formatter: '{a} <br/>{b}: {c} ({d}%)'\r\n    },\r\n    series: [\r\n        {\r\n            name: 'Category',\r\n            type: 'pie',\r\n            selectedMode: 'single',\r\n            radius: [0, '30%'],\r\n            label: {\r\n                position: 'inner',\r\n                fontSize: 9\r\n            },\r\n            labelLine: {\r\n                show: false\r\n            },\r\n            data: this.Data[1]\r\n        },\r\n        {\r\n            name: 'Activities',\r\n            type: 'pie',\r\n            radius: ['45%', '60%'],\r\n            labelLine: {\r\n                length: 30\r\n            },\r\n            data: this.Data[0]\r\n        }\r\n    ]\r\n};"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.8",
+                    "FieldName": "Container2",
+                    "Order": 8,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "Style": "height:325px;",
+                    "XxlCol": 12,
+                    "SmOuterColumn": 20,
+                    "XxlOuterColumn": 8,
+                    "Components": [
+                        {
+                            "Id": "Container2.Shipment.2",
+                            "FieldName": "Shipment",
+                            "Order": 2,
+                            "ComponentType": "GridView",
+                            "Column": 12,
+                            "Row": 50,
+                            "Label": "Shipment",
+                            "ClassName": "sticky",
+                            "ChildStyle": "height: 310px;",
+                            "Events": "{\r\n    \"dblclick\":\"EditHbl\"\r\n}",
+                            "Query": "{\r\n    \"sql\": \"select * from Shipment as ds where ds.SaleId = '{TokenUserId}' and ds.ShipmentTypeId = 0 and ds.ParentId is not null  and ds.ShipmentDate >= '{FromDate}' and ds.ShipmentDate < '{ToDate}'\",\r\n    \"total\": \"select count(ds.Id) as total from Shipment as ds where ds.SaleId = '{TokenUserId}' and ds.ShipmentTypeId = 0 and ds.ParentId is not null  and ds.ShipmentDate >= '{FromDate}' and ds.ShipmentDate < '{ToDate}'\"\r\n}",
+                            "RefName": "Shipment",
+                            "PreQuery": "const formatDate = (date) => this.dayjs(date).format(\"YYYY-MM-DD\");\r\nlet today = this.dayjs();\r\nlet firstDayOfMonth = today.startOf(\"month\");\r\nlet lastDayOfMonth = today.endOf(\"month\").add(1, \"day\");\r\nreturn {\r\n    FromDate: formatDate(firstDayOfMonth),\r\n    ToDate: formatDate(lastDayOfMonth),\r\n}",
+                            "OrderBy": "ds.ShipmentDate desc"
+                        }
+                    ]
+                },
+                {
+                    "Id": "Container.Container2.9",
+                    "FieldName": "Container2",
+                    "Order": 9,
+                    "ComponentType": "Section",
+                    "ClassName": "card-body",
+                    "XxlCol": 1,
+                    "XxlOuterColumn": 20,
+                    "Components": [
+                        {
+                            "Id": "Container2.Report.2_3",
+                            "FieldName": "Report",
+                            "Order": 2,
+                            "ComponentType": "Chart",
+                            "PlainText": "Customer Activities",
+                            "Column": 4,
+                            "CanSearch": true,
+                            "Style": "height:400px",
+                            "Query": "SET NOCOUNT ON;\r\nWITH RevenueCostProfit AS (\r\n    SELECT \r\n        sm.CustomerId as VendorId,\r\n        SUM(sm.ActualCostUSD) AS ActualCostUSD,\r\n        SUM(sm.ActualRevenueUSD) AS ActualRevenueUSD,\r\n        SUM(sm.ActualProfitUSD) AS ActualProfitUSD\r\n    FROM Shipment sm\r\n    JOIN Shipment s on sm.ParentId = s.Id\r\n    WHERE sm.ParentId is not null and sm.SaleId = '{TokenUserId}' and s.IsComplete = 1 and sm.ShipmentDate >= '{FromDate}' and sm.ShipmentDate < '{ToDate}'\r\n    GROUP BY sm.CustomerId\r\n),\r\nRevenue1 AS (\r\n    SELECT \r\n        sf.VendorId,\r\n        SUM(CASE WHEN sf.CurrencyId = 'VND' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateVND, 1) END) AS ActualRevenueLocal,\r\n        SUM(CASE WHEN sf.CurrencyId = 'USD' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateUSD, 1) END) AS ActualRevenueUSD\r\n    FROM ShipmentFee sf\r\n    JOIN Shipment sm on sf.ShipmentId = sm.Id\r\n    JOIN Shipment s on sm.ParentId = s.Id\r\n    WHERE sf.TypeId = 1 and sf.SaleId = '{TokenUserId}' and s.IsComplete = 1 and sm.ShipmentDate >= '{FromDate}' and sm.ShipmentDate < '{ToDate}'\r\n    GROUP BY sf.VendorId\r\n),\r\nCost1 AS (\r\n    SELECT \r\n        sf.VendorId,\r\n        SUM(CASE WHEN sf.CurrencyId = 'VND' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateVND, 1) END) AS ActualCostLocal,\r\n        SUM(CASE WHEN sf.CurrencyId = 'USD' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateUSD, 1) END) AS ActualCostUSD\r\n    FROM ShipmentFee sf\r\n    JOIN Shipment sm on sf.ShipmentId = sm.Id\r\n    JOIN Shipment s on sm.ParentId = s.Id\r\n    WHERE sf.TypeId in (2,3,4) and sf.SaleId = '{TokenUserId}' and s.IsComplete = 1 and sm.ShipmentDate >= '{FromDate}' and sm.ShipmentDate < '{ToDate}'\r\n    GROUP BY sf.VendorId\r\n),\r\nRevenue2 AS (\r\n    SELECT \r\n        sf.VendorId,\r\n        SUM(CASE WHEN sf.CurrencyId = 'VND' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateVND, 1) END) AS ActualRevenueLocal,\r\n        SUM(CASE WHEN sf.CurrencyId = 'USD' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateUSD, 1) END) AS ActualRevenueUSD\r\n    FROM ShipmentFee sf\r\n    JOIN Shipment sm on sf.ShipmentId = sm.Id\r\n    JOIN Shipment s on sm.ParentId = s.Id\r\n    WHERE sf.TypeId = 1 and sf.SaleId = '{TokenUserId}' and sf.IsPaid = 1 and s.IsComplete = 1 and sm.ShipmentDate >= '{FromDate}' and sm.ShipmentDate < '{ToDate}'\r\n    GROUP BY sf.VendorId\r\n),\r\nCost2 AS (\r\n    SELECT \r\n        sf.VendorId,\r\n        SUM(CASE WHEN sf.CurrencyId = 'VND' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateVND, 1) END) AS ActualCostLocal,\r\n        SUM(CASE WHEN sf.CurrencyId = 'USD' THEN sf.TotalAmount ELSE sf.TotalAmount * COALESCE(sf.ExchangeRateUSD, 1) END) AS ActualCostUSD\r\n    FROM ShipmentFee sf\r\n    JOIN Shipment sm on sf.ShipmentId = sm.Id\r\n    JOIN Shipment s on sm.ParentId = s.Id\r\n    WHERE sf.TypeId in (2,3,4) and sf.SaleId = '{TokenUserId}' and sf.IsPaid = 1 and s.IsComplete = 1 and sm.ShipmentDate >= '{FromDate}' and sm.ShipmentDate < '{ToDate}'\r\n    GROUP BY sf.VendorId\r\n)\r\nselect\r\n\tp.Name as label,\r\n    isnull(r.ActualRevenueUSD,0) as ActualRevenueUSD,\r\n    isnull(r.ActualCostUSD,0) as ActualCostUSD,\r\n    isnull(r.ActualProfitUSD,0) as ActualProfitUSD,\r\n    (isnull(r1.ActualRevenueUSD,0) - isnull(c1.ActualCostUSD,0)) as REUSD,\r\n    (isnull(r2.ActualRevenueUSD,0) - isnull(c2.ActualCostUSD,0)) as PEUSD,\r\n    ((isnull(r1.ActualRevenueUSD,0) - isnull(c1.ActualCostUSD,0)) - (isnull(r2.ActualRevenueUSD,0) - isnull(c2.ActualCostUSD,0))) as REMAINUSD\r\nFROM RevenueCostProfit r\r\nLEFT JOIN Partner p on p.Id = r.VendorId\r\nLEFT JOIN Revenue1 r1 ON p.Id = r1.VendorId\r\nLEFT JOIN Cost1 c1 ON p.Id = c1.VendorId\r\nLEFT JOIN Revenue2 r2 ON p.Id = r2.VendorId\r\nLEFT JOIN Cost2 c2 ON p.Id = c2.VendorId",
+                            "RefName": "Partner",
+                            "Template": "return {\r\n  tooltip: {\r\n    trigger: 'axis',\r\n    axisPointer: {\r\n      type: 'cross',\r\n      crossStyle: { color: '#999' }\r\n    }\r\n  },\r\n  toolbox: {\r\n    feature: {\r\n      dataView: { show: true, readOnly: false },\r\n      magicType: { show: true, type: ['line', 'bar'] },\r\n      restore: { show: true },\r\n      saveAsImage: { show: true }\r\n    }\r\n  },\r\n  legend: {\r\n    data: ['Revenue', 'Cost', 'Profit', 'Receivables', 'Paid', 'Remaining']\r\n  },\r\n  grid: {\r\n    left: '5%',\r\n    right: '5%',\r\n    bottom: '10%',\r\n    containLabel: true\r\n  },\r\n  xAxis: [\r\n    {\r\n      type: 'category',\r\n      data: this.Data[0]\r\n        .map(x => ({\r\n          ...x,\r\n          total: x.ActualRevenueUSD + x.ActualCostUSD + x.ActualProfitUSD\r\n        }))\r\n        .sort((a, b) => a.total - b.total)\r\n        .map(x => x.label),\r\n      axisPointer: { type: 'shadow' },\r\n      boundaryGap: true\r\n    }\r\n  ],\r\n  yAxis: [\r\n    {\r\n      type: 'value',\r\n      name: 'Amount',\r\n      min: function (value) {\r\n        return value.min < 0 ? value.min * 1.2 : 0;\r\n      },\r\n      axisLabel: {\r\n        formatter: function (value) {\r\n          return new Intl.NumberFormat('de-DE', {\r\n            maximumFractionDigits: 0\r\n          }).format(value) + ' $';\r\n        }\r\n      }\r\n    },\r\n    {\r\n      type: 'value',\r\n      name: 'Balance',\r\n      position: 'right',\r\n      axisLabel: {\r\n        formatter: function (value) {\r\n          return new Intl.NumberFormat('de-DE', {\r\n            maximumFractionDigits: 0\r\n          }).format(value) + ' $';\r\n        }\r\n      }\r\n    }\r\n  ],\r\n  series: (() => {\r\n    let sortedData = this.Data[0]\r\n      .map(x => ({\r\n        ...x,\r\n        total: x.ActualRevenueUSD + x.ActualCostUSD + x.ActualProfitUSD\r\n      }))\r\n      .sort((a, b) => a.total - b.total);\r\n\r\n    return [\r\n      {\r\n        name: 'Revenue',\r\n        type: 'bar',\r\n        stack: 'Total',\r\n        barWidth: 20,\r\n        barGap: '-100%',\r\n        barMinHeight: 5,\r\n        tooltip: {\r\n          valueFormatter: function (value) {\r\n            return new Intl.NumberFormat('de-DE', {\r\n              maximumFractionDigits: 0\r\n            }).format(value) + ' $';\r\n          }\r\n        },\r\n        data: sortedData.map(x => x.ActualRevenueUSD)\r\n      },\r\n      {\r\n        name: 'Cost',\r\n        type: 'bar',\r\n        stack: 'Total',\r\n        barWidth: 20,\r\n        barGap: '-100%',\r\n        barMinHeight: 5,\r\n        tooltip: {\r\n          valueFormatter: function (value) {\r\n            return new Intl.NumberFormat('de-DE', {\r\n              maximumFractionDigits: 0\r\n            }).format(value) + ' $';\r\n          }\r\n        },\r\n        data: sortedData.map(x => x.ActualCostUSD)\r\n      },\r\n      {\r\n        name: 'Profit',\r\n        type: 'bar',\r\n        stack: 'Total',\r\n        barWidth: 20,\r\n        barGap: '-100%',\r\n        barMinHeight: 5,\r\n        tooltip: {\r\n          valueFormatter: function (value) {\r\n            return new Intl.NumberFormat('de-DE', {\r\n              maximumFractionDigits: 0\r\n            }).format(value) + ' $';\r\n          }\r\n        },\r\n        data: sortedData.map(x => x.ActualProfitUSD)\r\n      },\r\n      {\r\n        name: 'Receivables',\r\n        type: 'line',\r\n        smooth: true,\r\n        yAxisIndex: 1, // Dùng trục y bên phải\r\n        tooltip: {\r\n          valueFormatter: function (value) {\r\n            return new Intl.NumberFormat('de-DE', {\r\n              maximumFractionDigits: 0\r\n            }).format(value) + ' $';\r\n          }\r\n        },\r\n        data: sortedData.map(x => x.REUSD)\r\n      },\r\n      {\r\n        name: 'Paid',\r\n        type: 'line',\r\n        smooth: true,\r\n        yAxisIndex: 1, // Dùng trục y bên phải\r\n        tooltip: {\r\n          valueFormatter: function (value) {\r\n            return new Intl.NumberFormat('de-DE', {\r\n              maximumFractionDigits: 0\r\n            }).format(value) + ' $';\r\n          }\r\n        },\r\n        data: sortedData.map(x => x.PEUSD)\r\n      },\r\n      {\r\n        name: 'Remaining',\r\n        type: 'line',\r\n        smooth: true,\r\n        yAxisIndex: 1, // Dùng trục y bên phải\r\n        tooltip: {\r\n          valueFormatter: function (value) {\r\n            return new Intl.NumberFormat('de-DE', {\r\n              maximumFractionDigits: 0\r\n            }).format(value) + ' $';\r\n          }\r\n        },\r\n        data: sortedData.map(x => x.REMAINUSD)\r\n      }\r\n    ];\r\n  })()\r\n};"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
