@@ -41,8 +41,7 @@ pipeline {
                 checkout scm 
                 echo "SUCCESS: Code checked out from GitLab."
             }
-        }
-        
+        }        
         // --- Stage 2: Build Production Docker Images ---
         stage('2. Build Docker Images') {
             parallel {
@@ -98,6 +97,17 @@ pipeline {
                 }
             }
         } // End Stage 3
+        stage('Check arch') {
+            steps {
+                echo "=== Checking Jenkins Agent Architecture ==="
+                sh 'uname -m'
+                sh 'ls -al /usr/local/bin/kubectl || echo "kubectl not found"'
+                sh '/usr/local/bin/kubectl version --client || echo "kubectl FAILED"'
+                echo "version kubectl"
+                sh 'kubectl version --client'
+                echo "end version"
+            }
+        }
         
         // --- (THAY THẾ) Stage 4: Deploy to Kubernetes ---
         stage('4. Deploy to Production (Kubernetes)') {
