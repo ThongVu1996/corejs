@@ -105,7 +105,7 @@ pipeline {
                 echo "INFO: Approval received. Deploying application to Kubernetes cluster..."
                 script {
                     // (CẬP NHẬT) Dùng Kubeconfig (Secret file) đã upload 
-                    withKubeconfig(credentialsId: env.K8S_CREDENTIAL_ID, variable: 'KUBECONFIG_FILE') {
+                    withKubeConfig(credentialsId: env.K8S_CREDENTIAL_ID, variable: 'KUBECONFIG_FILE') {
                         // Jenkins sẽ tự động trỏ biến KUBECONFIG đến file bí mật đã upload
                         
                         echo "INFO: Applying K8s manifests..."
