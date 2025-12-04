@@ -1,0 +1,4 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: corejs-prod # Tên namespace cho ứng dụng production

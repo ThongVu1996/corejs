@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: corejs-backend
+  namespace: corejs-prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: corejs-backend
+  template:
+    metadata:
+      labels:
+        app: corejs-backend
+    spec:
+      # (QUAN TRỌNG) Báo cho K8s dùng secret đã tạo
+      imagePullSecrets:
+        - name: gitlab-registry-creds
+      containers:
+        - name: backend
+          # (QUAN TRỌNG) Đường dẫn image phải khớp với Jenkinsfile
+          image: register.thongdev.site/tonylab/corejs/backend:latest # (Chính là biến BACKEND_IMAGE trong Jenkinsfile)
+          ports:
+            - containerPort: 80
