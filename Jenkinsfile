@@ -126,5 +126,40 @@ pipeline {
                 }
             }
         } 
-    } 
+    } // End of stage
+    
+   // Notification
+    post {
+        success {
+            script {
+                echo "✅✅✅ PIPELINE SUCCESS ✅✅✅"
+                echo "Git Manifest đã được cập nhật lên version: ${env.IMAGE_TAG}"
+                echo "ArgoCD sẽ tự động đồng bộ sau vài phút."
+                
+                // VÍ DỤ GỬI EMAIL (Nếu cài Plugin Email Extension)
+                // mail to: 'admin@thongdev.site',
+                //      subject: "Deployment Success: Build #${env.BUILD_NUMBER}",
+                //      body: "Code mới (${env.IMAGE_TAG}) đã được đẩy lên Git thành công. ArgoCD đang deploy."
+
+                // VÍ DỤ GỬI SLACK (Nếu cài Plugin Slack Notification)
+                // slackSend (color: '#36a64f', message: "SUCCESS: Pipeline ${env.JOB_NAME} [${env.BUILD_NUMBER}] finished successfully.")
+            }
+        }
+        failure {
+            script {
+                echo "❌❌❌ PIPELINE FAILED ❌❌❌"
+                echo "Có lỗi xảy ra trong quá trình Build hoặc Push."
+                echo "Vui lòng kiểm tra Console Log."
+                
+                // mail to: 'admin@thongdev.site',
+                //      subject: "Deployment FAILED: Build #${env.BUILD_NUMBER}",
+                //      body: "Vui lòng kiểm tra Jenkins gấp!"
+                
+                // slackSend (color: '#FF0000', message: "FAILED: Pipeline ${env.JOB_NAME} [${env.BUILD_NUMBER}] encountered an error.")
+            }
+        }
+        aborted {
+            echo "⚠️ Pipeline đã bị hủy (Aborted) bởi người dùng hoặc quá thời gian chờ (Timeout)."
+        }
+    } // End of post
 }
