@@ -1,4 +1,3 @@
-// Jenkinsfile - Deploy to Kubernetes
 pipeline {
     agent any 
 
@@ -6,32 +5,19 @@ pipeline {
         // --- Application & Image Naming ---
         APP_NAME            = 'corejs'
         REGISTRY_HOST       = 'register.thongdev.site'
-        // (QUAN TRỌNG) Đường dẫn project trên GitLab (ví dụ: tonylab/corejs)
         GITLAB_PROJECT_PATH = 'tonylab/corejs' 
 
-        // (QUAN TRỌNG) Tên image đầy đủ. Phải khớp với file deployment.yaml
-        FRONTEND_IMAGE      = "${env.REGISTRY_HOST}/${env.GITLAB_PROJECT_PATH}/frontend:latest"
-        BACKEND_IMAGE       = "${env.REGISTRY_HOST}/${env.GITLAB_PROJECT_PATH}/backend:latest"
+        // 1. Định nghĩa Tag động (Quan trọng cho GitOps)
+        IMAGE_TAG           = "v${env.BUILD_NUMBER}"
 
-        // --- K8s Variables ---
+        // 2. Định nghĩa tên Image (Bỏ chữ :latest đi để ghép chuỗi cho dễ)
+        FRONTEND_IMAGE      = "${env.REGISTRY_HOST}/${env.GITLAB_PROJECT_PATH}/frontend"
+        BACKEND_IMAGE       = "${env.REGISTRY_HOST}/${env.GITLAB_PROJECT_PATH}/backend"
         
-        // (CẬP NHẬT) K8S_NAMESPACE
-        // Tác dụng: Chỉ định "không gian làm việc" (namespace) riêng cho ứng dụng trong K8s.
-        // Dùng ở đâu: Được dùng trong Stage 4 (Deploy) với cờ '-n' 
-        //             (ví dụ: `kubectl apply -f ... -n ${env.K8S_NAMESPACE}`).
-        // Tạo ở đâu: Được định nghĩa trong file `k8s/namespace.yaml`.
-        K8S_NAMESPACE       = 'corejs-prod'
-        
-        // (CẬP NHẬT) K8S_CREDENTIAL_ID
-        // Tác dụng: Đây là ID của "chìa khóa" (kubeconfig) mà Jenkins cần để có
-        //             quyền đăng nhập và điều khiển cụm K8s của bạn.
-        // Dùng ở đâu: Được dùng trong Stage 4 (Deploy) bởi hàm `withKubeConfig(...)`.
-        // Tạo ở đâu: Bạn phải tạo credential này thủ công trong Jenkins 
-        //             (Giai đoạn 5, Bước 2).
-        K8S_CREDENTIAL_ID   = 'k8s-cluster-config'
-        
-        // ID của PAT (Giai đoạn 2, Credential 2)
+        // 3. Tách biệt Credential theo đúng ý bạn
+        // Nhớ tạo 2 ID này trong Jenkins (dù bên trong có thể chứa cùng 1 PAT hoặc 2 PAT khác nhau tùy bạn)
         REGISTRY_CREDENTIAL_ID = 'gitlab-registry-creds' 
+        REPO_CREDENTIAL_ID     = 'gitlab-repository-creds' 
     }
 
     stages {
@@ -42,110 +28,103 @@ pipeline {
                 echo "SUCCESS: Code checked out from GitLab."
             }
         }        
+        
         // --- Stage 2: Build Production Docker Images ---
         stage('2. Build Docker Images') {
             parallel {
                 stage('Build Frontend') {
                     steps {
                         dir('frontend') {
-                            echo "INFO: Building Frontend production image: ${env.FRONTEND_IMAGE}"
-                            sh "docker build -t ${env.FRONTEND_IMAGE} ." 
+                            // Build kèm Tag version
+                            echo "INFO: Building Frontend: ${env.FRONTEND_IMAGE}:${env.IMAGE_TAG}"
+                            sh "docker build -t ${env.FRONTEND_IMAGE}:${env.IMAGE_TAG} ." 
                         }
                     }
                 }
                 stage('Build Backend') {
                     steps {
                         dir('CoreAPI') {
-                            echo "INFO: Building Backend image: ${env.BACKEND_IMAGE}"
-                            sh "docker build -t ${env.BACKEND_IMAGE} ."
+                            // Build kèm Tag version
+                            echo "INFO: Building Backend: ${env.BACKEND_IMAGE}:${env.IMAGE_TAG}"
+                            sh "docker build -t ${env.BACKEND_IMAGE}:${env.IMAGE_TAG} ."
                         }
                     }
                 }
-            } // End parallel build
-        } // End Stage 2
+            } 
+        } 
         
-        // --- (MỚI) Stage 2.5: Push Images to GitLab Registry ---
+        // --- Stage 2.5: Push Images (Dùng quyền Registry) ---
         stage('2.5. Push Images to Registry') {
             steps {
                 script {
-                    // Sử dụng Credential 2 (Username/Password) đã tạo
+                    // CHỈ DÙNG ID CỦA REGISTRY TẠI ĐÂY
                     withCredentials([usernamePassword(credentialsId: env.REGISTRY_CREDENTIAL_ID, passwordVariable: 'REG_PASS', usernameVariable: 'REG_USER')]) {
                         
-                        echo "INFO: Logging in to ${env.REGISTRY_HOST}..."
+                        echo "INFO: Logging in to Registry..."
+                        // User/Pass ở đây được lấy từ 'gitlab-registry-creds'
                         sh "docker login -u ${REG_USER} -p ${REG_PASS} ${env.REGISTRY_HOST}"
                         
-                        echo "INFO: Pushing Frontend image: ${env.FRONTEND_IMAGE}"
-                        sh "docker push ${env.FRONTEND_IMAGE}"
+                        echo "INFO: Pushing Images version ${env.IMAGE_TAG}..."
+                        sh "docker push ${env.FRONTEND_IMAGE}:${env.IMAGE_TAG}"
+                        sh "docker push ${env.BACKEND_IMAGE}:${env.IMAGE_TAG}"
                         
-                        echo "INFO: Pushing Backend image: ${env.BACKEND_IMAGE}"
-                        sh "docker push ${env.BACKEND_IMAGE}"
-                        
-                        echo "INFO: Logging out..."
                         sh "docker logout ${env.REGISTRY_HOST}"
                     }
                 }
             }
-        } // End Stage 2.5
+        } 
         
-        // --- Stage 3: Manual Approval Gate ---
+        // --- Stage 3: Manual Approval ---
         stage('3. CTO Approval') {
             steps {
                 timeout(time: 1, unit: 'HOURS') { 
-                    input message: 'ACTION REQUIRED: Approve deployment to Production (Kubernetes)?',
-                          ok: 'Proceed to Deploy',
+                    input message: "Approve deployment of version ${env.IMAGE_TAG}?",
+                          ok: 'Proceed to Update Git',
                           submitter: 'cto'
                 }
             }
-        } // End Stage 3
-        stage('Check arch') {
-            steps {
-                echo "=== Checking Jenkins Agent Architecture ==="
-                sh 'uname -m'
-                sh 'ls -al /usr/local/bin/kubectl || echo "kubectl not found"'
-                sh '/usr/local/bin/kubectl version --client || echo "kubectl FAILED"'
-                echo "version kubectl"
-                sh 'kubectl version --client'
-                echo "end version"
-            }
         }
         
-        // --- (THAY THẾ) Stage 4: Deploy to Kubernetes ---
-        stage('4. Deploy to Production (Kubernetes)') {
+        // --- Stage 4: Update Manifest (Dùng quyền Repository) ---
+        stage('4. Update Manifest in Git') {
             steps {
-                echo "INFO: Approval received. Deploying application to Kubernetes cluster..."
                 script {
-                    // (CẬP NHẬT) Dùng Kubeconfig (Secret file) đã upload 
-                    withKubeConfig(credentialsId: env.K8S_CREDENTIAL_ID) {
-                        // Jenkins sẽ tự động trỏ biến KUBECONFIG đến file bí mật đã upload
+                    // CHỈ DÙNG ID CỦA REPO TẠI ĐÂY
+                    withCredentials([usernamePassword(credentialsId: env.REPO_CREDENTIAL_ID, usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
                         
-                        echo "INFO: Applying K8s manifests..."
-                        // Chạy kubectl apply cho các file YAML (trong thư mục k8s của repo)
-                        sh """
-                        kubectl apply -f k8s/namespace.yaml || true 
-                        kubectl apply -f k8s/registry-secret.yaml -n ${env.K8S_NAMESPACE}
-                        kubectl apply -f k8s/backend-deployment.yaml -n ${env.K8S_NAMESPACE}
-                        kubectl apply -f k8s/backend-service.yaml -n ${env.K8S_NAMESPACE}
-                        kubectl apply -f k8s/frontend-deployment.yaml -n ${env.K8S_NAMESPACE}
-                        kubectl apply -f k8s/frontend-service.yaml -n ${env.K8S_NAMESPACE}
-                        """
-
-                        echo "INFO: Waiting for deployments to roll out..."
-                        sh "kubectl rollout status deployment/corejs-frontend -n ${env.K8S_NAMESPACE}"
-                        sh "kubectl rollout status deployment/corejs-backend -n ${env.K8S_NAMESPACE}"
-
-                        def nodePort = sh(
-                            script: "kubectl get service corejs-frontend-svc -n ${env.K8S_NAMESPACE} -o=jsonpath='{.spec.ports[0].nodePort}'",
-                            returnStdout: true
-                        ).trim()
+                        // Cấu hình danh tính cho Bot commit
+                        sh "git config user.email 'jenkins-bot@thongdev.site'"
+                        sh "git config user.name 'Jenkins Bot'"
                         
-                        echo "----------------------------------------------------"
-                        echo "✅ KUBERNETES DEPLOYMENT COMPLETE!"
-                        echo "   Access Frontend at: http://:${nodePort}"
-                        echo "----------------------------------------------------"
-                    } // end withKubeconfig
-                } // end script
+                        dir('k8s') {
+                            echo "INFO: Updating manifests to version ${env.IMAGE_TAG}"
+                            
+                            // --- CẬP NHẬT VERSION TRONG FILE YAML ---
+                            
+                            // Logic: Tìm dòng chứa tên image, thay thế phần sau dấu : bằng tag mới
+                            // Frontend
+                            sh """
+                                sed -i 's|${env.FRONTEND_IMAGE}:.*|${env.FRONTEND_IMAGE}:${env.IMAGE_TAG}|g' frontend-deployment.yaml
+                            """
+                            
+                            // Backend
+                            sh """
+                                sed -i 's|${env.BACKEND_IMAGE}:.*|${env.BACKEND_IMAGE}:${env.IMAGE_TAG}|g' backend-deployment.yaml
+                            """
+                            
+                            // Kiểm tra log (tùy chọn)
+                            sh "grep 'image:' *.yaml"
+                            
+                            // --- COMMIT VÀ PUSH ---
+                            sh "git add ."
+                            sh "git commit -m 'Jenkins update image to version ${env.IMAGE_TAG}'"
+                            
+                            // Dùng GIT_USER/GIT_PASS từ 'gitlab-repository-creds' để xác thực lệnh Push
+                            sh "git push https://${GIT_USER}:${GIT_PASS}@gitlab.thongdev.site/${env.GITLAB_PROJECT_PATH}.git HEAD:main"
+                        }
+                    }
+                }
             }
-        } // End Stage 4 K8s
-    } // End of stages
-    
-} // End of pipeline
+        } 
+    } 
+}
