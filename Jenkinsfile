@@ -18,6 +18,9 @@ pipeline {
         // Nhớ tạo 2 ID này trong Jenkins (dù bên trong có thể chứa cùng 1 PAT hoặc 2 PAT khác nhau tùy bạn)
         REGISTRY_CREDENTIAL_ID = 'gitlab-registry-creds' 
         REPO_CREDENTIAL_ID     = 'gitlab-repository-creds' 
+
+        // 4 Tên nhánh để code up lên
+        BRANCH_NAME= 'argocd-base'
     }
 
     stages {
@@ -120,7 +123,7 @@ pipeline {
                             sh "git commit -m 'Jenkins update image to version ${env.IMAGE_TAG}'"
                             
                             // Dùng GIT_USER/GIT_PASS từ 'gitlab-repository-creds' để xác thực lệnh Push
-                            sh "git push https://${GIT_USER}:${GIT_PASS}@gitlab.thongdev.site/${env.GITLAB_PROJECT_PATH}.git HEAD:main"
+                            sh "git push https://${GIT_USER}:${GIT_PASS}@gitlab.thongdev.site/${env.GITLAB_PROJECT_PATH}.git HEAD:refs/heads/${BRANCH_NAME}"
                         }
                     }
                 }
