@@ -1,168 +1,136 @@
 pipeline {
-    agent any 
+    agent any
 
     environment {
-        // --- Application & Image Naming ---
-        APP_NAME            = 'corejs'
-        REGISTRY_HOST       = 'register.thongdev.site'
-        GITLAB_PROJECT_PATH = 'tonylab/corejs' 
-
-        // 1. Định nghĩa Tag động (Quan trọng cho GitOps)
-        IMAGE_TAG           = "v${env.BUILD_NUMBER}"
-
-        // 2. Định nghĩa tên Image (Bỏ chữ :latest đi để ghép chuỗi cho dễ)
-        FRONTEND_IMAGE      = "${env.REGISTRY_HOST}/${env.GITLAB_PROJECT_PATH}/frontend"
-        BACKEND_IMAGE       = "${env.REGISTRY_HOST}/${env.GITLAB_PROJECT_PATH}/backend"
+        // --- 1. CẤU HÌNH HARBOR (QUAN TRỌNG) ---
+        HARBOR_DOMAIN       = "harbor.thongdev.site"
         
-        // 3. Tách biệt Credential theo đúng ý bạn
-        // Nhớ tạo 2 ID này trong Jenkins (dù bên trong có thể chứa cùng 1 PAT hoặc 2 PAT khác nhau tùy bạn)
-        REGISTRY_CREDENTIAL_ID = 'gitlab-registry-creds' 
-        REPO_CREDENTIAL_ID     = 'gitlab-repository-creds' 
+        // 🔥 TÊN PROJECT TRÊN HARBOR (ĐÃ SỬA) 🔥
+        HARBOR_PROJECT      = "argocd-harbor"
 
-        // 4 Tên nhánh để code up lên
-        BRANCH_NAME= 'argocd-base'
+        // Tên gói Helm Chart (đặt tên gì cũng được)
+        HELM_CHART_NAME     = "corejs-chart"
+
+        // Thông tin Git (Để checkout code)
+        GITLAB_PROJECT_PATH = 'tonylab/corejs'
+
+        // --- 2. VERSIONING ---
+        // Version động cho Docker Image: v1, v2, v3...
+        BUILD_VERSION       = "v${env.BUILD_NUMBER}"
+        
+        // Version cho Helm Chart (Bắt buộc format x.y.z): 0.1.1, 0.1.2...
+        CHART_VERSION       = "0.1.${env.BUILD_NUMBER}"
+
+        // --- 3. CREDENTIALS ---
+        // ID user/pass đăng nhập Harbor (Tạo trong Jenkins)
+        HARBOR_CREDS_ID   = 'harbor-registry-creds'
+        
+        // ID user/pass Git (để checkout code)
+        REPO_CREDS_ID       = 'gitlab-repository-creds'
+
+        // --- 4. THƯ MỤC LÀM VIỆC ---
+        SOURCE_HELM_DIR     = "helm"
+        BUILD_HELM_DIR      = "helm_build_area"
     }
 
     stages {
-        // --- Stage 1: Get latest code ---
+        // --- Stage 1: Lấy Code về ---
         stage('1. Checkout Code') {
             steps {
-                checkout scm 
-                echo "SUCCESS: Code checked out from GitLab."
+                cleanWs() // Dọn dẹp workspace
+                checkout scm
+                echo "✅ Code checked out from GitLab."
             }
-        }        
-        
-        // --- Stage 2: Build Production Docker Images ---
-        stage('2. Build Docker Images') {
-            parallel {
-                stage('Build Frontend') {
-                    steps {
-                        dir('frontend') {
-                            // Build kèm Tag version
-                            echo "INFO: Building Frontend: ${env.FRONTEND_IMAGE}:${env.IMAGE_TAG}"
-                            sh "docker build -t ${env.FRONTEND_IMAGE}:${env.IMAGE_TAG} ." 
-                        }
-                    }
-                }
-                stage('Build Backend') {
-                    steps {
-                        dir('CoreAPI') {
-                            // Build kèm Tag version
-                            echo "INFO: Building Backend: ${env.BACKEND_IMAGE}:${env.IMAGE_TAG}"
-                            sh "docker build -t ${env.BACKEND_IMAGE}:${env.IMAGE_TAG} ."
-                        }
-                    }
-                }
-            } 
-        } 
-        
-        // --- Stage 2.5: Push Images (Dùng quyền Registry) ---
-        stage('2.5. Push Images to Registry') {
+        }
+
+        // --- Stage 2: Build & Push Docker Images ---
+        stage('2. Build & Push Docker Images') {
             steps {
                 script {
-                    // CHỈ DÙNG ID CỦA REGISTRY TẠI ĐÂY
-                    withCredentials([usernamePassword(credentialsId: env.REGISTRY_CREDENTIAL_ID, passwordVariable: 'REG_PASS', usernameVariable: 'REG_USER')]) {
-                        
-                        echo "INFO: Logging in to Registry..."
-                        // User/Pass ở đây được lấy từ 'gitlab-registry-creds'
-                        sh "docker login -u ${REG_USER} -p ${REG_PASS} ${env.REGISTRY_HOST}"
-                        
-                        echo "INFO: Pushing Images version ${env.IMAGE_TAG}..."
-                        sh "docker push ${env.FRONTEND_IMAGE}:${env.IMAGE_TAG}"
-                        sh "docker push ${env.BACKEND_IMAGE}:${env.IMAGE_TAG}"
-                        
-                        sh "docker logout ${env.REGISTRY_HOST}"
+                    echo "🚀 Building Docker Images version: ${BUILD_VERSION}..."
+                    
+                    // Login vào Harbor
+                    withCredentials([usernamePassword(credentialsId: HARBOR_CREDS_ID, usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                         sh 'echo $PASS | docker login ${HARBOR_DOMAIN} -u $USER --password-stdin'
                     }
-                }
-            }
-        } 
-        
-        // --- Stage 3: Manual Approval ---
-        stage('3. CTO Approval') {
-            steps {
-                timeout(time: 1, unit: 'HOURS') { 
-                    input message: "Approve deployment of version ${env.IMAGE_TAG}?",
-                          ok: 'Proceed to Update Git',
-                          submitter: 'cto'
+
+                    // --- Build Frontend ---
+                    // Image: harbor.thongdev.site/argocd-harbor/frontend:v...
+                    dir('frontend') {
+                        sh "docker build -t ${HARBOR_DOMAIN}/${HARBOR_PROJECT}/frontend:${BUILD_VERSION} ."
+                        sh "docker push ${HARBOR_DOMAIN}/${HARBOR_PROJECT}/frontend:${BUILD_VERSION}"
+                    }
+
+                    // --- Build Backend ---
+                    // Image: harbor.thongdev.site/argocd-harbor/backend:v...
+                    dir('CoreAPI') { // Lưu ý: Đảm bảo tên thư mục backend đúng với git của bạn
+                        sh "docker build -t ${HARBOR_DOMAIN}/${HARBOR_PROJECT}/backend:${BUILD_VERSION} ."
+                        sh "docker push ${HARBOR_DOMAIN}/${HARBOR_PROJECT}/backend:${BUILD_VERSION}"
+                    }
+                    
+                    echo "✅ Images frontend & backend đã được đẩy lên project ${HARBOR_PROJECT}"
                 }
             }
         }
-        
-        // --- Stage 4: Update Manifest (Dùng quyền Repository) ---
-        stage('4. Update Manifest in Git') {
+
+        // --- Stage 3: Package & Publish Helm Chart (Thay thế cho bước Update Manifest cũ) ---
+        stage('3. Package & Push Helm Chart') {
             steps {
                 script {
-                    // CHỈ DÙNG ID CỦA REPO TẠI ĐÂY
-                    withCredentials([usernamePassword(credentialsId: env.REPO_CREDENTIAL_ID, usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
-                        
-                        // Cấu hình danh tính cho Bot commit
-                        sh "git config user.email 'jenkins-bot@thongdev.site'"
-                        sh "git config user.name 'Jenkins Bot'"
-                        
-                        dir('k8s') {
-                            echo "INFO: Updating manifests to version ${env.IMAGE_TAG}"
-                            
-                            // --- CẬP NHẬT VERSION TRONG FILE YAML ---
-                            
-                            // Logic: Tìm dòng chứa tên image, thay thế phần sau dấu : bằng tag mới
-                            // Frontend
-                            sh """
-                                sed -i 's|${env.FRONTEND_IMAGE}:.*|${env.FRONTEND_IMAGE}:${env.IMAGE_TAG}|g' frontend-deployment.yaml
-                            """
-                            
-                            // Backend
-                            sh """
-                                sed -i 's|${env.BACKEND_IMAGE}:.*|${env.BACKEND_IMAGE}:${env.IMAGE_TAG}|g' backend-deployment.yaml
-                            """
-                            
-                            // Kiểm tra log (tùy chọn)
-                            sh "grep 'image:' *.yaml"
-                            
-                            // --- COMMIT VÀ PUSH ---
-                            sh "git add ."
-                            sh "git commit -m 'Jenkins update image to version ${env.IMAGE_TAG}'"
-                            
-                            // Dùng GIT_USER/GIT_PASS từ 'gitlab-repository-creds' để xác thực lệnh Push
-                            sh "git push https://${GIT_USER}:${GIT_PASS}@gitlab.thongdev.site/${env.GITLAB_PROJECT_PATH}.git HEAD:refs/heads/${BRANCH_NAME}"
-                        }
+                    echo "📦 Packaging Helm Chart version: ${CHART_VERSION}..."
+                    
+                    // Login Helm vào Harbor (OCI)
+                    withCredentials([usernamePassword(credentialsId: HARBOR_CREDS_ID, usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                         sh 'echo $PASS | helm registry login ${HARBOR_DOMAIN} -u $USER --password-stdin'
                     }
+                    
+                    // Chuẩn bị thư mục build sạch
+                    sh "rm -rf ${BUILD_HELM_DIR} && mkdir ${BUILD_HELM_DIR}"
+                    
+                    dir("${BUILD_HELM_DIR}") {
+                        // 1. Copy code Helm gốc ra đây để xử lý
+                        sh "cp -r ../${SOURCE_HELM_DIR}/* ."
+                        
+                        // 2. Sửa tag trong values.yaml thành version mới vừa build
+                        // Logic: Tìm dòng tag: "latest" và đổi thành tag: "v..."
+                        sh "sed -i 's|tag: \"latest\"|tag: \"${BUILD_VERSION}\"|g' values.yaml"
+                        
+                        // 3. Đóng gói Chart thành file .tgz
+                        sh "helm package . --version ${CHART_VERSION} --app-version ${BUILD_VERSION}"
+                        
+                        // 4. Đẩy gói Chart lên Harbor (vào cùng project argocd-harbor)
+                        sh "helm push \$(ls *.tgz) oci://${HARBOR_DOMAIN}/${HARBOR_PROJECT}"
+                    }
+                    
+                    // Logout an toàn
+                    sh "helm registry logout ${HARBOR_DOMAIN}"
                 }
             }
-        } 
-    } // End of stage
-    
-   // Notification
+        }
+    }
+
+    // --- Notification (Giữ nguyên logic thông báo của bạn) ---
     post {
         success {
             script {
                 echo "✅✅✅ PIPELINE SUCCESS ✅✅✅"
-                echo "Git Manifest đã được cập nhật lên version: ${env.IMAGE_TAG}"
-                echo "ArgoCD sẽ tự động đồng bộ sau vài phút."
+                echo "Artifacts (Images & Chart) version ${BUILD_VERSION} đã sẵn sàng trên Harbor."
+                echo "ArgoCD sẽ tự động phát hiện version mới và đồng bộ."
                 
                 // VÍ DỤ GỬI EMAIL (Nếu cài Plugin Email Extension)
                 // mail to: 'admin@thongdev.site',
                 //      subject: "Deployment Success: Build #${env.BUILD_NUMBER}",
-                //      body: "Code mới (${env.IMAGE_TAG}) đã được đẩy lên Git thành công. ArgoCD đang deploy."
-
-                // VÍ DỤ GỬI SLACK (Nếu cài Plugin Slack Notification)
-                // slackSend (color: '#36a64f', message: "SUCCESS: Pipeline ${env.JOB_NAME} [${env.BUILD_NUMBER}] finished successfully.")
+                //      body: "Version ${BUILD_VERSION} đã lên Harbor project ${HARBOR_PROJECT}."
             }
         }
         failure {
             script {
                 echo "❌❌❌ PIPELINE FAILED ❌❌❌"
-                echo "Có lỗi xảy ra trong quá trình Build hoặc Push."
-                echo "Vui lòng kiểm tra Console Log."
-                
-                // mail to: 'admin@thongdev.site',
-                //      subject: "Deployment FAILED: Build #${env.BUILD_NUMBER}",
-                //      body: "Vui lòng kiểm tra Jenkins gấp!"
-                
-                // slackSend (color: '#FF0000', message: "FAILED: Pipeline ${env.JOB_NAME} [${env.BUILD_NUMBER}] encountered an error.")
+                echo "Có lỗi xảy ra. Vui lòng kiểm tra Console Log."
             }
         }
         aborted {
-            echo "⚠️ Pipeline đã bị hủy (Aborted) bởi người dùng hoặc quá thời gian chờ (Timeout)."
+            echo "⚠️ Pipeline đã bị hủy (Aborted)."
         }
-    } // End of post
+    }
 }

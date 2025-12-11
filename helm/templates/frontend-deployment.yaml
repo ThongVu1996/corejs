@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: { { .Values.frontend.name } }
+  labels:
+    app: { { .Values.frontend.name } }
+spec:
+  replicas: { { .Values.replicaCount } }
+  selector:
+    matchLabels:
+      app: { { .Values.frontend.name } }
+  template:
+    metadata:
+      labels:
+        app: { { .Values.frontend.name } }
+    spec:
+      containers:
+        - name: { { .Values.frontend.name } }
+          image: "{{ .Values.frontend.image }}:{{ .Values.tag }}"
+          imagePullPolicy: Always
+          ports:
+            - containerPort: { { .Values.frontend.port } }
+      imagePullSecrets:
+        - toYaml .Values.imagePullSecrets | nindent 8

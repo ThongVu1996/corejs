@@ -1,0 +1,20 @@
+replicaCount: 1
+
+# TAG MẶC ĐỊNH (Jenkins sẽ tự động thay đổi giá trị này)
+tag: "latest"
+
+# Cấu hình Frontend
+frontend:
+  name: frontend
+  image: harbor.thongdev.site/argocd-harbor/frontend # Domain Harbor của bạn
+  port: 80
+
+# Cấu hình Backend
+backend:
+  name: backend
+  image: harbor.thongdev.site/argocd-harbor/backend # Domain Harbor của bạn
+  port: 3000
+
+# Secret login Harbor (Đã tạo trong bài lab K8s trước đó)
+imagePullSecrets:
+  - name: gitlab-registry-creds
