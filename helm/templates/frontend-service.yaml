@@ -9,6 +9,7 @@ spec:
   ports:
     - port: 80                         # Port của Service (bên ngoài gọi vào)
       targetPort: {{ .Values.frontend.port }} # Port của Container (ứng dụng đang chạy)
+      nodePort: 31005
       protocol: TCP
   selector:
     app: {{ .Values.frontend.name }}   # Phải trùng với label của Deployment frontend
